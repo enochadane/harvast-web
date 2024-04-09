@@ -1,11 +1,78 @@
-import React from 'react';
+/* eslint-disable @next/next/no-img-element */
+'use client';
 
-type Props = {};
+import React, { useState } from 'react';
+import PrimaryButton from '@components/common/PrimaryButton';
 
-const Titlebar = (props: Props) => {
+const Titlebar = () => {
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+
+  const handleItemClick = (index: number) => {
+    setActiveIndex(index);
+  };
+
+  const navItems = [
+    { title: 'List', icon: '/images/icons/list.png' },
+    {
+      title: 'Kanban',
+      icon: '/images/icons/kanban.png',
+    },
+    { title: 'Table', icon: '/images/icons/table.png' },
+    {
+      title: 'Grid',
+      icon: '/images/icons/squares-four.png',
+    },
+  ];
+
   return (
-    <div>
-      <h1>Book of Business</h1>
+    <div className="flex justify-between border-b px-8">
+      <div className="flex space-x-8">
+        <div className="flex items-center">
+          <h1 className="text-2xl font-medium">Book of Business</h1>
+        </div>
+        <nav className="flex px-3">
+          {navItems.map((item, index) => (
+            <button
+              key={index}
+              onClick={() => handleItemClick(index)}
+              className={`flex items-center py-7 px-4 text-sm font-medium ${activeIndex === index ? 'border-b-2 border-black text-black' : 'text-gray-dark'}`}
+            >
+              <img src={item.icon} alt={item.title} className="h-5 mr-2" />
+              {item.title}
+            </button>
+          ))}
+        </nav>
+      </div>
+
+      <div className="flex items-center space-x-5">
+        <div>
+          <PrimaryButton
+            label="Sort By"
+            imageSrc="/images/icons/funnel-simple.png"
+            className="bg-white border border-black rounded-md py-2 text-sm font-medium"
+            onClick={() => {}}
+          />
+        </div>
+        <div>
+          <PrimaryButton
+            label="Filter"
+            imageSrc="/images/icons/funnel.png"
+            className="bg-white border border-black rounded-md py-2 text-sm font-medium"
+            onClick={() => {}}
+          />
+        </div>
+
+        <div className="w-2 h-9 border-r-2"></div>
+
+        <div>
+          <PrimaryButton
+            label="Add Contact"
+            imageSrc="/images/icons/plus.png"
+            className="rounded-md py-2 text-sm text-white font-medium"
+            onClick={() => {}}
+          />
+        </div>
+      </div>
     </div>
   );
 };

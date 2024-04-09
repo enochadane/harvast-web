@@ -1,3 +1,4 @@
+import Titlebar from '@/components/book-of-business/Titlebar';
 import Header from '@/components/common/Header';
 import Sidebar from '@/components/common/Sidebar';
 import React from 'react';
@@ -10,7 +11,9 @@ const BookOfBusiness = () => {
       </div>
       <div className="w-5/6">
         <Header />
-        <div></div>
+        <div>
+          <Titlebar />
+        </div>
       </div>
     </div>
   );

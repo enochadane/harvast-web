@@ -44,8 +44,8 @@ const Sidebar = () => {
   ];
 
   return (
-    <div className="flex flex-col bg-white border-r border-gray-200 h-full">
-      <div className="flex items-center justify-center h-20 border-b border-gray-200">
+    <div className="flex flex-col bg-white border-r border-gray-light h-full">
+      <div className="flex items-center justify-center h-20 border-b border-gray-light">
         <img src="/images/logo.png" alt="Logo" className="h-8" />
       </div>
       <nav className="flex flex-col py-5 px-3">
@@ -61,7 +61,7 @@ const Sidebar = () => {
         ))}
       </nav>
 
-      <div className="space-y-2 px-3 py-5 border-t text-gray-dark">
+      <div className="space-y-2 px-3 py-5 border-t border-gray-light text-gray-dark">
         <h3 className="text-xs font-medium px-4">DATABASE</h3>
         <nav className="flex flex-col flex-grow">
           {databaseItems.map((item, index) => (
@@ -76,7 +76,7 @@ const Sidebar = () => {
         </nav>
       </div>
 
-      <div className="space-y-2  px-3 py-5  border-t text-gray-dark">
+      <div className="space-y-2 px-3 py-5 border-t border-gray-light text-gray-dark">
         <nav className="flex flex-col flex-grow">
           {settingItems.map((item, index) => (
             <button

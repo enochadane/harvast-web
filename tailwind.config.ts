@@ -16,6 +16,7 @@ const config: Config = {
       colors: {
         'gray-dark': '#727272',
         'gray-lighter': '#F2F2F2',
+        'gray-light': '#E4E4E4',
       },
     },
   },
