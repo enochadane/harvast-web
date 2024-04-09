@@ -17,7 +17,7 @@ const Searchbar = () => {
 
   return (
     <div className="flex items-center justify-start w-full">
-      <div className="flex items-center justify-start space-x-2 rounded-full border w-full bg-misty-gray px-2 py-2 focus:outline-none">
+      <div className="flex items-center justify-start space-x-2 rounded-md border w-full bg-misty-gray px-2 py-2 focus:outline-none">
         <img
           src="/images/icons/magnifying-glass.png"
           alt="search icon"
@@ -26,11 +26,15 @@ const Searchbar = () => {
         <input
           type="text"
           placeholder="Search"
-          className="bg-transparent focus:outline-none w-full"
+          className="bg-transparent focus:outline-none w-full text-sm"
           defaultValue={searchText}
           onKeyDown={handleKeyDown}
           onChange={handleSearchTextChange}
         />
+        <img src="/images/icons/rect.png" alt="icon" />
+        <div className="bg-gray-lighter px-1.5">
+          <p className="text-base leading-5 text-gray-dark font-medium">F</p>
+        </div>
       </div>
     </div>
   );

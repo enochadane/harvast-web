@@ -4,7 +4,7 @@ import React from 'react';
 
 const BookOfBusiness = () => {
   return (
-    <div className="flex">
+    <div className="flex h-full">
       <div className="w-1/6">
         <Sidebar />
       </div>

@@ -44,11 +44,11 @@ const Sidebar = () => {
   ];
 
   return (
-    <div className="flex flex-col bg-white border-r border-gray-200">
-      <div className="flex items-center justify-center h-16 border-b border-gray-200">
+    <div className="flex flex-col bg-white border-r border-gray-200 h-full">
+      <div className="flex items-center justify-center h-20 border-b border-gray-200">
         <img src="/images/logo.png" alt="Logo" className="h-8" />
       </div>
-      <nav className="flex flex-col flex-grow py-5 px-3">
+      <nav className="flex flex-col py-5 px-3">
         {navItems.map((item, index) => (
           <button
             key={index}
