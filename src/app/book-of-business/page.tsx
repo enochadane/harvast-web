@@ -1,7 +1,9 @@
+import React from 'react';
+
+import Filterbar from '@/components/book-of-business/Filterbar';
 import Titlebar from '@/components/book-of-business/Titlebar';
 import Header from '@/components/common/Header';
 import Sidebar from '@/components/common/Sidebar';
-import React from 'react';
 
 const BookOfBusiness = () => {
   return (
@@ -13,6 +15,7 @@ const BookOfBusiness = () => {
         <Header />
         <div>
           <Titlebar />
+          <Filterbar />
         </div>
       </div>
     </div>
