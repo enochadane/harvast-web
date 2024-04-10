@@ -14,7 +14,7 @@ const PrimaryButton = ({
   imageSrc,
   onClick,
 }: PrimaryButtonProps) => {
-  const buttonClasses = `flex justify-center bg-black px-5 rounded-3xl ${className}`;
+  const buttonClasses = `flex justify-center items-center bg-black px-5 rounded-3xl ${className}`;
 
   return (
     <div className="w-full">
