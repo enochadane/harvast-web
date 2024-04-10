@@ -4,6 +4,7 @@ import Filterbar from '@/components/book-of-business/Filterbar';
 import Titlebar from '@/components/book-of-business/Titlebar';
 import Header from '@/components/common/Header';
 import Sidebar from '@/components/common/Sidebar';
+import Table from '@/components/book-of-business/Table';
 
 const BookOfBusiness = () => {
   return (
@@ -16,6 +17,7 @@ const BookOfBusiness = () => {
         <div>
           <Titlebar />
           <Filterbar />
+          <Table />
         </div>
       </div>
     </div>
