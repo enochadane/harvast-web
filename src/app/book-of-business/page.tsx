@@ -5,6 +5,7 @@ import Titlebar from '@/components/book-of-business/Titlebar';
 import Header from '@/components/common/Header';
 import Sidebar from '@/components/common/Sidebar';
 import Table from '@/components/book-of-business/Table';
+import Pagination from '@/components/common/Pagination';
 
 const BookOfBusiness = () => {
   return (
@@ -18,6 +19,7 @@ const BookOfBusiness = () => {
           <Titlebar />
           <Filterbar />
           <Table />
+          <Pagination />
         </div>
       </div>
     </div>

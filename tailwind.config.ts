@@ -14,6 +14,7 @@ const config: Config = {
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
       colors: {
+        'custom-gray': '#F9F9F9',
         'gray-dark': '#727272',
         'gray-lighter': '#F2F2F2',
         'gray-light': '#E4E4E4',
