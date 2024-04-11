@@ -1,7 +1,31 @@
+import Header from '@/components/common/Header';
+import Sidebar from '@/components/common/Sidebar';
+import Stats from '@/components/home/Stats';
+import Titlebar from '@/components/home/Titlebar';
+
 export default function Home() {
+  const navItems = [{ title: 'Home', icon: '/images/icons/chart-pie.png' }];
+
+  const databaseItems = [
+    { title: 'Statistics', icon: '/images/icons/chart-line-up.png' },
+    {
+      title: 'Book of Business',
+      icon: '/images/icons/address-book.png',
+      route: '/book-of-business',
+    },
+  ];
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <h1>Harvast Web</h1>
+    <main className="flex min-h-screen">
+      <div className="w-1/6">
+        <Sidebar navItems={navItems} databaseItems={databaseItems} />
+      </div>
+      <div className="w-5/6">
+        <Header />
+        <div>
+          <Titlebar />
+          <Stats />
+        </div>
+      </div>
     </main>
   );
 }

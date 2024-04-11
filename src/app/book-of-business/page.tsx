@@ -8,10 +8,35 @@ import Table from '@/components/book-of-business/Table';
 import Pagination from '@/components/common/Pagination';
 
 const BookOfBusiness = () => {
+  const navItems = [
+    { title: 'Home', icon: '/images/icons/chart-pie.png' },
+    {
+      title: 'Notifications',
+      icon: '/images/icons/bell.png',
+    },
+    { title: 'Notes', icon: '/images/icons/note-blank.png' },
+    {
+      title: 'Tasks',
+      icon: '/images/icons/clipboard-text.png',
+    },
+    {
+      title: 'Calendars',
+      icon: '/images/icons/calendar.png',
+    },
+  ];
+
+  const databaseItems = [
+    { title: 'Analytics', icon: '/images/icons/chart-line-up.png' },
+    {
+      title: 'Contacts',
+      icon: '/images/icons/address-book.png',
+    },
+  ];
+
   return (
     <div className="flex h-full">
       <div className="w-1/6">
-        <Sidebar />
+        <Sidebar navItems={navItems} databaseItems={databaseItems} />
       </div>
       <div className="w-5/6">
         <Header />

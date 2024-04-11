@@ -25,6 +25,7 @@ const config: Config = {
         'blue-medium': '#4976F4',
         'orange-lightest': '#FBF4EC',
         'yellow-medium': '#D28E3D',
+        'custom-gray-lightest': '#FAFBFB',
       },
     },
   },

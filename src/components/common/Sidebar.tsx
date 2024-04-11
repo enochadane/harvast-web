@@ -2,38 +2,26 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
-const Sidebar = () => {
+type Item = {
+  title: string;
+  icon: string;
+};
+
+type SidebarProps = {
+  navItems: Item[];
+  databaseItems: Item[];
+};
+
+const Sidebar = ({ navItems, databaseItems }: SidebarProps) => {
+  const router = useRouter();
   const [activeIndex, setActiveIndex] = useState<number>(0);
 
   const handleItemClick = (index: number) => {
     setActiveIndex(index);
   };
-
-  const navItems = [
-    { title: 'Home', icon: '/images/icons/chart-pie.png' },
-    {
-      title: 'Notifications',
-      icon: '/images/icons/bell.png',
-    },
-    { title: 'Notes', icon: '/images/icons/note-blank.png' },
-    {
-      title: 'Tasks',
-      icon: '/images/icons/clipboard-text.png',
-    },
-    {
-      title: 'Calendars',
-      icon: '/images/icons/calendar.png',
-    },
-  ];
-
-  const databaseItems = [
-    { title: 'Analytics', icon: '/images/icons/chart-line-up.png' },
-    {
-      title: 'Contacts',
-      icon: '/images/icons/address-book.png',
-    },
-  ];
 
   const settingItems = [
     { title: 'Integrations', icon: '/images/icons/squares-four.png' },
@@ -44,9 +32,11 @@ const Sidebar = () => {
   ];
 
   return (
-    <div className="flex flex-col bg-white border-r border-gray-light h-full">
+    <div className="flex flex-col bg-custom-gray-lightest border-r border-gray-light h-full">
       <div className="flex items-center justify-center h-20 border-b border-gray-light">
-        <img src="/images/logo.png" alt="Logo" className="h-8" />
+        <Link href="/">
+          <img src="/images/logo.png" alt="Logo" className="h-8" />
+        </Link>
       </div>
       <nav className="flex flex-col py-5 px-3">
         {navItems.map((item, index) => (
@@ -68,6 +58,7 @@ const Sidebar = () => {
             <button
               key={index}
               className="flex items-center py-2 px-4 text-base font-medium rounded-lg text-[15px]"
+              onClick={() => router.push('/book-of-business')}
             >
               <img src={item.icon} alt={item.title} className="h-5 mr-2" />
               {item.title}
