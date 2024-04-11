@@ -1,5 +1,8 @@
+import React from 'react';
+
 import Header from '@/components/common/Header';
 import Sidebar from '@/components/common/Sidebar';
+import Leads from '@/components/home/Leads';
 import Stats from '@/components/home/Stats';
 import Titlebar from '@/components/home/Titlebar';
 
@@ -24,6 +27,7 @@ export default function Home() {
         <div>
           <Titlebar />
           <Stats />
+          <Leads />
         </div>
       </div>
     </main>

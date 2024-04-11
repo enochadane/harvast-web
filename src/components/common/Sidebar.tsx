@@ -8,6 +8,7 @@ import Link from 'next/link';
 type Item = {
   title: string;
   icon: string;
+  route?: string;
 };
 
 type SidebarProps = {
@@ -42,7 +43,12 @@ const Sidebar = ({ navItems, databaseItems }: SidebarProps) => {
         {navItems.map((item, index) => (
           <button
             key={index}
-            onClick={() => handleItemClick(index)}
+            onClick={() => {
+              handleItemClick(index);
+              if (index === 0 && item.route) {
+                router.push(item.route);
+              }
+            }}
             className={`flex items-center py-2 px-4 text-base font-medium rounded-lg ${activeIndex === index ? 'bg-gray-lighter text-black' : 'text-gray-dark'}`}
           >
             <img src={item.icon} alt={item.title} className="h-5 mr-2" />
@@ -58,7 +64,11 @@ const Sidebar = ({ navItems, databaseItems }: SidebarProps) => {
             <button
               key={index}
               className="flex items-center py-2 px-4 text-base font-medium rounded-lg text-[15px]"
-              onClick={() => router.push('/book-of-business')}
+              onClick={() => {
+                if (item.route) {
+                  router.push(item.route);
+                }
+              }}
             >
               <img src={item.icon} alt={item.title} className="h-5 mr-2" />
               {item.title}

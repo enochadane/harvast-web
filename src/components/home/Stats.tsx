@@ -1,5 +1,5 @@
 import React from 'react';
-import StatsCard from './StatsCard';
+import StatsCard from '@components/home/StatsCard';
 
 const Stats = () => {
   const stats = [
@@ -22,7 +22,7 @@ const Stats = () => {
   ];
 
   return (
-    <div className="flex justify-evenly p-5 space-x-5">
+    <div className="flex justify-evenly py-5 px-8 space-x-5">
       {stats.map((stat, index) => (
         <StatsCard key={index} name={stat.name} value={stat.value} />
       ))}

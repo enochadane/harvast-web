@@ -92,7 +92,7 @@ const tableHeaders = ['Name', 'Email', 'Phone', 'Temperature', 'Address'];
 
 const Table = () => {
   return (
-    <div className={`overflow-x-auto pl-8 pr-10 ${styles['scroll-container']}`}>
+    <div className={`overflow-x-auto ${styles['scroll-container']}`}>
       <table className="table-auto border-collapse w-full">
         <thead>
           <tr className="bg-gray-lightest border border-gray-light">
