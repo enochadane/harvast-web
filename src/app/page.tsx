@@ -5,6 +5,7 @@ import Sidebar from '@/components/common/Sidebar';
 import Leads from '@/components/home/Leads';
 import Stats from '@/components/home/Stats';
 import Titlebar from '@/components/home/Titlebar';
+import LeadGenerationStats from '@/components/home/LeadGenerationStats';
 
 export default function Home() {
   const navItems = [{ title: 'Home', icon: '/images/icons/chart-pie.png' }];
@@ -24,9 +25,10 @@ export default function Home() {
       </div>
       <div className="w-5/6">
         <Header />
-        <div>
+        <div className="pb-10">
           <Titlebar />
           <Stats />
+          <LeadGenerationStats />
           <Leads />
         </div>
       </div>
