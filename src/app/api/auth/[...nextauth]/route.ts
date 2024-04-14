@@ -7,8 +7,13 @@ const handler = NextAuth({
       clientId: process.env.COGNITO_CLIENT_ID!,
       clientSecret: process.env.COGNITO_CLIENT_SECRET!,
       issuer: process.env.COGNITO_ISSUER,
+      httpOptions: {
+        timeout: 400000,
+      },
     }),
   ],
+  callbacks: {},
+  secret: process.env.NEXTAUTH_SECRET,
 });
 
 export { handler as GET, handler as POST };
