@@ -4,8 +4,11 @@ import { Chart } from '@components/home/chart';
 
 const LeadGenerationStats = () => {
   return (
-    <div className="border rounded-lg m-8">
-      <div className="p-8">
+    <div
+      className="border rounded-lg m-8 overflow-x-auto"
+      style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+    >
+      <div className="p-8 min-w-[850px]">
         <h2 className="text-xl font-semibold">Lead Generation Stats</h2>
         <div>
           <div className="flex justify-between items-start">
@@ -61,7 +64,7 @@ const LeadGenerationStats = () => {
           </div>
         </div>
       </div>
-      <div className="h-[400px]">
+      <div className="h-[400px] min-w-[850px]">
         <Chart />
       </div>
     </div>

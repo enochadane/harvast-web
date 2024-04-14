@@ -1,4 +1,7 @@
-import React from 'react';
+/* eslint-disable @next/next/no-img-element */
+'use client';
+
+import React, { useState } from 'react';
 
 import Filterbar from '@/components/book-of-business/Filterbar';
 import Titlebar from '@/components/book-of-business/Titlebar';
@@ -8,6 +11,8 @@ import Table from '@/components/common/Table';
 import Pagination from '@/components/common/Pagination';
 
 const BookOfBusiness = () => {
+  const [openSidebar, setOpenSidebar] = useState(false);
+
   const navItems = [
     { title: 'Home', icon: '/images/icons/chart-pie.png', route: '/' },
     {
@@ -33,13 +38,32 @@ const BookOfBusiness = () => {
     },
   ];
 
+  const handleOpenSidebar = () => {
+    setOpenSidebar(true);
+  };
+
+  const handleCloseSidebar = () => {
+    setOpenSidebar(false);
+  };
+
   return (
     <div className="flex h-full">
-      <div className="w-1/6">
+      {openSidebar && (
+        <div className="absolute inset-0 z-20 bg-gray-light bg-opacity-70 lg:static">
+          <Sidebar navItems={navItems} databaseItems={databaseItems} />
+          <button
+            className="absolute top-0 right-0 m-8"
+            onClick={handleCloseSidebar}
+          >
+            <img src="/images/icons/close.png" alt="menu icon" height={24} />
+          </button>
+        </div>
+      )}
+      <div className="hidden lg:flex">
         <Sidebar navItems={navItems} databaseItems={databaseItems} />
       </div>
-      <div className="w-5/6">
-        <Header />
+      <div className="w-full overflow-x-hidden">
+        <Header onOpen={handleOpenSidebar} />
         <div>
           <Titlebar />
           <Filterbar />
