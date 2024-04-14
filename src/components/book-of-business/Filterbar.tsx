@@ -22,13 +22,13 @@ const Filterbar = () => {
   ];
 
   return (
-    <div className="flex justify-between pl-8 pr-16 py-7">
+    <div className="flex flex-col lg:flex-row justify-between space-y-5 lg:space-y-0 pl-8 pr-8 lg:pr-16 py-7">
       <nav className="flex">
         {navItems.map((item, index) => (
           <button
             key={index}
             onClick={() => handleItemClick(index)}
-            className={`flex items-center py-2 px-4 text-sm font-medium rounded-full ${activeIndex === index ? 'bg-gray-lighter text-black' : 'text-gray-dark'}`}
+            className={`flex items-center py-2 px-4 text-xs lg:text-sm font-medium rounded-full ${activeIndex === index ? 'bg-gray-lighter text-black' : 'text-gray-dark'}`}
           >
             {item.title}
           </button>

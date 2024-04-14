@@ -22,7 +22,7 @@ const Stats = () => {
   ];
 
   return (
-    <div className="flex justify-evenly py-5 px-8 space-x-5">
+    <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 py-5 px-8">
       {stats.map((stat, index) => (
         <StatsCard key={index} name={stat.name} value={stat.value} />
       ))}

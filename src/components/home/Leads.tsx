@@ -9,8 +9,8 @@ import PrimaryButton from '@components/common/PrimaryButton';
 const Leads = () => {
   return (
     <div className="p-8 mx-8 space-y-5 border border-gray-light rounded-[8px]">
-      <div className="flex justify-between items-center">
-        <div className="flex items-center space-x-5">
+      <div className="flex flex-col lg:flex-row space-y-5 lg:space-y-0 justify-between items-start lg:items-center">
+        <div className="flex flex-col md:flex-row md:items-center md:space-x-5 space-y-4 md:space-y-0">
           <h2 className="text-xl font-semibold">Leads</h2>
           <Searchbar />
         </div>

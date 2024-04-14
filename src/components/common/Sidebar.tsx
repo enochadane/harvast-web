@@ -12,16 +12,20 @@ type Item = {
 };
 
 type SidebarProps = {
+  onClose?: () => void;
   navItems: Item[];
   databaseItems: Item[];
 };
 
-const Sidebar = ({ navItems, databaseItems }: SidebarProps) => {
+const Sidebar = ({ onClose, navItems, databaseItems }: SidebarProps) => {
   const router = useRouter();
   const [activeIndex, setActiveIndex] = useState<number>(0);
 
   const handleItemClick = (index: number) => {
     setActiveIndex(index);
+    if (onClose) {
+      onClose();
+    }
   };
 
   const settingItems = [
@@ -33,7 +37,7 @@ const Sidebar = ({ navItems, databaseItems }: SidebarProps) => {
   ];
 
   return (
-    <div className="flex flex-col bg-custom-gray-lightest border-r border-gray-light h-full">
+    <div className="flex flex-col bg-custom-gray-lightest border-r border-gray-light h-full w-3/4 lg:w-56">
       <div className="flex items-center justify-center h-20 border-b border-gray-light">
         <Link href="/">
           <img src="/images/logo.png" alt="Logo" className="h-8" />
