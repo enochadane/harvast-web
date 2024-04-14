@@ -55,7 +55,7 @@ const BookOfBusiness = () => {
             className="absolute top-0 right-0 m-8"
             onClick={handleCloseSidebar}
           >
-            <img src="/images/icons/close.png" alt="menu icon" height={24} />
+            <img src="/images/icons/close.png" alt="close icon" height={24} />
           </button>
         </div>
       )}
