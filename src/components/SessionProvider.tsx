@@ -7,8 +7,8 @@ interface Props {
   children: ReactNode;
 }
 
-const Providers = (props: Props) => {
+const SessionWrapper = (props: Props) => {
   return <SessionProvider>{props.children}</SessionProvider>;
 };
 
-export default Providers;
+export default SessionWrapper;

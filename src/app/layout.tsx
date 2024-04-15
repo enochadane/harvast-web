@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 
-import Providers from '@/context/Providers';
+import SessionWrapper from '@/components/SessionProvider';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -18,10 +18,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <Providers>
+    <SessionWrapper>
+      <html lang="en">
         <body className={`h-[100vh] ${inter.className}`}>{children}</body>
-      </Providers>
-    </html>
+      </html>
+    </SessionWrapper>
   );
 }
