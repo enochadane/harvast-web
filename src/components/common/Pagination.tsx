@@ -12,17 +12,6 @@ const Pagination = () => {
     currentPage: 0,
   });
 
-  const calculateDisplayMessage = (
-    currentPage: number,
-    totalItems: number,
-    itemsPerPage: number
-  ) => {
-    const startIndex = (currentPage - 1) * itemsPerPage + 1;
-    let endIndex = currentPage * itemsPerPage;
-    endIndex = endIndex > totalItems ? totalItems : endIndex;
-    return { startIndex, endIndex };
-  };
-
   const handlePageChange = (pageNumber: any) => {
     setPaginationData({
       ...paginationData,

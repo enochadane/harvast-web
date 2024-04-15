@@ -31,6 +31,9 @@ const config: Config = {
         'custom-green-alt': '#589E67',
         'custom-gray-lighter-alt': '#E8E8E8',
       },
+      screens: {
+        'xl-2xl': '1350px',
+      },
     },
   },
   plugins: [],

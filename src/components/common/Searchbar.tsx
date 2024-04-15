@@ -10,7 +10,7 @@ const Searchbar = () => {
     setSearchText(e.target.value);
   };
 
-  const handleKeyDown = (e: any) => {
+  const handleKeyDown = () => {
     // if (e.key === 'Enter') {
     // }
   };

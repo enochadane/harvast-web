@@ -120,7 +120,7 @@ const Table = () => {
         <tbody>
           {data.map((row, index) => (
             <tr key={index}>
-              <td className="flex items-center space-x-5 py-3 px-4">
+              <td className="flex items-center min-w-[280px] space-x-5 py-3 px-4">
                 <input type="checkbox" className="form-checkbox h-4 w-4" />
                 <Image
                   src="https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250"
