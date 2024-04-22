@@ -7,18 +7,18 @@ import { signIn } from 'next-auth/react';
 import PrimaryButton from '@components/common/PrimaryButton';
 
 const Signin = () => {
-  const [phoneNumber, setPhoneNumber] = useState('');
-  const [password, setPassword] = useState('');
+  // const [phoneNumber, setPhoneNumber] = useState('');
+  // const [password, setPassword] = useState('');
 
-  const handlePhoneNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPhoneNumber(e.target.value);
-  };
+  // const handlePhoneNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   setPhoneNumber(e.target.value);
+  // };
 
-  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPassword(e.target.value);
-  };
+  // const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  //   setPassword(e.target.value);
+  // };
 
-  const handleCognitoSignIn = async () => {
+  const handleSignIn = async () => {
     signIn('cognito');
   };
 
@@ -35,8 +35,8 @@ const Signin = () => {
         </div>
       </button>
 
-      <div className="space-y-2">
-        <div>
+      <div className="space-y-2 w-full">
+        {/* <div>
           <label className="text-custom-gray-700 font-medium text-sm">
             Phone number
           </label>
@@ -69,17 +69,17 @@ const Signin = () => {
               />
             </div>
           </div>
-        </div>
+        </div> */}
 
-        <div className="flex justify-end">
+        {/* <div className="flex justify-end">
           <p className="text-sm text-custom-gray-600">Forgot password?</p>
-        </div>
+        </div> */}
 
         <div className="pt-8">
           <PrimaryButton
             label="Sign in"
             className="w-full py-3 text-white font-semibold"
-            onClick={handleCognitoSignIn}
+            onClick={handleSignIn}
           />
         </div>
       </div>
