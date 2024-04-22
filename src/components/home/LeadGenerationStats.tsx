@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
-import { Chart } from '@components/home/chart';
+import { Chart } from '@components/home/Chart';
 
 const LeadGenerationStats = () => {
   return (
