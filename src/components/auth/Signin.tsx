@@ -19,7 +19,9 @@ const Signin = () => {
   // };
 
   const handleSignIn = async () => {
-    signIn('cognito');
+    signIn('cognito', {
+      redirect: false,
+    });
   };
 
   return (
