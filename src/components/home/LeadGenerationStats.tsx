@@ -11,7 +11,7 @@ const LeadGenerationStats = () => {
       <div className="p-8 min-w-[850px]">
         <h2 className="text-xl font-semibold">Lead Generation Stats</h2>
         <div>
-          <div className="flex justify-between items-start">
+          <div className="flex flex-col space-y-5 xl:flex-row xl:space-y-0 justify-between items-start">
             <div>
               <div className="flex items-center space-x-5">
                 <p className="text-[32px] font-medium">23%</p>
@@ -30,27 +30,38 @@ const LeadGenerationStats = () => {
                 </p>
               </div>
             </div>
-            <div className="flex items-center space-x-5">
-              <button className="flex items-center px-2 py-2 space-x-2 border border-custom-gray-lighter-alt rounded-[4px]">
-                <span className="text-sm font-medium">WTD</span>
-                <span>
-                  <img src="/images/icons/caret-down.png" alt="dropdown icon" />
-                </span>
-              </button>
+            <div className="flex flex-col items-center space-x-0 space-y-5 lg:flex-row lg:space-y-0 lg:space-x-5">
+              <div className="flex items-center space-x-5">
+                <button className="flex items-center px-2 py-2 space-x-2 border border-custom-gray-lighter-alt rounded-[4px]">
+                  <span className="text-sm font-medium">WTD</span>
+                  <span>
+                    <img
+                      src="/images/icons/caret-down.png"
+                      alt="dropdown icon"
+                    />
+                  </span>
+                </button>
 
-              <button className="flex items-center px-2 py-2 space-x-2 border border-custom-gray-lighter-alt rounded-[4px]">
-                <span className="text-sm font-medium">MTD</span>
-                <span>
-                  <img src="/images/icons/caret-down.png" alt="dropdown icon" />
-                </span>
-              </button>
+                <button className="flex items-center px-2 py-2 space-x-2 border border-custom-gray-lighter-alt rounded-[4px]">
+                  <span className="text-sm font-medium">MTD</span>
+                  <span>
+                    <img
+                      src="/images/icons/caret-down.png"
+                      alt="dropdown icon"
+                    />
+                  </span>
+                </button>
 
-              <button className="flex items-center px-2 py-2 space-x-2 border border-custom-gray-lighter-alt rounded-[4px]">
-                <span className="text-sm font-medium">YTD</span>
-                <span>
-                  <img src="/images/icons/caret-down.png" alt="dropdown icon" />
-                </span>
-              </button>
+                <button className="flex items-center px-2 py-2 space-x-2 border border-custom-gray-lighter-alt rounded-[4px]">
+                  <span className="text-sm font-medium">YTD</span>
+                  <span>
+                    <img
+                      src="/images/icons/caret-down.png"
+                      alt="dropdown icon"
+                    />
+                  </span>
+                </button>
+              </div>
 
               <button className="flex items-center px-2 py-2 space-x-2 border border-custom-gray-lighter-alt rounded-[4px]">
                 <span className="text-sm font-medium">
