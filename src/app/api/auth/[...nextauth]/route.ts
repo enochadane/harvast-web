@@ -41,7 +41,7 @@ const handler = NextAuth({
     },
     async redirect({ url, baseUrl }) {
       console.log(url, baseUrl, 'redirect callback called');
-      return baseUrl;
+      return url;
     },
     async session({ session, token }) {
       if (token.accessToken) {
