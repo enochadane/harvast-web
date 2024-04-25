@@ -19,7 +19,10 @@ const Signin = () => {
   // };
 
   const handleSignIn = async () => {
-    signIn('cognito');
+    signIn('cognito', {
+      callbackUrl: process.env.NEXTAUTH_URL,
+      redirect: true,
+    });
   };
 
   return (
