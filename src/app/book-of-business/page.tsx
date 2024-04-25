@@ -1,9 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
-import BookOfBusinessComponent from '@/components/book-of-business/BookOfBusinessComponent';
 import React from 'react';
+import { useSession } from 'next-auth/react';
+
+import BookOfBusinessComponent from '@/components/book-of-business/BookOfBusinessComponent';
+import Auth from '../auth/page';
 
 const BookOfBusiness = () => {
-  return <BookOfBusinessComponent />;
+  const { data } = useSession();
+
+  return !data ? <Auth /> : <BookOfBusinessComponent />;
 };
 
 export default BookOfBusiness;
