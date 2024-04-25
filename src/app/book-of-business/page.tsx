@@ -3,12 +3,12 @@ import React from 'react';
 import { useSession } from 'next-auth/react';
 
 import BookOfBusinessComponent from '@/components/book-of-business/BookOfBusinessComponent';
-import Auth from '../auth/page';
+import Signin from '@/components/auth/Signin';
 
 const BookOfBusiness = () => {
   const { data } = useSession();
 
-  return !data ? <Auth /> : <BookOfBusinessComponent />;
+  return !data ? <Signin /> : <BookOfBusinessComponent />;
 };
 
 export default BookOfBusiness;
