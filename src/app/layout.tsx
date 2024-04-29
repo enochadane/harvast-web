@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 
 import SessionWrapper from '@/components/SessionProvider';
+import { ProfileContextWrapper } from '@/context/ProfileContext';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -20,7 +21,9 @@ export default function RootLayout({
   return (
     <SessionWrapper>
       <html lang="en">
-        <body className={`h-[100vh] ${inter.className}`}>{children}</body>
+        <ProfileContextWrapper>
+          <body className={`h-[100vh] ${inter.className}`}>{children}</body>
+        </ProfileContextWrapper>
       </html>
     </SessionWrapper>
   );

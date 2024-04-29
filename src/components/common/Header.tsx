@@ -1,16 +1,22 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
+import { signOut } from 'next-auth/react';
 
 import Searchbar from '@components/common/Searchbar';
+import { useProfileContext } from '@/context/ProfileContext';
+import PrimaryButton from './PrimaryButton';
 
 type HeaderProps = {
   onOpen: () => void;
 };
 
 const Header = ({ onOpen }: HeaderProps) => {
+  const [openDropdown, setOpenDropdown] = useState(false);
+  const { firstName, lastName, imageURL } = useProfileContext();
+
   return (
     <header className="flex justify-between items-center min-w-[400px] border-b border-gray-light px-5 md:px-10 xl:px-16 space-x-4 lg:space-x-0 h-20">
       <button className="flex lg:hidden w-7" onClick={() => onOpen()}>
@@ -28,16 +34,21 @@ const Header = ({ onOpen }: HeaderProps) => {
           <img src="/images/icons/question.png" alt="question icon" />
           <p className="text-sm text-gray-dark font-medium">Help Center</p>
         </div>
-        <div className="flex items-center space-x-3 cursor-pointer">
+        <div
+          className="flex items-center space-x-3 cursor-pointer relative"
+          onClick={() => {
+            setOpenDropdown(!openDropdown);
+          }}
+        >
           <Image
-            src="https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250"
+            src={imageURL}
             alt="User Profile"
             width={35}
             height={35}
             className="rounded-full"
           />
           <div className="hidden md:flex items-center">
-            <p className="text-sm font-medium">Brian F.</p>
+            <p className="text-sm font-medium">{`${firstName} ${lastName}`}</p>
           </div>
           <div className="w-7">
             <img
@@ -46,6 +57,19 @@ const Header = ({ onOpen }: HeaderProps) => {
               height={20}
             />
           </div>
+          {openDropdown && (
+            <div className="absolute flex justify-center bg-custom-gray w-48 top-10 right-0 py-5 border rounded-lg">
+              <div>
+                <PrimaryButton
+                  label="Sign out"
+                  onClick={() => {
+                    signOut();
+                  }}
+                  className="text-white py-2 px-3"
+                />
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </header>
