@@ -1,26 +1,28 @@
 import React from 'react';
 import StatsCard from '@components/home/StatsCard';
 import { useLeadsContext } from '@/context/LeadsContext';
+import { useClientsContext } from '@/context/ClientsContext';
 
 const Stats = () => {
   const { paginationData, conversationsCount } = useLeadsContext();
+  const { clientsCount } = useClientsContext();
 
   const stats = [
     {
       name: 'Leads Created',
-      value: paginationData.totalItems.toString(),
+      value: paginationData.totalItems,
     },
     {
       name: 'Meetings',
-      value: '0',
+      value: 'TBD',
     },
     {
       name: 'Conversations',
-      value: conversationsCount.toString(),
+      value: conversationsCount,
     },
     {
       name: 'Clients',
-      value: '2',
+      value: clientsCount,
     },
   ];
 

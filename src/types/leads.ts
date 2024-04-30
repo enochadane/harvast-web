@@ -1,14 +1,17 @@
 import { Dispatch, SetStateAction } from 'react';
+import { IClient } from '@/types/clients';
 
 export interface ILead {
   location: ILocation;
   client: IClient;
-  agent: {
-    uuid: string;
-    firstName: string;
-    lastName: string;
-    avatarUrl: string;
-  };
+  agent: IAgent;
+}
+
+export interface IAgent {
+  uuid: string;
+  firstName: string;
+  lastName: string;
+  avatarUrl: string;
 }
 
 export interface ILocation {
@@ -35,14 +38,6 @@ export interface ILocation {
   notes: string;
   has_appointment: boolean;
   leadTemperature: string;
-}
-
-export interface IClient {
-  uuid: string;
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
 }
 
 export interface IPaginationData {

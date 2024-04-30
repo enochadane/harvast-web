@@ -57,7 +57,7 @@ export const LeadsContextWrapper = (props: any) => {
       try {
         if (session?.id_token && session.uuid) {
           const response = await fetch(
-            `https://app.dev-api.qanvass.net/dev/leads/${session?.uuid}?by=agent`,
+            `${process.env.BACKEND_URL}/leads/${session?.uuid}?by=agent`,
             {
               method: 'GET',
               headers: {
@@ -84,7 +84,7 @@ export const LeadsContextWrapper = (props: any) => {
     };
 
     fetchData();
-  }, [paginationData, session?.id_token, session?.uuid]);
+  }, [session?.id_token, session?.uuid]);
 
   return (
     <LeadsContext.Provider value={sharedState}>

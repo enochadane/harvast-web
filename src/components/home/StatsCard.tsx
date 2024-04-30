@@ -2,7 +2,7 @@ import React from 'react';
 
 type StatsCardProps = {
   name: string;
-  value: string;
+  value: string | number;
 };
 
 const StatsCard = ({ name, value }: StatsCardProps) => {
