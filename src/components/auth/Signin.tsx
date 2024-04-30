@@ -27,19 +27,20 @@ const Signin = () => {
 
   return (
     <div className="flex flex-col justify-center items-center h-[100vh] space-y-4 pb-12">
-      <button className="flex justify-center">
-        <div className="">
-          <img
-            src="/images/logo.png"
-            alt="logo"
-            height={250}
-            className="w-full h-auto"
-          />
-        </div>
-      </button>
+      <div className="flex flex-col justify-center items-center h-[100vh] space-y-4 pb-12">
+        <button className="flex justify-center">
+          <div className="">
+            <img
+              src="/images/logo.png"
+              alt="logo"
+              height={250}
+              className="w-full h-auto"
+            />
+          </div>
+        </button>
 
-      <div className="space-y-2 w-full">
-        {/* <div>
+        <div className="space-y-2 w-full">
+          {/* <div>
           <label className="text-custom-gray-700 font-medium text-sm">
             Phone number
           </label>
@@ -74,16 +75,17 @@ const Signin = () => {
           </div>
         </div> */}
 
-        {/* <div className="flex justify-end">
+          {/* <div className="flex justify-end">
           <p className="text-sm text-custom-gray-600">Forgot password?</p>
         </div> */}
 
-        <div className="pt-8">
-          <PrimaryButton
-            label="Sign in"
-            className="w-full py-3 text-white font-semibold"
-            onClick={handleSignIn}
-          />
+          <div className="pt-8">
+            <PrimaryButton
+              label="Sign in"
+              className="w-full py-3 text-white font-semibold"
+              onClick={handleSignIn}
+            />
+          </div>
         </div>
       </div>
     </div>

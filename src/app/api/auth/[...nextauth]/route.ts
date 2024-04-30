@@ -29,31 +29,38 @@ const handler = NextAuth({
           credentials,
           'signin callback called'
         );
+
+        if (!user) {
+          return false;
+        }
+
+        return true;
       } catch (error) {
         console.log('Error in cognito signin', error);
         return false;
       }
-
-      if (!user) {
-        return false;
-      }
-      return true;
     },
     async redirect({ url, baseUrl }) {
       console.log(url, baseUrl, 'redirect callback called');
       return url;
     },
-    async session({ session, token }) {
-      if (token.accessToken) {
-        session.accessToken = token.accessToken as string;
+    async jwt({ token, account }) {
+      if (account) {
+        token = Object.assign({}, token, {
+          id_token: account.id_token,
+        });
       }
-      console.log(session, token, 'session callback called');
-      return session;
-    },
-    async jwt({ token, user, account }) {
-      token.accessToken = account?.access_token;
-      console.log(user, 'jwt callback called');
       return token;
+    },
+    async session({ session, token }) {
+      if (session) {
+        session = Object.assign({}, session, {
+          id_token: token.id_token,
+          uuid: token.sub,
+        });
+        console.log(session, token, 'session callback');
+      }
+      return session;
     },
   },
   secret: process.env.NEXTAUTH_SECRET,

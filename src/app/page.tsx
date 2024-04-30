@@ -5,10 +5,10 @@ import React from 'react';
 import { useSession } from 'next-auth/react';
 
 import HomePageComponent from '@/components/home/HomePageComponent';
-import Auth from './auth/page';
+import Signin from '@/components/auth/Signin';
 
 export default function Home() {
   const { data } = useSession();
 
-  return !data ? <Auth /> : <HomePageComponent />;
+  return !data ? <Signin /> : <HomePageComponent />;
 }
