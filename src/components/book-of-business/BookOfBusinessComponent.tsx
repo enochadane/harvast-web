@@ -9,9 +9,11 @@ import Header from '@/components/common/Header';
 import Sidebar from '@/components/common/Sidebar';
 import Table from '@/components/common/Table';
 import Pagination from '@/components/common/Pagination';
+import { useLeadsContext } from '@/context/LeadsContext';
 
 const BookOfBusinessComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
+  const { leads } = useLeadsContext();
 
   const navItems = [
     { title: 'Home', icon: '/images/icons/chart-pie.png', route: '/' },
@@ -68,7 +70,7 @@ const BookOfBusinessComponent = () => {
           <Titlebar />
           <Filterbar />
           <div className="px-8">
-            <Table />
+            <Table leads={leads} />
           </div>
           <Pagination />
         </div>

@@ -5,6 +5,7 @@ import './globals.css';
 
 import SessionWrapper from '@/components/SessionProvider';
 import { ProfileContextWrapper } from '@/context/ProfileContext';
+import { LeadsContextWrapper } from '@/context/LeadsContext';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -22,7 +23,9 @@ export default function RootLayout({
     <SessionWrapper>
       <html lang="en">
         <ProfileContextWrapper>
-          <body className={`h-[100vh] ${inter.className}`}>{children}</body>
+          <LeadsContextWrapper>
+            <body className={`h-[100vh] ${inter.className}`}>{children}</body>
+          </LeadsContextWrapper>
         </ProfileContextWrapper>
       </html>
     </SessionWrapper>

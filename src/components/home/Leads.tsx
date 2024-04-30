@@ -5,8 +5,11 @@ import React from 'react';
 import Table from '@components/common/Table';
 import Searchbar from '@components/common/Searchbar';
 import PrimaryButton from '@components/common/PrimaryButton';
+import { useLeadsContext } from '@/context/LeadsContext';
 
 const Leads = () => {
+  const { leads } = useLeadsContext();
+
   return (
     <div className="p-8 mx-8 space-y-5 border border-gray-light rounded-[8px]">
       <div className="flex flex-col lg:flex-row space-y-5 lg:space-y-0 justify-between items-start lg:items-center">
@@ -33,7 +36,7 @@ const Leads = () => {
           </div>
         </div>
       </div>
-      <Table />
+      <Table leads={leads} />
     </div>
   );
 };
