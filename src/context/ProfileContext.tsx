@@ -37,24 +37,26 @@ export const ProfileContextWrapper = (props: any) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(
-          `https://app.dev-api.qanvass.net/dev/agent/${session?.uuid}`,
-          {
-            method: 'GET',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: session?.id_token as string,
-            },
-          }
-        );
+        if (session?.id_token && session.uuid) {
+          const response = await fetch(
+            `https://app.dev-api.qanvass.net/dev/agent/${session?.uuid}`,
+            {
+              method: 'GET',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: session?.id_token as string,
+              },
+            }
+          );
 
-        const data = await response.json();
+          const data = await response.json();
 
-        const agent = data.agent;
-        setFirstName(agent.firstName);
-        setLastName(agent.lastName);
-        setImageURL(agent.avatarUrl);
-        setLoading(false);
+          const agent = data.agent;
+          setFirstName(agent.firstName);
+          setLastName(agent.lastName);
+          setImageURL(agent.avatarUrl);
+          setLoading(false);
+        }
       } catch (error) {
         console.error('Failed to fetch data:', error);
       }

@@ -54,6 +54,8 @@ export interface IPaginationData {
 export interface ILeadsContextProps {
   leads: ILead[];
   setLeads: Dispatch<SetStateAction<ILead[]>>;
+  conversationsCount: number;
+  setConversationsCount: Dispatch<SetStateAction<number>>;
   loading: boolean;
   setLoading: Dispatch<SetStateAction<boolean>>;
   paginationData: IPaginationData;

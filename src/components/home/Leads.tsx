@@ -6,6 +6,7 @@ import Table from '@components/common/Table';
 import Searchbar from '@components/common/Searchbar';
 import PrimaryButton from '@components/common/PrimaryButton';
 import { useLeadsContext } from '@/context/LeadsContext';
+import Pagination from '../common/Pagination';
 
 const Leads = () => {
   const { leads } = useLeadsContext();
@@ -37,6 +38,7 @@ const Leads = () => {
         </div>
       </div>
       <Table leads={leads} />
+      <Pagination />
     </div>
   );
 };

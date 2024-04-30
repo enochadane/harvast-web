@@ -7,7 +7,7 @@ import { usePagination } from '@/hooks/usePagination';
 
 const Pagination = () => {
   const [paginationData, setPaginationData] = useState({
-    totalItems: 100,
+    totalItems: 3,
     itemsPerPage: 10,
     currentPage: 0,
   });
@@ -15,7 +15,7 @@ const Pagination = () => {
   const handlePageChange = (pageNumber: any) => {
     setPaginationData({
       ...paginationData,
-      currentPage: pageNumber - 1,
+      currentPage: pageNumber,
     });
   };
 

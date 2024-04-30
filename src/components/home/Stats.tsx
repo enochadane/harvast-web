@@ -3,7 +3,7 @@ import StatsCard from '@components/home/StatsCard';
 import { useLeadsContext } from '@/context/LeadsContext';
 
 const Stats = () => {
-  const { paginationData } = useLeadsContext();
+  const { paginationData, conversationsCount } = useLeadsContext();
 
   const stats = [
     {
@@ -16,7 +16,7 @@ const Stats = () => {
     },
     {
       name: 'Conversations',
-      value: '162',
+      value: conversationsCount.toString(),
     },
     {
       name: 'Clients',
