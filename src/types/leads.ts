@@ -41,14 +41,14 @@ export interface ILocation {
 }
 
 export interface IPaginationData {
-  currentPage: number;
-  itemsPerPage: number;
-  totalItems: number;
+  page: number;
 }
 
 export interface ILeadsContextProps {
   leads: ILead[];
   setLeads: Dispatch<SetStateAction<ILead[]>>;
+  leadsCount: number;
+  setLeadsCount: Dispatch<SetStateAction<number>>;
   conversationsCount: number;
   setConversationsCount: Dispatch<SetStateAction<number>>;
   loading: boolean;

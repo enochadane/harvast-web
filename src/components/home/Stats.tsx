@@ -4,13 +4,13 @@ import { useLeadsContext } from '@/context/LeadsContext';
 import { useClientsContext } from '@/context/ClientsContext';
 
 const Stats = () => {
-  const { paginationData, conversationsCount } = useLeadsContext();
+  const { leadsCount, conversationsCount } = useLeadsContext();
   const { clientsCount } = useClientsContext();
 
   const stats = [
     {
       name: 'Leads Created',
-      value: paginationData.totalItems,
+      value: leadsCount,
     },
     {
       name: 'Meetings',

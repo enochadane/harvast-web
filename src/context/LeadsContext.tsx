@@ -15,25 +15,24 @@ import { countLeadsByInterest } from '@/utils/countLeadsByInterestLevel';
 export const LeadsContext = createContext<ILeadsContextProps>({
   leads: [] as ILead[],
   setLeads: () => {},
+  leadsCount: 0,
+  setLeadsCount: () => {},
   conversationsCount: 0,
   setConversationsCount: () => {},
   loading: true,
   setLoading: () => {},
   paginationData: {
-    currentPage: 1,
-    itemsPerPage: 10,
-    totalItems: 10,
+    page: 0,
   },
   setPaginationData: () => {},
 });
 
 export const LeadsContextWrapper = (props: any) => {
   const [leads, setLeads] = useState<ILead[]>([]);
+  const [leadsCount, setLeadsCount] = useState<number>(0);
   const [conversationsCount, setConversationsCount] = useState<number>(0);
   const [paginationData, setPaginationData] = useState<IPaginationData>({
-    currentPage: 0,
-    itemsPerPage: 0,
-    totalItems: 0,
+    page: 0,
   });
   const [loading, setLoading] = useState(false);
   const { data: session } = useSession();
@@ -41,15 +40,17 @@ export const LeadsContextWrapper = (props: any) => {
   const sharedState: ILeadsContextProps = useMemo(
     () => ({
       leads,
+      leadsCount,
       conversationsCount,
       paginationData,
       loading,
       setLeads,
+      setLeadsCount,
       setConversationsCount,
       setPaginationData,
       setLoading,
     }),
-    [conversationsCount, leads, loading, paginationData]
+    [conversationsCount, leads, leadsCount, loading, paginationData]
   );
 
   useEffect(() => {
@@ -57,7 +58,7 @@ export const LeadsContextWrapper = (props: any) => {
       try {
         if (session?.id_token && session.uuid) {
           const response = await fetch(
-            `${process.env.BACKEND_URL}/leads/${session?.uuid}?by=agent`,
+            `${process.env.BACKEND_URL}/leads/${session?.uuid}?by=agent&page=${paginationData?.page}`,
             {
               method: 'GET',
               headers: {
@@ -71,11 +72,11 @@ export const LeadsContextWrapper = (props: any) => {
 
           const leads = data.leads;
           setLeads(leads);
+          setLeadsCount(leads.length);
 
           const conversations = countLeadsByInterest(leads);
           setConversationsCount(conversations);
 
-          setPaginationData({ ...paginationData, totalItems: leads.length });
           setLoading(false);
         }
       } catch (error) {
@@ -84,7 +85,7 @@ export const LeadsContextWrapper = (props: any) => {
     };
 
     fetchData();
-  }, [session?.id_token, session?.uuid]);
+  }, [paginationData?.page, session?.id_token, session?.uuid]);
 
   return (
     <LeadsContext.Provider value={sharedState}>
