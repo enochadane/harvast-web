@@ -45,7 +45,7 @@ const Table = ({ leads }: TableProps) => {
               <td className="flex items-center min-w-[280px] space-x-5 py-3 px-4">
                 <input type="checkbox" className="form-checkbox h-4 w-4" />
                 <Image
-                  src={lead.agent.avatarUrl}
+                  src={lead.agent.avatarUrl ? lead.agent.avatarUrl : ''}
                   alt="User Profile"
                   width={24}
                   height={24}

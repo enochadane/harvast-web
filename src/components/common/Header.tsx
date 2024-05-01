@@ -41,7 +41,7 @@ const Header = ({ onOpen }: HeaderProps) => {
           }}
         >
           <Image
-            src={imageURL}
+            src={imageURL ? imageURL : ''}
             alt="User Profile"
             width={35}
             height={35}
