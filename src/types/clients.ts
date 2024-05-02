@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { IAgent } from '@/types/leads';
 import { Dispatch, SetStateAction } from 'react';
 
@@ -14,6 +15,10 @@ export interface IClient {
   agent: IAgent;
 }
 
+export interface CreateClientResponse {
+  uuid: string;
+}
+
 export interface IClientsContextProps {
   clients: IClient[];
   setClients: Dispatch<SetStateAction<IClient[]>>;
@@ -21,4 +26,10 @@ export interface IClientsContextProps {
   setClientsCount: Dispatch<SetStateAction<number>>;
   loading: boolean;
   setLoading: Dispatch<SetStateAction<boolean>>;
+  createClient: (clientData: any) => Promise<{
+    uuid: string;
+  }>;
+  createLocation: (locationData: any) => Promise<{
+    success: boolean;
+  }>;
 }

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 'use client';
 
 import React, {
@@ -8,6 +9,7 @@ import React, {
   useState,
 } from 'react';
 import { useSession } from 'next-auth/react';
+import { v4 as uuidv4 } from 'uuid';
 
 import { IClient, IClientsContextProps } from '@/types/clients';
 
@@ -18,6 +20,16 @@ export const ClientsContext = createContext<IClientsContextProps>({
   setClientsCount: () => {},
   loading: true,
   setLoading: () => {},
+  createClient: async (clientData: any) => {
+    return {
+      uuid: '',
+    };
+  },
+  createLocation: async (locationData: any) => {
+    return {
+      success: false,
+    };
+  },
 });
 
 export const ClientsContextWrapper = (props: any) => {
@@ -27,6 +39,38 @@ export const ClientsContextWrapper = (props: any) => {
   const [loading, setLoading] = useState(false);
   const { data: session } = useSession();
 
+  const createClient = async (clientData: any) => {
+    const clientUuid = uuidv4();
+    const response = await fetch(`${process.env.BACKEND_URL}/client`, {
+      method: 'PUT',
+      body: JSON.stringify({
+        uuid: clientUuid,
+        ...clientData,
+        agentUuid: session?.uuid,
+      }),
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: session?.id_token as string,
+      },
+    });
+    console.log('put client response: ', response);
+
+    return { uuid: clientUuid };
+  };
+
+  const createLocation = async (locationData: any) => {
+    const response = await fetch(`${process.env.BACKEND_URL}/location`, {
+      method: 'PUT',
+      body: JSON.stringify({ ...locationData, agentUuid: session?.uuid }),
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: session?.id_token as string,
+      },
+    });
+    console.log('put location response: ', response);
+    return { success: response.ok };
+  };
+
   const sharedState: IClientsContextProps = useMemo(
     () => ({
       clients,
@@ -35,7 +79,10 @@ export const ClientsContextWrapper = (props: any) => {
       setClients,
       setClientsCount,
       setLoading,
+      createClient,
+      createLocation,
     }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [clients, clientsCount, loading]
   );
 
