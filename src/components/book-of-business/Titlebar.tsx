@@ -4,7 +4,11 @@
 import React, { useState } from 'react';
 import PrimaryButton from '@components/common/PrimaryButton';
 
-const Titlebar = () => {
+type TitlebarProps = {
+  onContactsPopup: (open: boolean) => void;
+};
+
+const Titlebar = ({ onContactsPopup }: TitlebarProps) => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
 
   const handleItemClick = (index: number) => {
@@ -71,7 +75,7 @@ const Titlebar = () => {
             label="Add Contact"
             imageSrc="/images/icons/plus.png"
             className="rounded-md py-2 text-sm text-white font-medium"
-            onClick={() => {}}
+            onClick={() => onContactsPopup(true)}
           />
         </div>
       </div>

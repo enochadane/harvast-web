@@ -10,9 +10,11 @@ import Sidebar from '@/components/common/Sidebar';
 import Table from '@/components/common/Table';
 import Pagination from '@/components/common/Pagination';
 import { useLeadsContext } from '@/context/LeadsContext';
+import ImportContacts from '@components/book-of-business/ImportContacts';
 
 const BookOfBusinessComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
+  const [openContactsPopup, setOpenContactsPopup] = useState(false);
   const { leads } = useLeadsContext();
 
   const navItems = [
@@ -48,8 +50,15 @@ const BookOfBusinessComponent = () => {
     setOpenSidebar(false);
   };
 
+  const handleContactsPopup = (open: boolean) => {
+    setOpenContactsPopup(open);
+  };
+
   return (
     <div className="flex h-full">
+      {openContactsPopup && (
+        <ImportContacts onContactsPopup={handleContactsPopup} />
+      )}
       {openSidebar && (
         <div className="absolute inset-0 z-20 bg-gray-light bg-opacity-70 lg:static">
           <Sidebar navItems={navItems} databaseItems={databaseItems} />
@@ -67,7 +76,7 @@ const BookOfBusinessComponent = () => {
       <div className="w-full overflow-x-hidden">
         <Header onOpen={handleOpenSidebar} />
         <div>
-          <Titlebar />
+          <Titlebar onContactsPopup={handleContactsPopup} />
           <Filterbar />
           <div className="px-8">
             <Table leads={leads} />
