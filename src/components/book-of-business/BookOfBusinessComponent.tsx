@@ -11,11 +11,30 @@ import Table from '@/components/common/Table';
 import Pagination from '@/components/common/Pagination';
 import { useLeadsContext } from '@/context/LeadsContext';
 import ImportContacts from '@components/book-of-business/ImportContacts';
+import { useClientsContext } from '@/context/ClientsContext';
+import { filterLeads, mergeLeadsAndClients } from '@/utils/filterLeads';
+import { useFilterContext } from '@/context/FilterContext';
+import { LeadOrClientContact } from '@/types/leads';
 
 const BookOfBusinessComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
   const [openContactsPopup, setOpenContactsPopup] = useState(false);
-  const { leads } = useLeadsContext();
+  const { leads: unfilteredLeads } = useLeadsContext();
+  const { clients } = useClientsContext();
+  const { activeFilterIndex } = useFilterContext();
+
+  let leads: LeadOrClientContact[] = [];
+
+  if (activeFilterIndex === 0) {
+    leads = mergeLeadsAndClients(unfilteredLeads, clients);
+  } else if (activeFilterIndex === 1) {
+    leads = unfilteredLeads;
+  } else if (activeFilterIndex === 2) {
+    leads = filterLeads(unfilteredLeads, 'prospects');
+  } else if (activeFilterIndex === 3) {
+    leads = filterLeads(unfilteredLeads, 'clients');
+    console.log(leads, 'leads');
+  }
 
   const navItems = [
     { title: 'Home', icon: '/images/icons/chart-pie.png', route: '/' },

@@ -44,11 +44,17 @@ export interface IPaginationData {
   page: number;
 }
 
+export type LeadOrClientContact =
+  | ILead
+  | { client: IClient; location?: ILocation; agent?: IAgent };
+
 export interface ILeadsContextProps {
   leads: ILead[];
   setLeads: Dispatch<SetStateAction<ILead[]>>;
   leadsCount: number;
   setLeadsCount: Dispatch<SetStateAction<number>>;
+  clientsCount: number;
+  setClientsCount: Dispatch<SetStateAction<number>>;
   conversationsCount: number;
   setConversationsCount: Dispatch<SetStateAction<number>>;
   loading: boolean;

@@ -7,6 +7,7 @@ import SessionWrapper from '@/components/SessionProvider';
 import { ProfileContextWrapper } from '@/context/ProfileContext';
 import { LeadsContextWrapper } from '@/context/LeadsContext';
 import { ClientsContextWrapper } from '@/context/ClientsContext';
+import { FilterContextWrapper } from '@/context/FilterContext';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -26,7 +27,11 @@ export default function RootLayout({
         <ProfileContextWrapper>
           <LeadsContextWrapper>
             <ClientsContextWrapper>
-              <body className={`h-[100vh] ${inter.className}`}>{children}</body>
+              <FilterContextWrapper>
+                <body className={`h-[100vh] ${inter.className}`}>
+                  {children}
+                </body>
+              </FilterContextWrapper>
             </ClientsContextWrapper>
           </LeadsContextWrapper>
         </ProfileContextWrapper>

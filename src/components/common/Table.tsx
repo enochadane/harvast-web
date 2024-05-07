@@ -4,12 +4,12 @@ import Image from 'next/image';
 import { SlOptionsVertical } from 'react-icons/sl';
 
 import styles from './Scrollbar.module.css';
-import { ILead } from '@/types/leads';
+import { LeadOrClientContact } from '@/types/leads';
 
 const tableHeaders = ['Name', 'Email', 'Phone', 'Temperature', 'Address'];
 
 type TableProps = {
-  leads: ILead[];
+  leads: LeadOrClientContact[];
 };
 
 const Table = ({ leads }: TableProps) => {
@@ -45,7 +45,7 @@ const Table = ({ leads }: TableProps) => {
               <td className="flex items-center min-w-[280px] space-x-5 py-3 px-4">
                 <input type="checkbox" className="form-checkbox h-4 w-4" />
                 <Image
-                  src={lead.agent.avatarUrl ? lead.agent.avatarUrl : ''}
+                  src="https://placehold.co/800@2x.png"
                   alt="User Profile"
                   width={24}
                   height={24}
@@ -62,15 +62,15 @@ const Table = ({ leads }: TableProps) => {
               <td className="py-3 px-4">
                 <span
                   className={`text-xs font-medium py-1 px-2 capitalize
-                    ${lead.location.leadTemperature === 'hot' ? 'bg-lavender-light text-purple-dark' : ''} 
-                    ${lead.location.leadTemperature === 'cold' ? 'bg-blue-lightest text-blue-medium' : ''}
-                    ${lead.location.leadTemperature === 'warm' ? 'bg-orange-lightest text-yellow-medium' : ''}`}
+                    ${lead.location?.leadTemperature === 'hot' ? 'bg-lavender-light text-purple-dark' : ''} 
+                    ${lead.location?.leadTemperature === 'cold' ? 'bg-blue-lightest text-blue-medium' : ''}
+                    ${lead.location?.leadTemperature === 'warm' ? 'bg-orange-lightest text-yellow-medium' : ''}`}
                 >
-                  {lead.location.leadTemperature}
+                  {lead.location?.leadTemperature}
                 </span>
               </td>
               <td className="py-3 px-4 text-sm text-gray-dark">
-                {lead.location.address1}
+                {lead.location?.address1}
               </td>
               <td className="py-3 px-4 flex justify-center">
                 <SlOptionsVertical fill="black" />
