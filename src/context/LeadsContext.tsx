@@ -11,12 +11,15 @@ import { useSession } from 'next-auth/react';
 
 import { ILead, ILeadsContextProps, IPaginationData } from '@/types/leads';
 import { countLeadsByInterest } from '@/utils/countLeadsByInterestLevel';
+import { filterLeads } from '@/utils/filterLeads';
 
 export const LeadsContext = createContext<ILeadsContextProps>({
   leads: [] as ILead[],
   setLeads: () => {},
   leadsCount: 0,
   setLeadsCount: () => {},
+  clientsCount: 0,
+  setClientsCount: () => {},
   conversationsCount: 0,
   setConversationsCount: () => {},
   loading: true,
@@ -30,6 +33,7 @@ export const LeadsContext = createContext<ILeadsContextProps>({
 export const LeadsContextWrapper = (props: any) => {
   const [leads, setLeads] = useState<ILead[]>([]);
   const [leadsCount, setLeadsCount] = useState<number>(0);
+  const [clientsCount, setClientsCount] = useState<number>(0);
   const [conversationsCount, setConversationsCount] = useState<number>(0);
   const [paginationData, setPaginationData] = useState<IPaginationData>({
     page: 0,
@@ -41,16 +45,25 @@ export const LeadsContextWrapper = (props: any) => {
     () => ({
       leads,
       leadsCount,
+      clientsCount,
       conversationsCount,
       paginationData,
       loading,
       setLeads,
       setLeadsCount,
+      setClientsCount,
       setConversationsCount,
       setPaginationData,
       setLoading,
     }),
-    [conversationsCount, leads, leadsCount, loading, paginationData]
+    [
+      clientsCount,
+      conversationsCount,
+      leads,
+      leadsCount,
+      loading,
+      paginationData,
+    ]
   );
 
   useEffect(() => {
@@ -73,6 +86,9 @@ export const LeadsContextWrapper = (props: any) => {
           const leads = data.leads;
           setLeads(leads);
           setLeadsCount(leads.length);
+
+          const clients = filterLeads(leads, 'clients');
+          setClientsCount(clients.length);
 
           const conversations = countLeadsByInterest(leads);
           setConversationsCount(conversations);

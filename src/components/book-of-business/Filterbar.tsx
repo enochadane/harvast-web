@@ -2,23 +2,20 @@
 
 import React, { useState } from 'react';
 import Searchbar from '../common/Searchbar';
+import { useFilterContext } from '@/context/FilterContext';
 
 const Filterbar = () => {
-  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const { activeFilterIndex, setActiveFilterIndex } = useFilterContext();
 
   const handleItemClick = (index: number) => {
-    setActiveIndex(index);
+    setActiveFilterIndex(index);
   };
 
   const navItems = [
     { title: 'All Contacts' },
-    {
-      title: 'Leads',
-    },
+    { title: 'Leads' },
     { title: 'Prospects' },
-    {
-      title: 'Clients',
-    },
+    { title: 'Clients' },
   ];
 
   return (
@@ -28,7 +25,7 @@ const Filterbar = () => {
           <button
             key={index}
             onClick={() => handleItemClick(index)}
-            className={`flex items-center py-2 px-4 text-xs lg:text-sm font-medium rounded-full ${activeIndex === index ? 'bg-gray-lighter text-black' : 'text-gray-dark'}`}
+            className={`flex items-center py-2 px-4 text-xs lg:text-sm font-medium rounded-full ${activeFilterIndex === index ? 'bg-gray-lighter text-black' : 'text-gray-dark'}`}
           >
             {item.title}
           </button>
