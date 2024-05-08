@@ -1,11 +1,18 @@
 'use client';
 
-import React from 'react';
-import Searchbar from '../common/Searchbar';
+import React, { useEffect, useState } from 'react';
+
+import { BsDownload } from 'react-icons/bs';
+import Papa from 'papaparse';
+
+import Searchbar from '@components/common/Searchbar';
 import { useFilterContext } from '@/context/FilterContext';
+import { useClientsContext } from '@/context/ClientsContext';
 
 const Filterbar = () => {
+  const [csvData, setCsvData] = useState('');
   const { activeFilterIndex, setActiveFilterIndex } = useFilterContext();
+  const { clients } = useClientsContext();
 
   const handleItemClick = (index: number) => {
     setActiveFilterIndex(index);
@@ -17,6 +24,31 @@ const Filterbar = () => {
     { title: 'Prospects' },
     { title: 'Clients' },
   ];
+
+  useEffect(() => {
+    const generateCSV = () => {
+      const filteredClients = clients.map((client) => {
+        const { firstName, lastName, email, phone } = client;
+        return { firstName, lastName, email, phone };
+      });
+
+      const csv = Papa.unparse(filteredClients);
+      setCsvData(csv);
+    };
+
+    generateCSV();
+  }, [clients]);
+
+  const downloadCSV = () => {
+    const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', 'contacts.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   return (
     <div className="flex flex-col lg:flex-row justify-between space-y-5 lg:space-y-0 pl-8 pr-8 lg:pr-16 py-7">
@@ -32,8 +64,14 @@ const Filterbar = () => {
         ))}
       </nav>
 
-      <div>
-        <Searchbar />
+      <div className="flex space-x-5">
+        <div>
+          <Searchbar />
+        </div>
+
+        <button className="flex items-center" onClick={downloadCSV}>
+          <BsDownload size={20} />
+        </button>
       </div>
     </div>
   );
