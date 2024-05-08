@@ -33,7 +33,6 @@ const BookOfBusinessComponent = () => {
     leads = filterLeads(unfilteredLeads, 'prospects');
   } else if (activeFilterIndex === 3) {
     leads = filterLeads(unfilteredLeads, 'clients');
-    console.log(leads, 'leads');
   }
 
   const navItems = [

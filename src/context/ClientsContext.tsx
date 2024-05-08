@@ -20,6 +20,12 @@ export const ClientsContext = createContext<IClientsContextProps>({
   setClientsCount: () => {},
   loading: true,
   setLoading: () => {},
+  filters: {
+    page: 0,
+    sortBy: '',
+    sortOrder: 'ASC',
+  },
+  setFilters: () => {},
   createClient: async (clientData: any) => {
     return {
       uuid: '',
@@ -35,7 +41,11 @@ export const ClientsContext = createContext<IClientsContextProps>({
 export const ClientsContextWrapper = (props: any) => {
   const [clients, setClients] = useState<IClient[]>([]);
   const [clientsCount, setClientsCount] = useState<number>(0);
-
+  const [filters, setFilters] = useState({
+    page: 0,
+    sortBy: '',
+    sortOrder: 'ASC',
+  });
   const [loading, setLoading] = useState(false);
   const { data: session } = useSession();
 
@@ -53,7 +63,6 @@ export const ClientsContextWrapper = (props: any) => {
         Authorization: session?.id_token as string,
       },
     });
-    console.log('put client response: ', response);
 
     return { uuid: clientUuid };
   };
@@ -67,7 +76,7 @@ export const ClientsContextWrapper = (props: any) => {
         Authorization: session?.id_token as string,
       },
     });
-    console.log('put location response: ', response);
+
     return { success: response.ok };
   };
 
@@ -76,9 +85,11 @@ export const ClientsContextWrapper = (props: any) => {
       clients,
       clientsCount,
       loading,
+      filters,
       setClients,
       setClientsCount,
       setLoading,
+      setFilters,
       createClient,
       createLocation,
     }),
