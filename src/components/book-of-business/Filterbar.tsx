@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Searchbar from '../common/Searchbar';
 import { useFilterContext } from '@/context/FilterContext';
 

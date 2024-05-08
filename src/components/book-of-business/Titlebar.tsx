@@ -3,16 +3,34 @@
 
 import React, { useState } from 'react';
 import PrimaryButton from '@components/common/PrimaryButton';
+import { useClientsContext } from '@/context/ClientsContext';
 
 type TitlebarProps = {
+  // eslint-disable-next-line no-unused-vars
   onContactsPopup: (open: boolean) => void;
+};
+
+type Option = {
+  text: string;
+  value: string;
 };
 
 const Titlebar = ({ onContactsPopup }: TitlebarProps) => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [toggleSortBy, setToggleSortBy] = useState<boolean>(false);
+  const { setFilters } = useClientsContext();
 
   const handleItemClick = (index: number) => {
     setActiveIndex(index);
+  };
+
+  const handleSortByClick = () => {
+    setToggleSortBy(!toggleSortBy);
+  };
+
+  const handleOptionClick = (option: Option) => {
+    setFilters({ page: 0, sortBy: option.value, sortOrder: 'ASC' });
+    setToggleSortBy(false);
   };
 
   const navItems = [
@@ -26,6 +44,14 @@ const Titlebar = ({ onContactsPopup }: TitlebarProps) => {
       title: 'Grid',
       icon: '/images/icons/squares-four.png',
     },
+  ];
+
+  const sortOptions = [
+    { text: 'First Name', value: 'client_firstName' },
+    { text: 'Last Name', value: 'client_lastName' },
+    { text: 'Email', value: 'client_email' },
+    { text: 'Phone', value: 'client_phone' },
+    { text: 'Address', value: 'location_address1' },
   ];
 
   return (
@@ -55,8 +81,25 @@ const Titlebar = ({ onContactsPopup }: TitlebarProps) => {
               label="Sort By"
               imageSrc="/images/icons/funnel-simple.png"
               className="bg-white border border-black rounded-md py-2 text-sm font-medium"
-              onClick={() => {}}
+              onClick={handleSortByClick}
             />
+            {toggleSortBy && (
+              <div className="absolute z-10 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg">
+                <div className="py-1">
+                  {sortOptions.map((option, index) => (
+                    <button
+                      key={index}
+                      className="flex justify-start w-[80%] mx-2 px-4 py-2 text-sm hover:bg-gray-lighter"
+                      onClick={() => {
+                        handleOptionClick(option);
+                      }}
+                    >
+                      {option.text}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
           <div>
             <PrimaryButton

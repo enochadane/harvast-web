@@ -1,6 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { IAgent } from '@/types/leads';
 import { Dispatch, SetStateAction } from 'react';
+import { IFilter } from '@/types/filter';
 
 export interface IClient {
   uuid: string;
@@ -26,6 +27,8 @@ export interface IClientsContextProps {
   setClientsCount: Dispatch<SetStateAction<number>>;
   loading: boolean;
   setLoading: Dispatch<SetStateAction<boolean>>;
+  filters: IFilter;
+  setFilters: Dispatch<SetStateAction<any>>;
   createClient: (clientData: any) => Promise<{
     uuid: string;
   }>;
