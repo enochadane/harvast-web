@@ -5,10 +5,13 @@ const handler = NextAuth({
   providers: [
     CognitoProvider({
       clientId: process.env.COGNITO_CLIENT_ID!,
-      clientSecret: process.env.COGNITO_CLIENT_SECRET!,
+      clientSecret: '',
       issuer: process.env.COGNITO_ISSUER,
       httpOptions: {
         timeout: 400000,
+      },
+      client: {
+        token_endpoint_auth_method: 'none',
       },
     }),
   ],
