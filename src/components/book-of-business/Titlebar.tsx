@@ -4,15 +4,12 @@
 import React, { useState } from 'react';
 import PrimaryButton from '@components/common/PrimaryButton';
 import { useClientsContext } from '@/context/ClientsContext';
+import { Option } from '@/types/clients';
+import { sortOptions } from '@/utils/sortOptions';
 
 type TitlebarProps = {
   // eslint-disable-next-line no-unused-vars
   onContactsPopup: (open: boolean) => void;
-};
-
-type Option = {
-  text: string;
-  value: string;
 };
 
 const Titlebar = ({ onContactsPopup }: TitlebarProps) => {
@@ -44,14 +41,6 @@ const Titlebar = ({ onContactsPopup }: TitlebarProps) => {
       title: 'Grid',
       icon: '/images/icons/squares-four.png',
     },
-  ];
-
-  const sortOptions = [
-    { text: 'First Name', value: 'client_firstName' },
-    { text: 'Last Name', value: 'client_lastName' },
-    { text: 'Email', value: 'client_email' },
-    { text: 'Phone', value: 'client_phone' },
-    { text: 'Address', value: 'location_address1' },
   ];
 
   return (

@@ -1,18 +1,48 @@
 /* eslint-disable @next/next/no-img-element */
-import React from 'react';
+'use client';
+
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { SlOptionsVertical } from 'react-icons/sl';
 
 import styles from './Scrollbar.module.css';
 import { LeadOrClientContact } from '@/types/leads';
+import { useClientsContext } from '@/context/ClientsContext';
 
-const tableHeaders = ['Name', 'Email', 'Phone', 'Temperature', 'Address'];
+const tableHeaders = [
+  { name: 'Name', sortBy: 'client_firstName' },
+  { name: 'Email', sortBy: 'client_email' },
+  { name: 'Phone', sortBy: 'client_phone' },
+  { name: 'Temperature', sortBy: 'location_temperature' },
+  { name: 'Address', sortBy: 'location_address1' },
+];
 
 type TableProps = {
   leads: LeadOrClientContact[];
 };
 
 const Table = ({ leads }: TableProps) => {
+  const [sortBy, setSortBy] = useState<string>('');
+  const [sortOrder, setSortOrder] = useState<'ASC' | 'DESC'>('ASC');
+  const { setFilters } = useClientsContext();
+
+  useEffect(() => {
+    setFilters({ page: 0, sortBy, sortOrder });
+  }, [setFilters, sortBy, sortOrder]);
+
+  const toggleSortOrder = () => {
+    setSortOrder(sortOrder === 'ASC' ? 'DESC' : 'ASC');
+  };
+
+  const sortLeads = (column: string) => {
+    if (sortBy === column) {
+      toggleSortOrder();
+    } else {
+      setSortBy(column);
+      setSortOrder('ASC');
+    }
+  };
+
   return (
     <div className={`overflow-x-auto ${styles['scroll-container']}`}>
       <table className="table-auto border-collapse w-full">
@@ -20,9 +50,14 @@ const Table = ({ leads }: TableProps) => {
           <tr className="bg-gray-lightest border border-gray-light">
             {tableHeaders.map((tableHeader, index) => (
               <th key={index} className="py-2 px-4">
-                <div className="flex items-center">
+                <button
+                  className="flex items-center"
+                  onClick={() => {
+                    sortLeads(tableHeader.sortBy);
+                  }}
+                >
                   <span className="text-sm text-gray-dark font-normal">
-                    {tableHeader}
+                    {tableHeader.name}
                   </span>
                   <div className="ml-1">
                     <img
@@ -31,7 +66,7 @@ const Table = ({ leads }: TableProps) => {
                       height={12}
                     />
                   </div>
-                </div>
+                </button>
               </th>
             ))}
             <th className="py-2 px-4 text-sm text-gray-dark font-normal">
