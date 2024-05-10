@@ -20,6 +20,11 @@ export interface CreateClientResponse {
   uuid: string;
 }
 
+export type Option = {
+  text: string;
+  value: string;
+};
+
 export interface IClientsContextProps {
   clients: IClient[];
   setClients: Dispatch<SetStateAction<IClient[]>>;

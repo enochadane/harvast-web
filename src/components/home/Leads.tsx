@@ -1,15 +1,29 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 
 import Table from '@components/common/Table';
 import Searchbar from '@components/common/Searchbar';
 import PrimaryButton from '@components/common/PrimaryButton';
-import { useLeadsContext } from '@/context/LeadsContext';
 import Pagination from '../common/Pagination';
+import { Option } from '@/types/clients';
+import { useLeadsContext } from '@/context/LeadsContext';
+import { useClientsContext } from '@/context/ClientsContext';
+import { sortOptions } from '@/utils/sortOptions';
 
 const Leads = () => {
+  const [toggleSortBy, setToggleSortBy] = useState<boolean>(false);
   const { leads } = useLeadsContext();
+  const { setFilters } = useClientsContext();
+
+  const handleSortByClick = () => {
+    setToggleSortBy(!toggleSortBy);
+  };
+
+  const handleOptionClick = (option: Option) => {
+    setFilters({ page: 0, sortBy: option.value, sortOrder: 'ASC' });
+    setToggleSortBy(false);
+  };
 
   return (
     <div className="p-8 mx-8 space-y-5 border border-gray-light rounded-[8px]">
@@ -24,8 +38,25 @@ const Leads = () => {
               label="Sort By"
               imageSrc="/images/icons/funnel-simple.png"
               className="bg-white border border-black rounded-md py-2 text-sm font-medium"
-              onClick={() => {}}
+              onClick={handleSortByClick}
             />
+            {toggleSortBy && (
+              <div className="absolute z-10 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg">
+                <div className="py-1">
+                  {sortOptions.map((option, index) => (
+                    <button
+                      key={index}
+                      className="flex justify-start w-[80%] mx-2 px-4 py-2 text-sm hover:bg-gray-lighter"
+                      onClick={() => {
+                        handleOptionClick(option);
+                      }}
+                    >
+                      {option.text}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
           <div>
             <PrimaryButton
