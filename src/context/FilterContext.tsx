@@ -1,21 +1,24 @@
 'use client';
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useMemo, useState } from 'react';
 import { IFilterContextProps } from '@/types/filter';
 
 const FilterContext = createContext({
-  activeFilterIndex: 0,
+  activeFilter: 'all_contacts',
   // eslint-disable-next-line no-unused-vars
-  setActiveFilterIndex: (index: number) => {},
+  setActiveFilter: (filter: string) => {},
 });
 
 export const FilterContextWrapper = (props: any) => {
-  const [activeFilterIndex, setActiveFilterIndex] = useState<number>(0);
+  const [activeFilter, setActiveFilter] = useState<string>('all_contacts');
 
-  const sharedState: IFilterContextProps = {
-    activeFilterIndex,
-    setActiveFilterIndex,
-  };
+  const sharedState: IFilterContextProps = useMemo(
+    () => ({
+      activeFilter,
+      setActiveFilter,
+    }),
+    [activeFilter]
+  );
 
   return (
     <FilterContext.Provider value={sharedState}>

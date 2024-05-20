@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import Filterbar from '@/components/book-of-business/Filterbar';
 import Titlebar from '@/components/book-of-business/Titlebar';
@@ -9,31 +9,29 @@ import Header from '@/components/common/Header';
 import Sidebar from '@/components/common/Sidebar';
 import Table from '@/components/common/Table';
 import Pagination from '@/components/common/Pagination';
-import { useLeadsContext } from '@/context/LeadsContext';
 import ImportContacts from '@components/book-of-business/ImportContacts';
 import { useClientsContext } from '@/context/ClientsContext';
-import { filterLeads, mergeLeadsAndClients } from '@/utils/filterLeads';
 import { useFilterContext } from '@/context/FilterContext';
-import { LeadOrClientContact } from '@/types/leads';
+import { ICustomer } from '@/types/leads';
 
 const BookOfBusinessComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
   const [openContactsPopup, setOpenContactsPopup] = useState(false);
-  const { leads: unfilteredLeads } = useLeadsContext();
+  const [customers, setCustomers] = useState<ICustomer[]>([]);
   const { clients } = useClientsContext();
-  const { activeFilterIndex } = useFilterContext();
+  const { activeFilter } = useFilterContext();
 
-  let leads: LeadOrClientContact[] = [];
-
-  if (activeFilterIndex === 0) {
-    leads = mergeLeadsAndClients(unfilteredLeads, clients);
-  } else if (activeFilterIndex === 1) {
-    leads = unfilteredLeads;
-  } else if (activeFilterIndex === 2) {
-    leads = filterLeads(unfilteredLeads, 'prospects');
-  } else if (activeFilterIndex === 3) {
-    leads = filterLeads(unfilteredLeads, 'clients');
-  }
+  useEffect(() => {
+    if (activeFilter === 'all_contacts') {
+      setCustomers([]);
+    } else if (activeFilter === 'leads') {
+      setCustomers([]);
+    } else if (activeFilter === 'prospects') {
+      setCustomers([]);
+    } else if (activeFilter === 'clients') {
+      setCustomers(clients);
+    }
+  }, [activeFilter, clients]);
 
   const navItems = [
     { title: 'Home', icon: '/images/icons/chart-pie.png', route: '/' },
@@ -97,7 +95,7 @@ const BookOfBusinessComponent = () => {
           <Titlebar onContactsPopup={handleContactsPopup} />
           <Filterbar />
           <div className="px-8">
-            <Table leads={leads} />
+            <Table customers={customers} />
           </div>
           <Pagination />
         </div>

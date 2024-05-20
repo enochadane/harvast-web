@@ -11,24 +11,29 @@ import { useClientsContext } from '@/context/ClientsContext';
 
 const Filterbar = () => {
   const [csvData, setCsvData] = useState('');
-  const { activeFilterIndex, setActiveFilterIndex } = useFilterContext();
+  const { activeFilter, setActiveFilter } = useFilterContext();
   const { clients } = useClientsContext();
 
-  const handleItemClick = (index: number) => {
-    setActiveFilterIndex(index);
+  const handleItemClick = (filter_id: string) => {
+    console.log(filter_id, 'filter id');
+    setActiveFilter(filter_id);
   };
 
   const navItems = [
-    { title: 'All Contacts' },
-    { title: 'Leads' },
-    { title: 'Prospects' },
-    { title: 'Clients' },
+    { id: 'all_contacts', title: 'All Contacts' },
+    { id: 'leads', title: 'Leads' },
+    { id: 'prospects', title: 'Prospects' },
+    { id: 'clients', title: 'Clients' },
   ];
 
   useEffect(() => {
     const generateCSV = () => {
+      if (!clients) {
+        return;
+      }
+
       const filteredClients = clients.map((client) => {
-        const { firstName, lastName, email, phone } = client;
+        const { firstName, lastName, email, phone } = client.client;
         return { firstName, lastName, email, phone };
       });
 
@@ -56,8 +61,8 @@ const Filterbar = () => {
         {navItems.map((item, index) => (
           <button
             key={index}
-            onClick={() => handleItemClick(index)}
-            className={`flex items-center py-2 px-4 text-xs lg:text-sm font-medium rounded-full ${activeFilterIndex === index ? 'bg-gray-lighter text-black' : 'text-gray-dark'}`}
+            onClick={() => handleItemClick(item.id)}
+            className={`flex items-center py-2 px-4 text-xs lg:text-sm font-medium rounded-full ${activeFilter === item.id ? 'bg-gray-lighter text-black' : 'text-gray-dark'}`}
           >
             {item.title}
           </button>
