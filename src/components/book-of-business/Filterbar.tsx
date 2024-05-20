@@ -12,7 +12,7 @@ import { useClientsContext } from '@/context/ClientsContext';
 const Filterbar = () => {
   const [csvData, setCsvData] = useState('');
   const { activeFilter, setActiveFilter } = useFilterContext();
-  const { clients } = useClientsContext();
+  const { customers: clients } = useClientsContext();
 
   const handleItemClick = (filter_id: string) => {
     console.log(filter_id, 'filter id');

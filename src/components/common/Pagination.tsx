@@ -7,7 +7,11 @@ import { MdOutlineNavigateBefore, MdOutlineNavigateNext } from 'react-icons/md';
 import { useClientsContext } from '@/context/ClientsContext';
 
 const Pagination = () => {
-  const { filters, setFilters, clientsCount } = useClientsContext();
+  const {
+    filters,
+    setFilters,
+    customersCount: clientsCount,
+  } = useClientsContext();
   const remainingCustomers = clientsCount - filters.page * filters.pageSize;
 
   const handleNextPage = async () => {

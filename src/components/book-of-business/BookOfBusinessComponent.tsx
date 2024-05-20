@@ -18,7 +18,7 @@ const BookOfBusinessComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
   const [openContactsPopup, setOpenContactsPopup] = useState(false);
   const [customers, setCustomers] = useState<ICustomer[]>([]);
-  const { clients } = useClientsContext();
+  const { customers: clients } = useClientsContext();
   const { activeFilter } = useFilterContext();
 
   useEffect(() => {

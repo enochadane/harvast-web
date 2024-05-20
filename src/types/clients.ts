@@ -24,11 +24,11 @@ export type Option = {
   value: string;
 };
 
-export interface IClientsContextProps {
-  clients: ICustomer[];
-  setClients: Dispatch<SetStateAction<ICustomer[]>>;
-  clientsCount: number;
-  setClientsCount: Dispatch<SetStateAction<number>>;
+export interface ICustomersContextProps {
+  customers: ICustomer[];
+  setCustomers: Dispatch<SetStateAction<ICustomer[]>>;
+  customersCount: number;
+  setCustomersCount: Dispatch<SetStateAction<number>>;
   loading: boolean;
   setLoading: Dispatch<SetStateAction<boolean>>;
   filters: IFilter;
