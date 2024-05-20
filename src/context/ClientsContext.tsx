@@ -11,10 +11,12 @@ import React, {
 import { useSession } from 'next-auth/react';
 import { v4 as uuidv4 } from 'uuid';
 
-import { IClient, IClientsContextProps } from '@/types/clients';
+import { IClientsContextProps } from '@/types/clients';
+import { IPaginationData } from '@/types/filter';
+import { ICustomer } from '@/types/leads';
 
 export const ClientsContext = createContext<IClientsContextProps>({
-  clients: [] as IClient[],
+  clients: [] as ICustomer[],
   setClients: () => {},
   clientsCount: 0,
   setClientsCount: () => {},
@@ -22,8 +24,10 @@ export const ClientsContext = createContext<IClientsContextProps>({
   setLoading: () => {},
   filters: {
     page: 0,
+    pageSize: 10,
     sortBy: '',
-    sortOrder: 'ASC',
+    sort: 'ASC',
+    search: '',
   },
   setFilters: () => {},
   createClient: async (clientData: any) => {
@@ -36,15 +40,28 @@ export const ClientsContext = createContext<IClientsContextProps>({
       success: false,
     };
   },
+  paginationData: {
+    currentPage: 0,
+    itemsPerPage: 10,
+    totalItems: 0,
+  },
+  setPaginationData: () => {},
 });
 
 export const ClientsContextWrapper = (props: any) => {
-  const [clients, setClients] = useState<IClient[]>([]);
+  const [clients, setClients] = useState<ICustomer[]>([]);
   const [clientsCount, setClientsCount] = useState<number>(0);
   const [filters, setFilters] = useState({
     page: 0,
+    pageSize: 10,
     sortBy: '',
-    sortOrder: 'ASC',
+    sort: 'ASC',
+    search: '',
+  });
+  const [paginationData, setPaginationData] = useState<IPaginationData>({
+    currentPage: 1,
+    itemsPerPage: 0,
+    totalItems: 0,
   });
   const [loading, setLoading] = useState(false);
   const { data: session } = useSession();
@@ -86,23 +103,33 @@ export const ClientsContextWrapper = (props: any) => {
       clientsCount,
       loading,
       filters,
+      paginationData,
       setClients,
       setClientsCount,
       setLoading,
       setFilters,
+      setPaginationData,
       createClient,
       createLocation,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [clients, clientsCount, loading]
+    [clients, clientsCount, filters, loading, paginationData]
   );
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         if (session?.id_token && session.uuid) {
+          const params = new URLSearchParams({
+            page: filters.page.toString(),
+            pageSize: filters.pageSize.toString(),
+            sortBy: filters.sortBy,
+            sort: filters.sort,
+            search: filters.search,
+          });
+
           const response = await fetch(
-            `${process.env.BACKEND_URL}/agent/${session?.uuid}/clients`,
+            `${process.env.BACKEND_URL}/agent/${session?.uuid}/clients?${params.toString()}`,
             {
               method: 'GET',
               headers: {
@@ -114,10 +141,10 @@ export const ClientsContextWrapper = (props: any) => {
 
           const data = await response.json();
 
-          const clients = data.clients;
+          const { totalCount, clients } = data;
           setClients(clients);
 
-          setClientsCount(clients.length);
+          setClientsCount(totalCount);
           setLoading(false);
         }
       } catch (error) {
@@ -126,7 +153,15 @@ export const ClientsContextWrapper = (props: any) => {
     };
 
     fetchData();
-  }, [session?.id_token, session?.uuid]);
+  }, [
+    filters.page,
+    filters.pageSize,
+    filters.search,
+    filters.sort,
+    filters.sortBy,
+    session?.id_token,
+    session?.uuid,
+  ]);
 
   return (
     <ClientsContext.Provider value={sharedState}>

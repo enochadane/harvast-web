@@ -6,8 +6,8 @@ import Image from 'next/image';
 import { SlOptionsVertical } from 'react-icons/sl';
 
 import styles from './Scrollbar.module.css';
-import { LeadOrClientContact } from '@/types/leads';
 import { useClientsContext } from '@/context/ClientsContext';
+import { ICustomer } from '@/types/leads';
 
 const tableHeaders = [
   { name: 'Name', sortBy: 'client_firstName' },
@@ -18,10 +18,10 @@ const tableHeaders = [
 ];
 
 type TableProps = {
-  leads: LeadOrClientContact[];
+  customers: ICustomer[];
 };
 
-const Table = ({ leads }: TableProps) => {
+const Table = ({ customers }: TableProps) => {
   const [sortBy, setSortBy] = useState<string>('');
   const [sortOrder, setSortOrder] = useState<'ASC' | 'DESC'>('ASC');
   const { setFilters } = useClientsContext();
@@ -75,7 +75,7 @@ const Table = ({ leads }: TableProps) => {
           </tr>
         </thead>
         <tbody>
-          {leads?.map((lead, index) => (
+          {customers?.map((customer, index) => (
             <tr key={index}>
               <td className="flex items-center min-w-[280px] space-x-5 py-3 px-4">
                 <input type="checkbox" className="form-checkbox h-4 w-4" />
@@ -86,26 +86,26 @@ const Table = ({ leads }: TableProps) => {
                   height={24}
                   className="rounded-full"
                 />
-                <span className="text-sm">{`${lead.client.firstName} ${lead.client.lastName}`}</span>
+                <span className="text-sm">{`${customer.client.firstName} ${customer.client.lastName}`}</span>
               </td>
               <td className="py-3 px-4 text-sm font-medium underline">
-                {lead.client.email}
+                {customer.client.email}
               </td>
               <td className="py-3 px-4 text-sm text-gray-dark">
-                {lead.client.phone}
+                {customer.client.phone}
               </td>
               <td className="py-3 px-4">
                 <span
                   className={`text-xs font-medium py-1 px-2 capitalize
-                    ${lead.location?.leadTemperature === 'hot' ? 'bg-lavender-light text-purple-dark' : ''} 
-                    ${lead.location?.leadTemperature === 'cold' ? 'bg-blue-lightest text-blue-medium' : ''}
-                    ${lead.location?.leadTemperature === 'warm' ? 'bg-orange-lightest text-yellow-medium' : ''}`}
+                    ${customer.location?.leadTemperature === 'hot' ? 'bg-lavender-light text-purple-dark' : ''} 
+                    ${customer.location?.leadTemperature === 'cold' ? 'bg-blue-lightest text-blue-medium' : ''}
+                    ${customer.location?.leadTemperature === 'warm' ? 'bg-orange-lightest text-yellow-medium' : ''}`}
                 >
-                  {lead.location?.leadTemperature}
+                  {customer.location?.leadTemperature}
                 </span>
               </td>
               <td className="py-3 px-4 text-sm text-gray-dark">
-                {lead.location?.address1}
+                {customer.location?.address1}
               </td>
               <td className="py-3 px-4 flex justify-center">
                 <SlOptionsVertical fill="black" />

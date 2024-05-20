@@ -68,7 +68,7 @@ const Leads = () => {
           </div>
         </div>
       </div>
-      <Table leads={leads} />
+      <Table customers={leads} />
       <Pagination />
     </div>
   );

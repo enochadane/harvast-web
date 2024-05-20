@@ -1,10 +1,10 @@
 import { IClient } from '@/types/clients';
-import { IAgent, ILead, ILocation } from '@/types/leads';
+import { IAgent, ICustomer, ILocation } from '@/types/leads';
 
 export const filterLeads = (
-  leads: ILead[],
+  leads: ICustomer[],
   filter: 'clients' | 'prospects'
-): ILead[] => {
+): ICustomer[] => {
   if (filter === 'clients') {
     const clients = leads?.filter(
       (lead) => lead.client !== null && lead.location.signed
@@ -22,14 +22,17 @@ export const filterLeads = (
 };
 
 export const mergeLeadsAndClients = (
-  leads: ILead[],
+  leads: ICustomer[],
   clients: IClient[]
-): (ILead | { client: IClient; location?: ILocation; agent?: IAgent })[] => {
+): (
+  | ICustomer
+  | { client: IClient; location?: ILocation; agent?: IAgent }
+)[] => {
   if ((!leads || leads.length === 0) && (!clients || clients?.length === 0)) {
     return [];
   }
 
-  const leadContacts: ILead[] = leads?.map((lead) => ({ ...lead }));
+  const leadContacts: ICustomer[] = leads?.map((lead) => ({ ...lead }));
   const clientContacts: {
     client: IClient;
     location?: ILocation;
@@ -40,7 +43,7 @@ export const mergeLeadsAndClients = (
     agent: {} as IAgent,
   }));
   const contacts: (
-    | ILead
+    | ICustomer
     | { client: IClient; location?: ILocation; agent?: IAgent }
   )[] = [...leadContacts, ...clientContacts];
   return contacts;

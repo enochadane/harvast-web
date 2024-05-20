@@ -2,10 +2,19 @@ import { Dispatch, SetStateAction } from 'react';
 
 export interface IFilter {
   page: number;
+  pageSize: number;
   sortBy: string;
-  sortOrder: string;
+  sort: string;
+  search: string;
 }
+
+export interface IPaginationData {
+  currentPage: number;
+  itemsPerPage: number;
+  totalItems: number;
+}
+
 export interface IFilterContextProps {
-  activeFilterIndex: number;
-  setActiveFilterIndex: Dispatch<SetStateAction<number>>;
+  activeFilter: string;
+  setActiveFilter: Dispatch<SetStateAction<string>>;
 }

@@ -9,12 +9,13 @@ import React, {
 } from 'react';
 import { useSession } from 'next-auth/react';
 
-import { ILead, ILeadsContextProps, IPaginationData } from '@/types/leads';
+import { ICustomer, ILeadsContextProps } from '@/types/leads';
 import { countLeadsByInterest } from '@/utils/countLeadsByInterestLevel';
 import { filterLeads } from '@/utils/filterLeads';
+import { IPaginationData } from '@/types/filter';
 
 export const LeadsContext = createContext<ILeadsContextProps>({
-  leads: [] as ILead[],
+  leads: [] as ICustomer[],
   setLeads: () => {},
   leadsCount: 0,
   setLeadsCount: () => {},
@@ -25,18 +26,22 @@ export const LeadsContext = createContext<ILeadsContextProps>({
   loading: true,
   setLoading: () => {},
   paginationData: {
-    page: 0,
+    currentPage: 0,
+    itemsPerPage: 10,
+    totalItems: 0,
   },
   setPaginationData: () => {},
 });
 
 export const LeadsContextWrapper = (props: any) => {
-  const [leads, setLeads] = useState<ILead[]>([]);
+  const [leads, setLeads] = useState<ICustomer[]>([]);
   const [leadsCount, setLeadsCount] = useState<number>(0);
   const [clientsCount, setClientsCount] = useState<number>(0);
   const [conversationsCount, setConversationsCount] = useState<number>(0);
   const [paginationData, setPaginationData] = useState<IPaginationData>({
-    page: 0,
+    currentPage: 1,
+    itemsPerPage: 0,
+    totalItems: 0,
   });
   const [loading, setLoading] = useState(false);
   const { data: session } = useSession();
@@ -71,7 +76,7 @@ export const LeadsContextWrapper = (props: any) => {
       try {
         if (session?.id_token && session.uuid) {
           const response = await fetch(
-            `${process.env.BACKEND_URL}/leads/${session?.uuid}?by=agent&page=${paginationData?.page}`,
+            `${process.env.BACKEND_URL}/leads/${session?.uuid}?by=agent`,
             {
               method: 'GET',
               headers: {
@@ -101,7 +106,7 @@ export const LeadsContextWrapper = (props: any) => {
     };
 
     fetchData();
-  }, [paginationData?.page, session?.id_token, session?.uuid]);
+  }, [session?.id_token, session?.uuid]);
 
   return (
     <LeadsContext.Provider value={sharedState}>
