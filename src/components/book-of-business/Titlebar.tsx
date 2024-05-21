@@ -15,7 +15,7 @@ type TitlebarProps = {
 const Titlebar = ({ onContactsPopup }: TitlebarProps) => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [toggleSortBy, setToggleSortBy] = useState<boolean>(false);
-  const { setFilters } = useClientsContext();
+  const { filters, setFilters } = useClientsContext();
 
   const handleItemClick = (index: number) => {
     setActiveIndex(index);
@@ -26,7 +26,7 @@ const Titlebar = ({ onContactsPopup }: TitlebarProps) => {
   };
 
   const handleOptionClick = (option: Option) => {
-    setFilters({ page: 0, sortBy: option.value, sortOrder: 'ASC' });
+    setFilters({ ...filters, page: 0, sortBy: option.value, sort: 'ASC' });
     setToggleSortBy(false);
   };
 

@@ -14,14 +14,14 @@ import { sortOptions } from '@/utils/sortOptions';
 const Leads = () => {
   const [toggleSortBy, setToggleSortBy] = useState<boolean>(false);
   const { leads } = useLeadsContext();
-  const { setFilters } = useClientsContext();
+  const { filters, setFilters, customersCount } = useClientsContext();
 
   const handleSortByClick = () => {
     setToggleSortBy(!toggleSortBy);
   };
 
   const handleOptionClick = (option: Option) => {
-    setFilters({ page: 0, sortBy: option.value, sortOrder: 'ASC' });
+    setFilters({ ...filters, page: 0, sortBy: option.value, sort: 'ASC' });
     setToggleSortBy(false);
   };
 
@@ -69,7 +69,7 @@ const Leads = () => {
         </div>
       </div>
       <Table customers={leads} />
-      <Pagination />
+      {/* <Pagination  /> */}
     </div>
   );
 };

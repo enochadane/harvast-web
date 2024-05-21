@@ -1,18 +1,21 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React from 'react';
+import React, { Dispatch, SetStateAction } from 'react';
 import { MdOutlineNavigateBefore, MdOutlineNavigateNext } from 'react-icons/md';
+import { IFilter } from '@/types/filter';
 
-import { useClientsContext } from '@/context/ClientsContext';
+type PaginationProps = {
+  filters: IFilter;
+  setFilters: Dispatch<SetStateAction<any>>;
+  totalCount: number;
+};
 
-const Pagination = () => {
-  const {
-    filters,
-    setFilters,
-    customersCount: clientsCount,
-  } = useClientsContext();
-  const remainingCustomers = clientsCount - filters.page * filters.pageSize;
+const Pagination = ({ filters, setFilters, totalCount }: PaginationProps) => {
+  let remainingCustomers = 0;
+  if (filters) {
+    remainingCustomers = totalCount - filters.page * filters.pageSize;
+  }
 
   const handleNextPage = async () => {
     if (remainingCustomers > 0) {
@@ -29,9 +32,9 @@ const Pagination = () => {
   return (
     <div className="flex justify-around items-center py-10">
       <button
-        className={`rounded-full p-1 cursor-pointer ${filters.page === 0 ? 'bg-gray-400' : 'bg-black'}`}
+        className={`rounded-full p-1 cursor-pointer ${filters?.page === 0 ? 'bg-gray-400' : 'bg-black'}`}
         onClick={handlePrevPage}
-        disabled={filters.page === 0}
+        disabled={filters?.page === 0}
       >
         <MdOutlineNavigateBefore color="white" size={24} />
       </button>
