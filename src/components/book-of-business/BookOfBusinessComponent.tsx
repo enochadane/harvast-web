@@ -14,6 +14,7 @@ import { useClientsContext } from '@/context/ClientsContext';
 import { useFilterContext } from '@/context/FilterContext';
 import { ICustomer } from '@/types/leads';
 import { useContactsContext } from '@/context/ContactsContext';
+import { useLeadsContext } from '@/context/LeadsContext';
 
 const BookOfBusinessComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
@@ -32,6 +33,12 @@ const BookOfBusinessComponent = () => {
     setFilters: setContactsFilters,
     customersCount: contactsCount,
   } = useContactsContext();
+  const {
+    customers: leads,
+    filters: leadsFilters,
+    setFilters: setLeadsFilters,
+    customersCount: leadsCount,
+  } = useLeadsContext();
   const { activeFilter } = useFilterContext();
 
   const customersCountRef = useRef(contactsCount);
@@ -45,7 +52,10 @@ const BookOfBusinessComponent = () => {
       customersFiltersRef.current = contactsFilters;
       setCustomersFiltersRef.current = setContactsFilters;
     } else if (activeFilter === 'leads') {
-      setCustomers([]);
+      setCustomers(leads);
+      customersCountRef.current = leadsCount;
+      customersFiltersRef.current = leadsFilters;
+      setCustomersFiltersRef.current = setLeadsFilters;
     } else if (activeFilter === 'prospects') {
       setCustomers([]);
     } else if (activeFilter === 'clients') {
@@ -62,8 +72,12 @@ const BookOfBusinessComponent = () => {
     contacts,
     contactsCount,
     contactsFilters,
+    leads,
+    leadsCount,
+    leadsFilters,
     setClientsFilters,
     setContactsFilters,
+    setLeadsFilters,
   ]);
 
   const navItems = [

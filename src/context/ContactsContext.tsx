@@ -98,8 +98,8 @@ export const ContactsContextWrapper = (props: any) => {
 
           const { totalCount, contacts } = data;
           setCustomers(contacts);
-
           setCustomersCount(totalCount);
+
           setLoading(false);
         }
       } catch (error) {
