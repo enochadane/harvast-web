@@ -15,7 +15,6 @@ const Filterbar = () => {
   const { customers: clients } = useClientsContext();
 
   const handleItemClick = (filter_id: string) => {
-    console.log(filter_id, 'filter id');
     setActiveFilter(filter_id);
   };
 
