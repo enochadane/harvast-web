@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React, { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import Filterbar from '@/components/book-of-business/Filterbar';
 import Titlebar from '@/components/book-of-business/Titlebar';
@@ -14,7 +14,6 @@ import { useClientsContext } from '@/context/ClientsContext';
 import { useFilterContext } from '@/context/FilterContext';
 import { ICustomer } from '@/types/leads';
 import { useContactsContext } from '@/context/ContactsContext';
-import { IFilter } from '@/types/filter';
 
 const BookOfBusinessComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
@@ -35,26 +34,25 @@ const BookOfBusinessComponent = () => {
   } = useContactsContext();
   const { activeFilter } = useFilterContext();
 
-  const [filters, setFilters] = useState<IFilter>(contactsFilters);
-  const [filterSetter, setFilterSetter] =
-    useState<Dispatch<SetStateAction<any>>>(setContactsFilters);
-  const [totalCount, setTotalCount] = useState(contactsCount);
+  const customersCountRef = useRef(contactsCount);
+  const customersFiltersRef = useRef(contactsFilters);
+  const setCustomersFiltersRef = useRef(setContactsFilters);
 
   useEffect(() => {
     if (activeFilter === 'all_contacts') {
       setCustomers(contacts);
-      setFilters(contactsFilters);
-      setFilterSetter(setContactsFilters);
-      setTotalCount(contactsCount);
+      customersCountRef.current = contactsCount;
+      customersFiltersRef.current = contactsFilters;
+      setCustomersFiltersRef.current = setContactsFilters;
     } else if (activeFilter === 'leads') {
       setCustomers([]);
     } else if (activeFilter === 'prospects') {
       setCustomers([]);
     } else if (activeFilter === 'clients') {
       setCustomers(clients);
-      setFilters(clientsFilters);
-      setFilterSetter(setClientsFilters);
-      setTotalCount(clientsCount);
+      customersCountRef.current = clientsCount;
+      customersFiltersRef.current = clientsFilters;
+      setCustomersFiltersRef.current = setClientsFilters;
     }
   }, [
     activeFilter,
@@ -133,9 +131,9 @@ const BookOfBusinessComponent = () => {
             <Table customers={customers} />
           </div>
           <Pagination
-            filters={filters}
-            setFilters={filterSetter}
-            totalCount={totalCount}
+            filters={customersFiltersRef.current}
+            setFilters={setCustomersFiltersRef.current}
+            totalCount={customersCountRef.current}
           />
         </div>
       </div>

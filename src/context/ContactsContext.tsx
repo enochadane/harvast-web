@@ -68,8 +68,7 @@ export const ContactsContextWrapper = (props: any) => {
       setFilters,
       setPaginationData,
     }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [customers, customersCount, filters, loading, paginationData]
   );
 
   useEffect(() => {
