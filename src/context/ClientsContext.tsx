@@ -121,11 +121,11 @@ export const ClientsContextWrapper = (props: any) => {
       try {
         if (session?.id_token && session.uuid) {
           const params = new URLSearchParams({
-            // page: filters.page.toString(),
-            // pageSize: filters.pageSize.toString(),
+            page: filters.page.toString(),
+            pageSize: filters.pageSize.toString(),
             // sortBy: filters.sortBy,
             // sort: filters.sort,
-            // search: filters.search,
+            search: filters.search,
             signed: '1',
           });
 

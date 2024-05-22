@@ -33,7 +33,7 @@ const Leads = () => {
       <div className="flex flex-col lg:flex-row space-y-5 lg:space-y-0 justify-between items-start lg:items-center">
         <div className="flex flex-col md:flex-row md:items-center md:space-x-5 space-y-4 md:space-y-0">
           <h2 className="text-xl font-semibold">Leads</h2>
-          <Searchbar />
+          <Searchbar filters={filters} setFilters={setFilters} />
         </div>
         <div className="flex space-x-5">
           <div>
@@ -71,7 +71,7 @@ const Leads = () => {
           </div>
         </div>
       </div>
-      <Table customers={leads} />
+      <Table customers={leads} filters={filters} setFilters={setFilters} />
       <Pagination
         filters={filters}
         setFilters={setFilters}

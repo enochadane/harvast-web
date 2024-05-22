@@ -157,10 +157,18 @@ const BookOfBusinessComponent = () => {
       <div className="w-full overflow-x-hidden">
         <Header onOpen={handleOpenSidebar} />
         <div>
-          <Titlebar onContactsPopup={handleContactsPopup} />
+          <Titlebar
+            onContactsPopup={handleContactsPopup}
+            filters={customersFiltersRef.current}
+            setFilters={setCustomersFiltersRef.current}
+          />
           <Filterbar />
           <div className="px-8">
-            <Table customers={customers} />
+            <Table
+              customers={customers}
+              filters={customersFiltersRef.current}
+              setFilters={setCustomersFiltersRef.current}
+            />
           </div>
           <Pagination
             filters={customersFiltersRef.current}
