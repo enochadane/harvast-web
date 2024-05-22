@@ -8,13 +8,16 @@ import PrimaryButton from '@components/common/PrimaryButton';
 import Pagination from '../common/Pagination';
 import { Option } from '@/types/clients';
 import { useLeadsContext } from '@/context/LeadsContext';
-import { useClientsContext } from '@/context/ClientsContext';
 import { sortOptions } from '@/utils/sortOptions';
 
 const Leads = () => {
   const [toggleSortBy, setToggleSortBy] = useState<boolean>(false);
-  const { leads } = useLeadsContext();
-  const { filters, setFilters, customersCount } = useClientsContext();
+  const {
+    customers: leads,
+    filters,
+    setFilters,
+    customersCount: leadsCount,
+  } = useLeadsContext();
 
   const handleSortByClick = () => {
     setToggleSortBy(!toggleSortBy);
@@ -69,7 +72,11 @@ const Leads = () => {
         </div>
       </div>
       <Table customers={leads} />
-      {/* <Pagination  /> */}
+      <Pagination
+        filters={filters}
+        setFilters={setFilters}
+        totalCount={leadsCount}
+      />
     </div>
   );
 };

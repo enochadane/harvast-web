@@ -56,8 +56,8 @@ const HomePageComponent = () => {
         <div className="pb-10">
           <Titlebar />
           <Stats />
-          <LeadGenerationStats />
           <Leads />
+          <LeadGenerationStats />
         </div>
       </div>
     </main>
