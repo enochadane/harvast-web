@@ -123,9 +123,10 @@ export const ClientsContextWrapper = (props: any) => {
           const params = new URLSearchParams({
             page: filters.page.toString(),
             pageSize: filters.pageSize.toString(),
-            sortBy: filters.sortBy,
-            sort: filters.sort,
+            // sortBy: filters.sortBy,
+            // sort: filters.sort,
             search: filters.search,
+            signed: '1',
           });
 
           const response = await fetch(

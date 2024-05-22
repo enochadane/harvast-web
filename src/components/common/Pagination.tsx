@@ -39,7 +39,7 @@ const Pagination = ({ filters, setFilters, totalCount }: PaginationProps) => {
         <MdOutlineNavigateBefore color="white" size={24} />
       </button>
       <button
-        className={`rounded-full p-1 cursor-pointer ${remainingCustomers <= 0 ? 'bg-gray-400' : 'bg-black'}`}
+        className={`rounded-full p-1 cursor-pointer ${remainingCustomers <= filters.pageSize ? 'bg-gray-400' : 'bg-black'}`}
         onClick={handleNextPage}
         disabled={remainingCustomers <= 0}
       >

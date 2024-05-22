@@ -1,18 +1,26 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React, { useState } from 'react';
+import { IFilter } from '@/types/filter';
+import React, { Dispatch, SetStateAction, useState } from 'react';
 
-const Searchbar = () => {
+type SearchbarProps = {
+  filters: IFilter;
+  setFilters: Dispatch<SetStateAction<any>>;
+};
+
+const Searchbar = ({ filters, setFilters }: SearchbarProps) => {
   const [searchText, setSearchText] = useState('');
 
   const handleSearchTextChange = (e: any) => {
     setSearchText(e.target.value);
+    setFilters({ ...filters, page: 0, search: e.target.value });
   };
 
-  const handleKeyDown = () => {
-    // if (e.key === 'Enter') {
-    // }
+  const handleKeyDown = (e: any) => {
+    if (e.key === 'Enter') {
+      setFilters({ ...filters, page: 0, search: searchText });
+    }
   };
 
   return (

@@ -2,10 +2,12 @@ import React from 'react';
 import StatsCard from '@components/home/StatsCard';
 import { useLeadsContext } from '@/context/LeadsContext';
 import { useClientsContext } from '@/context/ClientsContext';
+import { useContactsContext } from '@/context/ContactsContext';
 
 const Stats = () => {
   const { customersCount: leadsCount } = useLeadsContext();
   const { customersCount: clientsCount } = useClientsContext();
+  const { customersCount: contactsCount } = useContactsContext();
 
   const stats = [
     {
@@ -18,7 +20,7 @@ const Stats = () => {
     },
     {
       name: 'Conversations',
-      value: 0,
+      value: contactsCount,
     },
     {
       name: 'Clients',

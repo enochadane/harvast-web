@@ -1,30 +1,31 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { SlOptionsVertical } from 'react-icons/sl';
 
 import styles from './Scrollbar.module.css';
-import { useClientsContext } from '@/context/ClientsContext';
 import { ICustomer } from '@/types/leads';
+import { IFilter } from '@/types/filter';
 
 const tableHeaders = [
-  { name: 'Name', sortBy: 'client_firstName' },
-  { name: 'Email', sortBy: 'client_email' },
-  { name: 'Phone', sortBy: 'client_phone' },
-  { name: 'Temperature', sortBy: 'location_temperature' },
-  { name: 'Address', sortBy: 'location_address1' },
+  { name: 'Name', sortBy: 'firstName' },
+  { name: 'Email', sortBy: 'email' },
+  { name: 'Phone', sortBy: 'phone' },
+  { name: 'Temperature', sortBy: '' },
+  { name: 'Address', sortBy: '' },
 ];
 
 type TableProps = {
   customers: ICustomer[];
+  filters: IFilter;
+  setFilters: Dispatch<SetStateAction<any>>;
 };
 
-const Table = ({ customers }: TableProps) => {
+const Table = ({ customers, filters, setFilters }: TableProps) => {
   const [sortBy, setSortBy] = useState<string>('');
   const [sort, setSort] = useState<'ASC' | 'DESC'>('ASC');
-  const { filters, setFilters } = useClientsContext();
 
   useEffect(() => {
     setFilters({ ...filters, page: 0, sortBy, sort });

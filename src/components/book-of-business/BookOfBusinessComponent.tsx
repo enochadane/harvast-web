@@ -15,6 +15,7 @@ import { useFilterContext } from '@/context/FilterContext';
 import { ICustomer } from '@/types/leads';
 import { useContactsContext } from '@/context/ContactsContext';
 import { useLeadsContext } from '@/context/LeadsContext';
+import { useProspectsContext } from '@/context/ProspectsContext';
 
 const BookOfBusinessComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
@@ -27,18 +28,28 @@ const BookOfBusinessComponent = () => {
     setFilters: setClientsFilters,
     customersCount: clientsCount,
   } = useClientsContext();
+
   const {
     customers: contacts,
     filters: contactsFilters,
     setFilters: setContactsFilters,
     customersCount: contactsCount,
   } = useContactsContext();
+
   const {
     customers: leads,
     filters: leadsFilters,
     setFilters: setLeadsFilters,
     customersCount: leadsCount,
   } = useLeadsContext();
+
+  const {
+    customers: prospects,
+    filters: prospectsFilters,
+    setFilters: setProspectsFilters,
+    customersCount: prospectsCount,
+  } = useProspectsContext();
+
   const { activeFilter } = useFilterContext();
 
   const customersCountRef = useRef(contactsCount);
@@ -57,7 +68,10 @@ const BookOfBusinessComponent = () => {
       customersFiltersRef.current = leadsFilters;
       setCustomersFiltersRef.current = setLeadsFilters;
     } else if (activeFilter === 'prospects') {
-      setCustomers([]);
+      setCustomers(prospects);
+      customersCountRef.current = prospectsCount;
+      customersFiltersRef.current = prospectsFilters;
+      setCustomersFiltersRef.current = setProspectsFilters;
     } else if (activeFilter === 'clients') {
       setCustomers(clients);
       customersCountRef.current = clientsCount;
@@ -75,9 +89,13 @@ const BookOfBusinessComponent = () => {
     leads,
     leadsCount,
     leadsFilters,
+    prospects,
+    prospectsCount,
+    prospectsFilters,
     setClientsFilters,
     setContactsFilters,
     setLeadsFilters,
+    setProspectsFilters,
   ]);
 
   const navItems = [
@@ -139,10 +157,18 @@ const BookOfBusinessComponent = () => {
       <div className="w-full overflow-x-hidden">
         <Header onOpen={handleOpenSidebar} />
         <div>
-          <Titlebar onContactsPopup={handleContactsPopup} />
+          <Titlebar
+            onContactsPopup={handleContactsPopup}
+            filters={customersFiltersRef.current}
+            setFilters={setCustomersFiltersRef.current}
+          />
           <Filterbar />
           <div className="px-8">
-            <Table customers={customers} />
+            <Table
+              customers={customers}
+              filters={customersFiltersRef.current}
+              setFilters={setCustomersFiltersRef.current}
+            />
           </div>
           <Pagination
             filters={customersFiltersRef.current}

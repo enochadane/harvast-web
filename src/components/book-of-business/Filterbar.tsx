@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import { BsDownload } from 'react-icons/bs';
 import Papa from 'papaparse';
@@ -8,15 +8,62 @@ import Papa from 'papaparse';
 import Searchbar from '@components/common/Searchbar';
 import { useFilterContext } from '@/context/FilterContext';
 import { useClientsContext } from '@/context/ClientsContext';
+import { useContactsContext } from '@/context/ContactsContext';
+import { useLeadsContext } from '@/context/LeadsContext';
+import { useProspectsContext } from '@/context/ProspectsContext';
+import { ICustomer } from '@/types/leads';
 
 const Filterbar = () => {
   const [csvData, setCsvData] = useState('');
+  const [customers, setCustomers] = useState<ICustomer[]>([]);
   const { activeFilter, setActiveFilter } = useFilterContext();
-  const { customers: clients } = useClientsContext();
+
+  const {
+    customers: contacts,
+    filters: contactsFilters,
+    setFilters: setContactsFilters,
+  } = useContactsContext();
+
+  const {
+    customers: clients,
+    filters: clientsFilters,
+    setFilters: setClientsFilters,
+  } = useClientsContext();
+
+  const {
+    customers: leads,
+    filters: leadsFilters,
+    setFilters: setLeadsFilters,
+  } = useLeadsContext();
+
+  const {
+    customers: prospects,
+    filters: prospectsFilters,
+    setFilters: setProspectsFilters,
+  } = useProspectsContext();
+
+  const searchFilterRef = useRef(contactsFilters);
+  const setSearchFilters = useRef(setContactsFilters);
 
   const handleItemClick = (filter_id: string) => {
-    console.log(filter_id, 'filter id');
     setActiveFilter(filter_id);
+    if (filter_id === navItems[0].id) {
+      setCustomers(contacts);
+      searchFilterRef.current = contactsFilters;
+      setSearchFilters.current = setContactsFilters;
+    } else if (filter_id === navItems[1].id) {
+      setCustomers(leads);
+      searchFilterRef.current = leadsFilters;
+      setSearchFilters.current = setLeadsFilters;
+    } else if (filter_id === navItems[2].id) {
+      setCustomers(prospects);
+      searchFilterRef.current = prospectsFilters;
+      setSearchFilters.current = setProspectsFilters;
+    } else if (filter_id === navItems[3].id) {
+      setCustomers(clients);
+      searchFilterRef.current = clientsFilters;
+      setSearchFilters.current = setClientsFilters;
+    }
   };
 
   const navItems = [
@@ -28,21 +75,21 @@ const Filterbar = () => {
 
   useEffect(() => {
     const generateCSV = () => {
-      if (!clients) {
+      if (!customers) {
         return;
       }
 
-      const filteredClients = clients.map((client) => {
-        const { firstName, lastName, email, phone } = client.client;
+      const filteredCustomers = customers.map((customer) => {
+        const { firstName, lastName, email, phone } = customer.client;
         return { firstName, lastName, email, phone };
       });
 
-      const csv = Papa.unparse(filteredClients);
+      const csv = Papa.unparse(filteredCustomers);
       setCsvData(csv);
     };
 
     generateCSV();
-  }, [clients]);
+  }, [customers]);
 
   const downloadCSV = () => {
     const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
@@ -71,7 +118,10 @@ const Filterbar = () => {
 
       <div className="flex space-x-5">
         <div>
-          <Searchbar />
+          <Searchbar
+            filters={searchFilterRef.current}
+            setFilters={setSearchFilters.current}
+          />
         </div>
 
         <button className="flex items-center" onClick={downloadCSV}>

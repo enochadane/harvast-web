@@ -1,21 +1,22 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React, { useState } from 'react';
+import React, { Dispatch, SetStateAction, useState } from 'react';
 import PrimaryButton from '@components/common/PrimaryButton';
-import { useClientsContext } from '@/context/ClientsContext';
 import { Option } from '@/types/clients';
 import { sortOptions } from '@/utils/sortOptions';
+import { IFilter } from '@/types/filter';
 
 type TitlebarProps = {
   // eslint-disable-next-line no-unused-vars
   onContactsPopup: (open: boolean) => void;
+  filters: IFilter;
+  setFilters: Dispatch<SetStateAction<any>>;
 };
 
-const Titlebar = ({ onContactsPopup }: TitlebarProps) => {
+const Titlebar = ({ onContactsPopup, filters, setFilters }: TitlebarProps) => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [toggleSortBy, setToggleSortBy] = useState<boolean>(false);
-  const { filters, setFilters } = useClientsContext();
 
   const handleItemClick = (index: number) => {
     setActiveIndex(index);
