@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import Filterbar from '@/components/book-of-business/Filterbar';
 import Titlebar from '@/components/book-of-business/Titlebar';
@@ -13,25 +13,58 @@ import ImportContacts from '@components/book-of-business/ImportContacts';
 import { useClientsContext } from '@/context/ClientsContext';
 import { useFilterContext } from '@/context/FilterContext';
 import { ICustomer } from '@/types/leads';
+import { useContactsContext } from '@/context/ContactsContext';
 
 const BookOfBusinessComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
   const [openContactsPopup, setOpenContactsPopup] = useState(false);
   const [customers, setCustomers] = useState<ICustomer[]>([]);
-  const { clients } = useClientsContext();
+
+  const {
+    customers: clients,
+    filters: clientsFilters,
+    setFilters: setClientsFilters,
+    customersCount: clientsCount,
+  } = useClientsContext();
+  const {
+    customers: contacts,
+    filters: contactsFilters,
+    setFilters: setContactsFilters,
+    customersCount: contactsCount,
+  } = useContactsContext();
   const { activeFilter } = useFilterContext();
+
+  const customersCountRef = useRef(contactsCount);
+  const customersFiltersRef = useRef(contactsFilters);
+  const setCustomersFiltersRef = useRef(setContactsFilters);
 
   useEffect(() => {
     if (activeFilter === 'all_contacts') {
-      setCustomers([]);
+      setCustomers(contacts);
+      customersCountRef.current = contactsCount;
+      customersFiltersRef.current = contactsFilters;
+      setCustomersFiltersRef.current = setContactsFilters;
     } else if (activeFilter === 'leads') {
       setCustomers([]);
     } else if (activeFilter === 'prospects') {
       setCustomers([]);
     } else if (activeFilter === 'clients') {
       setCustomers(clients);
+      customersCountRef.current = clientsCount;
+      customersFiltersRef.current = clientsFilters;
+      setCustomersFiltersRef.current = setClientsFilters;
     }
-  }, [activeFilter, clients]);
+  }, [
+    activeFilter,
+    clients,
+    clientsCount,
+    clientsFilters,
+    contacts,
+    contactsCount,
+    contactsFilters,
+    setClientsFilters,
+    setContactsFilters,
+  ]);
 
   const navItems = [
     { title: 'Home', icon: '/images/icons/chart-pie.png', route: '/' },
@@ -97,7 +130,11 @@ const BookOfBusinessComponent = () => {
           <div className="px-8">
             <Table customers={customers} />
           </div>
-          <Pagination />
+          <Pagination
+            filters={customersFiltersRef.current}
+            setFilters={setCustomersFiltersRef.current}
+            totalCount={customersCountRef.current}
+          />
         </div>
       </div>
     </div>

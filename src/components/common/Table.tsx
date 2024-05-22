@@ -23,23 +23,24 @@ type TableProps = {
 
 const Table = ({ customers }: TableProps) => {
   const [sortBy, setSortBy] = useState<string>('');
-  const [sortOrder, setSortOrder] = useState<'ASC' | 'DESC'>('ASC');
-  const { setFilters } = useClientsContext();
+  const [sort, setSort] = useState<'ASC' | 'DESC'>('ASC');
+  const { filters, setFilters } = useClientsContext();
 
   useEffect(() => {
-    setFilters({ page: 0, sortBy, sortOrder });
-  }, [setFilters, sortBy, sortOrder]);
+    setFilters({ ...filters, page: 0, sortBy, sort });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [setFilters, sortBy, sort]);
 
-  const toggleSortOrder = () => {
-    setSortOrder(sortOrder === 'ASC' ? 'DESC' : 'ASC');
+  const toggleSort = () => {
+    setSort(sort === 'ASC' ? 'DESC' : 'ASC');
   };
 
   const sortLeads = (column: string) => {
     if (sortBy === column) {
-      toggleSortOrder();
+      toggleSort();
     } else {
       setSortBy(column);
-      setSortOrder('ASC');
+      setSort('ASC');
     }
   };
 

@@ -24,19 +24,19 @@ export type Option = {
   value: string;
 };
 
-export interface IClientsContextProps {
-  clients: ICustomer[];
-  setClients: Dispatch<SetStateAction<ICustomer[]>>;
-  clientsCount: number;
-  setClientsCount: Dispatch<SetStateAction<number>>;
+export interface ICustomersContextProps {
+  customers: ICustomer[];
+  setCustomers: Dispatch<SetStateAction<ICustomer[]>>;
+  customersCount: number;
+  setCustomersCount: Dispatch<SetStateAction<number>>;
   loading: boolean;
   setLoading: Dispatch<SetStateAction<boolean>>;
   filters: IFilter;
-  setFilters: Dispatch<SetStateAction<any>>;
-  createClient: (clientData: any) => Promise<{
+  setFilters: Dispatch<SetStateAction<IFilter>>;
+  createClient?: (clientData: any) => Promise<{
     uuid: string;
   }>;
-  createLocation: (locationData: any) => Promise<{
+  createLocation?: (locationData: any) => Promise<{
     success: boolean;
   }>;
   paginationData: IPaginationData;

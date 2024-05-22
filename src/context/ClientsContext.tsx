@@ -11,15 +11,15 @@ import React, {
 import { useSession } from 'next-auth/react';
 import { v4 as uuidv4 } from 'uuid';
 
-import { IClientsContextProps } from '@/types/clients';
+import { ICustomersContextProps } from '@/types/clients';
 import { IPaginationData } from '@/types/filter';
 import { ICustomer } from '@/types/leads';
 
-export const ClientsContext = createContext<IClientsContextProps>({
-  clients: [] as ICustomer[],
-  setClients: () => {},
-  clientsCount: 0,
-  setClientsCount: () => {},
+export const ClientsContext = createContext<ICustomersContextProps>({
+  customers: [] as ICustomer[],
+  setCustomers: () => {},
+  customersCount: 0,
+  setCustomersCount: () => {},
   loading: true,
   setLoading: () => {},
   filters: {
@@ -49,8 +49,8 @@ export const ClientsContext = createContext<IClientsContextProps>({
 });
 
 export const ClientsContextWrapper = (props: any) => {
-  const [clients, setClients] = useState<ICustomer[]>([]);
-  const [clientsCount, setClientsCount] = useState<number>(0);
+  const [customers, setCustomers] = useState<ICustomer[]>([]);
+  const [customersCount, setCustomersCount] = useState<number>(0);
   const [filters, setFilters] = useState({
     page: 0,
     pageSize: 10,
@@ -97,15 +97,15 @@ export const ClientsContextWrapper = (props: any) => {
     return { success: response.ok };
   };
 
-  const sharedState: IClientsContextProps = useMemo(
+  const sharedState: ICustomersContextProps = useMemo(
     () => ({
-      clients,
-      clientsCount,
+      customers,
+      customersCount,
       loading,
       filters,
       paginationData,
-      setClients,
-      setClientsCount,
+      setCustomers,
+      setCustomersCount,
       setLoading,
       setFilters,
       setPaginationData,
@@ -113,7 +113,7 @@ export const ClientsContextWrapper = (props: any) => {
       createLocation,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [clients, clientsCount, filters, loading, paginationData]
+    [customers, customersCount, filters, loading, paginationData]
   );
 
   useEffect(() => {
@@ -142,9 +142,9 @@ export const ClientsContextWrapper = (props: any) => {
           const data = await response.json();
 
           const { totalCount, clients } = data;
-          setClients(clients);
+          setCustomers(clients);
 
-          setClientsCount(totalCount);
+          setCustomersCount(totalCount);
           setLoading(false);
         }
       } catch (error) {

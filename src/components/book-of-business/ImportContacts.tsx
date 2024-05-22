@@ -101,31 +101,31 @@ const ImportContacts = ({ onContactsPopup }: ImportContactsProps) => {
       country: row[columnMapping.country],
     }));
 
-    console.log('transformed data: ', transformedData);
-
     try {
-      for (const clientData of transformedData) {
-        const clientResponse = await createClient({
-          firstName: clientData.firstName,
-          lastName: clientData.lastName,
-          phone: clientData.phone,
-          email: clientData.email,
-        });
+      if (createClient && createLocation) {
+        for (const clientData of transformedData) {
+          const clientResponse = await createClient({
+            firstName: clientData.firstName,
+            lastName: clientData.lastName,
+            phone: clientData.phone,
+            email: clientData.email,
+          });
 
-        const clientUuid = clientResponse.uuid;
+          const clientUuid = clientResponse.uuid;
 
-        const { success } = await createLocation({
-          clientUuid,
-          address1: clientData.address1,
-          address2: clientData.address2,
-          postal: clientData.postal,
-          city: clientData.city,
-          province: clientData.province,
-          country: clientData.country,
-        });
+          const { success } = await createLocation({
+            clientUuid,
+            address1: clientData.address1,
+            address2: clientData.address2,
+            postal: clientData.postal,
+            city: clientData.city,
+            province: clientData.province,
+            country: clientData.country,
+          });
 
-        if (success) {
-          onContactsPopup(false);
+          if (success) {
+            onContactsPopup(false);
+          }
         }
       }
     } catch (error) {
