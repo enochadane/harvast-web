@@ -32,6 +32,7 @@ async function refreshAccessToken(token: any) {
     return {
       ...token,
       accessToken: refreshedTokens.AuthenticationResult.AccessToken,
+      id_token: refreshedTokens.AuthenticationResult.IdToken,
       accessTokenExpires:
         Date.now() + refreshedTokens.AuthenticationResult.ExpiresIn * 1000,
       refreshToken:
