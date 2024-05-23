@@ -17,4 +17,13 @@ declare module 'next-auth' {
   interface Profile {
     phone_number: string;
   }
+
+  interface Account {
+    id_token: string;
+    expires_at: number;
+  }
+
+  interface Token {
+    accessTokenExpires: number;
+  }
 }
