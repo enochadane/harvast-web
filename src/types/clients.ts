@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
-import { IAgent } from '@/types/leads';
+import { ICustomer } from '@/types/leads';
 import { Dispatch, SetStateAction } from 'react';
-import { IFilter } from '@/types/filter';
+import { IFilter, IPaginationData } from '@/types/filter';
 
 export interface IClient {
   uuid: string;
@@ -13,7 +13,6 @@ export interface IClient {
   updatedAt: Date;
   buying: boolean;
   selling: boolean;
-  agent: IAgent;
 }
 
 export interface CreateClientResponse {
@@ -25,19 +24,21 @@ export type Option = {
   value: string;
 };
 
-export interface IClientsContextProps {
-  clients: IClient[];
-  setClients: Dispatch<SetStateAction<IClient[]>>;
-  clientsCount: number;
-  setClientsCount: Dispatch<SetStateAction<number>>;
+export interface ICustomersContextProps {
+  customers: ICustomer[];
+  setCustomers: Dispatch<SetStateAction<ICustomer[]>>;
+  customersCount: number;
+  setCustomersCount: Dispatch<SetStateAction<number>>;
   loading: boolean;
   setLoading: Dispatch<SetStateAction<boolean>>;
   filters: IFilter;
-  setFilters: Dispatch<SetStateAction<any>>;
-  createClient: (clientData: any) => Promise<{
+  setFilters: Dispatch<SetStateAction<IFilter>>;
+  createClient?: (clientData: any) => Promise<{
     uuid: string;
   }>;
-  createLocation: (locationData: any) => Promise<{
+  createLocation?: (locationData: any) => Promise<{
     success: boolean;
   }>;
+  paginationData: IPaginationData;
+  setPaginationData: Dispatch<SetStateAction<IPaginationData>>;
 }

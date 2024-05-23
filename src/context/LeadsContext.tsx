@@ -9,69 +9,81 @@ import React, {
 } from 'react';
 import { useSession } from 'next-auth/react';
 
-import { ILead, ILeadsContextProps, IPaginationData } from '@/types/leads';
-import { countLeadsByInterest } from '@/utils/countLeadsByInterestLevel';
-import { filterLeads } from '@/utils/filterLeads';
+import { ICustomer } from '@/types/leads';
+import { IFilter, IPaginationData } from '@/types/filter';
+import { ICustomersContextProps } from '@/types/clients';
 
-export const LeadsContext = createContext<ILeadsContextProps>({
-  leads: [] as ILead[],
-  setLeads: () => {},
-  leadsCount: 0,
-  setLeadsCount: () => {},
-  clientsCount: 0,
-  setClientsCount: () => {},
-  conversationsCount: 0,
-  setConversationsCount: () => {},
+export const LeadsContext = createContext<ICustomersContextProps>({
+  customers: [] as ICustomer[],
+  setCustomers: () => {},
+  customersCount: 0,
+  setCustomersCount: () => {},
   loading: true,
   setLoading: () => {},
-  paginationData: {
+  filters: {
     page: 0,
+    pageSize: 10,
+    sortBy: '',
+    sort: 'ASC',
+    search: '',
+  },
+  setFilters: () => {},
+  paginationData: {
+    currentPage: 0,
+    itemsPerPage: 10,
+    totalItems: 0,
   },
   setPaginationData: () => {},
 });
 
 export const LeadsContextWrapper = (props: any) => {
-  const [leads, setLeads] = useState<ILead[]>([]);
-  const [leadsCount, setLeadsCount] = useState<number>(0);
-  const [clientsCount, setClientsCount] = useState<number>(0);
-  const [conversationsCount, setConversationsCount] = useState<number>(0);
-  const [paginationData, setPaginationData] = useState<IPaginationData>({
+  const [customers, setCustomers] = useState<ICustomer[]>([]);
+  const [customersCount, setCustomersCount] = useState<number>(0);
+  const [filters, setFilters] = useState<IFilter>({
     page: 0,
+    pageSize: 10,
+    sortBy: '',
+    sort: 'ASC',
+    search: '',
+  });
+  const [paginationData, setPaginationData] = useState<IPaginationData>({
+    currentPage: 1,
+    itemsPerPage: 0,
+    totalItems: 0,
   });
   const [loading, setLoading] = useState(false);
   const { data: session } = useSession();
 
-  const sharedState: ILeadsContextProps = useMemo(
+  const sharedState: ICustomersContextProps = useMemo(
     () => ({
-      leads,
-      leadsCount,
-      clientsCount,
-      conversationsCount,
-      paginationData,
+      customers,
+      customersCount,
       loading,
-      setLeads,
-      setLeadsCount,
-      setClientsCount,
-      setConversationsCount,
-      setPaginationData,
+      filters,
+      paginationData,
+      setCustomers,
+      setCustomersCount,
       setLoading,
+      setFilters,
+      setPaginationData,
     }),
-    [
-      clientsCount,
-      conversationsCount,
-      leads,
-      leadsCount,
-      loading,
-      paginationData,
-    ]
+    [customers, customersCount, filters, loading, paginationData]
   );
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         if (session?.id_token && session.uuid) {
+          const params = new URLSearchParams({
+            page: filters.page.toString(),
+            // pageSize: filters.pageSize.toString(),
+            sortBy: filters.sortBy,
+            sort: filters.sort,
+            search: filters.search,
+          });
+
           const response = await fetch(
-            `${process.env.BACKEND_URL}/leads/${session?.uuid}?by=agent&page=${paginationData?.page}`,
+            `${process.env.BACKEND_URL}/leads/${session?.uuid}?by=agent&${params.toString()}`,
             {
               method: 'GET',
               headers: {
@@ -83,15 +95,9 @@ export const LeadsContextWrapper = (props: any) => {
 
           const data = await response.json();
 
-          const leads = data.leads;
-          setLeads(leads);
-          setLeadsCount(leads.length);
-
-          const clients = filterLeads(leads, 'clients');
-          setClientsCount(clients.length);
-
-          const conversations = countLeadsByInterest(leads);
-          setConversationsCount(conversations);
+          const { totalCount, leads } = data;
+          setCustomers(leads);
+          setCustomersCount(totalCount);
 
           setLoading(false);
         }
@@ -101,7 +107,15 @@ export const LeadsContextWrapper = (props: any) => {
     };
 
     fetchData();
-  }, [paginationData?.page, session?.id_token, session?.uuid]);
+  }, [
+    filters.page,
+    filters.pageSize,
+    filters.search,
+    filters.sort,
+    filters.sortBy,
+    session?.id_token,
+    session?.uuid,
+  ]);
 
   return (
     <LeadsContext.Provider value={sharedState}>

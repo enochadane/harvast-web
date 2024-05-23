@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import Filterbar from '@/components/book-of-business/Filterbar';
 import Titlebar from '@/components/book-of-business/Titlebar';
@@ -9,31 +9,94 @@ import Header from '@/components/common/Header';
 import Sidebar from '@/components/common/Sidebar';
 import Table from '@/components/common/Table';
 import Pagination from '@/components/common/Pagination';
-import { useLeadsContext } from '@/context/LeadsContext';
 import ImportContacts from '@components/book-of-business/ImportContacts';
 import { useClientsContext } from '@/context/ClientsContext';
-import { filterLeads, mergeLeadsAndClients } from '@/utils/filterLeads';
 import { useFilterContext } from '@/context/FilterContext';
-import { LeadOrClientContact } from '@/types/leads';
+import { ICustomer } from '@/types/leads';
+import { useContactsContext } from '@/context/ContactsContext';
+import { useLeadsContext } from '@/context/LeadsContext';
+import { useProspectsContext } from '@/context/ProspectsContext';
 
 const BookOfBusinessComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
   const [openContactsPopup, setOpenContactsPopup] = useState(false);
-  const { leads: unfilteredLeads } = useLeadsContext();
-  const { clients } = useClientsContext();
-  const { activeFilterIndex } = useFilterContext();
+  const [customers, setCustomers] = useState<ICustomer[]>([]);
 
-  let leads: LeadOrClientContact[] = [];
+  const {
+    customers: clients,
+    filters: clientsFilters,
+    setFilters: setClientsFilters,
+    customersCount: clientsCount,
+  } = useClientsContext();
 
-  if (activeFilterIndex === 0) {
-    leads = mergeLeadsAndClients(unfilteredLeads, clients);
-  } else if (activeFilterIndex === 1) {
-    leads = unfilteredLeads;
-  } else if (activeFilterIndex === 2) {
-    leads = filterLeads(unfilteredLeads, 'prospects');
-  } else if (activeFilterIndex === 3) {
-    leads = filterLeads(unfilteredLeads, 'clients');
-  }
+  const {
+    customers: contacts,
+    filters: contactsFilters,
+    setFilters: setContactsFilters,
+    customersCount: contactsCount,
+  } = useContactsContext();
+
+  const {
+    customers: leads,
+    filters: leadsFilters,
+    setFilters: setLeadsFilters,
+    customersCount: leadsCount,
+  } = useLeadsContext();
+
+  const {
+    customers: prospects,
+    filters: prospectsFilters,
+    setFilters: setProspectsFilters,
+    customersCount: prospectsCount,
+  } = useProspectsContext();
+
+  const { activeFilter } = useFilterContext();
+
+  const customersCountRef = useRef(contactsCount);
+  const customersFiltersRef = useRef(contactsFilters);
+  const setCustomersFiltersRef = useRef(setContactsFilters);
+
+  useEffect(() => {
+    if (activeFilter === 'all_contacts') {
+      setCustomers(contacts);
+      customersCountRef.current = contactsCount;
+      customersFiltersRef.current = contactsFilters;
+      setCustomersFiltersRef.current = setContactsFilters;
+    } else if (activeFilter === 'leads') {
+      setCustomers(leads);
+      customersCountRef.current = leadsCount;
+      customersFiltersRef.current = leadsFilters;
+      setCustomersFiltersRef.current = setLeadsFilters;
+    } else if (activeFilter === 'prospects') {
+      setCustomers(prospects);
+      customersCountRef.current = prospectsCount;
+      customersFiltersRef.current = prospectsFilters;
+      setCustomersFiltersRef.current = setProspectsFilters;
+    } else if (activeFilter === 'clients') {
+      setCustomers(clients);
+      customersCountRef.current = clientsCount;
+      customersFiltersRef.current = clientsFilters;
+      setCustomersFiltersRef.current = setClientsFilters;
+    }
+  }, [
+    activeFilter,
+    clients,
+    clientsCount,
+    clientsFilters,
+    contacts,
+    contactsCount,
+    contactsFilters,
+    leads,
+    leadsCount,
+    leadsFilters,
+    prospects,
+    prospectsCount,
+    prospectsFilters,
+    setClientsFilters,
+    setContactsFilters,
+    setLeadsFilters,
+    setProspectsFilters,
+  ]);
 
   const navItems = [
     { title: 'Home', icon: '/images/icons/chart-pie.png', route: '/' },
@@ -94,12 +157,24 @@ const BookOfBusinessComponent = () => {
       <div className="w-full overflow-x-hidden">
         <Header onOpen={handleOpenSidebar} />
         <div>
-          <Titlebar onContactsPopup={handleContactsPopup} />
+          <Titlebar
+            onContactsPopup={handleContactsPopup}
+            filters={customersFiltersRef.current}
+            setFilters={setCustomersFiltersRef.current}
+          />
           <Filterbar />
           <div className="px-8">
-            <Table leads={leads} />
+            <Table
+              customers={customers}
+              filters={customersFiltersRef.current}
+              setFilters={setCustomersFiltersRef.current}
+            />
           </div>
-          <Pagination />
+          <Pagination
+            filters={customersFiltersRef.current}
+            setFilters={setCustomersFiltersRef.current}
+            totalCount={customersCountRef.current}
+          />
         </div>
       </div>
     </div>

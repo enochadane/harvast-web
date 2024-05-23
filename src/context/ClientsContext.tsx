@@ -11,19 +11,23 @@ import React, {
 import { useSession } from 'next-auth/react';
 import { v4 as uuidv4 } from 'uuid';
 
-import { IClient, IClientsContextProps } from '@/types/clients';
+import { ICustomersContextProps } from '@/types/clients';
+import { IPaginationData } from '@/types/filter';
+import { ICustomer } from '@/types/leads';
 
-export const ClientsContext = createContext<IClientsContextProps>({
-  clients: [] as IClient[],
-  setClients: () => {},
-  clientsCount: 0,
-  setClientsCount: () => {},
+export const ClientsContext = createContext<ICustomersContextProps>({
+  customers: [] as ICustomer[],
+  setCustomers: () => {},
+  customersCount: 0,
+  setCustomersCount: () => {},
   loading: true,
   setLoading: () => {},
   filters: {
     page: 0,
+    pageSize: 10,
     sortBy: '',
-    sortOrder: 'ASC',
+    sort: 'ASC',
+    search: '',
   },
   setFilters: () => {},
   createClient: async (clientData: any) => {
@@ -36,15 +40,28 @@ export const ClientsContext = createContext<IClientsContextProps>({
       success: false,
     };
   },
+  paginationData: {
+    currentPage: 0,
+    itemsPerPage: 10,
+    totalItems: 0,
+  },
+  setPaginationData: () => {},
 });
 
 export const ClientsContextWrapper = (props: any) => {
-  const [clients, setClients] = useState<IClient[]>([]);
-  const [clientsCount, setClientsCount] = useState<number>(0);
+  const [customers, setCustomers] = useState<ICustomer[]>([]);
+  const [customersCount, setCustomersCount] = useState<number>(0);
   const [filters, setFilters] = useState({
     page: 0,
+    pageSize: 10,
     sortBy: '',
-    sortOrder: 'ASC',
+    sort: 'ASC',
+    search: '',
+  });
+  const [paginationData, setPaginationData] = useState<IPaginationData>({
+    currentPage: 1,
+    itemsPerPage: 0,
+    totalItems: 0,
   });
   const [loading, setLoading] = useState(false);
   const { data: session } = useSession();
@@ -80,29 +97,40 @@ export const ClientsContextWrapper = (props: any) => {
     return { success: response.ok };
   };
 
-  const sharedState: IClientsContextProps = useMemo(
+  const sharedState: ICustomersContextProps = useMemo(
     () => ({
-      clients,
-      clientsCount,
+      customers,
+      customersCount,
       loading,
       filters,
-      setClients,
-      setClientsCount,
+      paginationData,
+      setCustomers,
+      setCustomersCount,
       setLoading,
       setFilters,
+      setPaginationData,
       createClient,
       createLocation,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [clients, clientsCount, loading]
+    [customers, customersCount, filters, loading, paginationData]
   );
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         if (session?.id_token && session.uuid) {
+          const params = new URLSearchParams({
+            page: filters.page.toString(),
+            pageSize: filters.pageSize.toString(),
+            // sortBy: filters.sortBy,
+            // sort: filters.sort,
+            search: filters.search,
+            signed: '1',
+          });
+
           const response = await fetch(
-            `${process.env.BACKEND_URL}/agent/${session?.uuid}/clients`,
+            `${process.env.BACKEND_URL}/agent/${session?.uuid}/clients?${params.toString()}`,
             {
               method: 'GET',
               headers: {
@@ -114,10 +142,10 @@ export const ClientsContextWrapper = (props: any) => {
 
           const data = await response.json();
 
-          const clients = data.clients;
-          setClients(clients);
+          const { totalCount, clients } = data;
+          setCustomers(clients);
 
-          setClientsCount(clients.length);
+          setCustomersCount(totalCount);
           setLoading(false);
         }
       } catch (error) {
@@ -126,7 +154,15 @@ export const ClientsContextWrapper = (props: any) => {
     };
 
     fetchData();
-  }, [session?.id_token, session?.uuid]);
+  }, [
+    filters.page,
+    filters.pageSize,
+    filters.search,
+    filters.sort,
+    filters.sortBy,
+    session?.id_token,
+    session?.uuid,
+  ]);
 
   return (
     <ClientsContext.Provider value={sharedState}>

@@ -8,20 +8,23 @@ import PrimaryButton from '@components/common/PrimaryButton';
 import Pagination from '../common/Pagination';
 import { Option } from '@/types/clients';
 import { useLeadsContext } from '@/context/LeadsContext';
-import { useClientsContext } from '@/context/ClientsContext';
 import { sortOptions } from '@/utils/sortOptions';
 
 const Leads = () => {
   const [toggleSortBy, setToggleSortBy] = useState<boolean>(false);
-  const { leads } = useLeadsContext();
-  const { setFilters } = useClientsContext();
+  const {
+    customers: leads,
+    filters,
+    setFilters,
+    customersCount: leadsCount,
+  } = useLeadsContext();
 
   const handleSortByClick = () => {
     setToggleSortBy(!toggleSortBy);
   };
 
   const handleOptionClick = (option: Option) => {
-    setFilters({ page: 0, sortBy: option.value, sortOrder: 'ASC' });
+    setFilters({ ...filters, page: 0, sortBy: option.value, sort: 'ASC' });
     setToggleSortBy(false);
   };
 
@@ -30,7 +33,7 @@ const Leads = () => {
       <div className="flex flex-col lg:flex-row space-y-5 lg:space-y-0 justify-between items-start lg:items-center">
         <div className="flex flex-col md:flex-row md:items-center md:space-x-5 space-y-4 md:space-y-0">
           <h2 className="text-xl font-semibold">Leads</h2>
-          <Searchbar />
+          <Searchbar filters={filters} setFilters={setFilters} />
         </div>
         <div className="flex space-x-5">
           <div>
@@ -68,8 +71,12 @@ const Leads = () => {
           </div>
         </div>
       </div>
-      <Table leads={leads} />
-      <Pagination />
+      <Table customers={leads} filters={filters} setFilters={setFilters} />
+      <Pagination
+        filters={filters}
+        setFilters={setFilters}
+        totalCount={leadsCount}
+      />
     </div>
   );
 };

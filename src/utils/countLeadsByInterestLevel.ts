@@ -1,6 +1,6 @@
-import { ILead } from '@/types/leads';
+import { ICustomer } from '@/types/leads';
 
-export const countLeadsByInterest = (leads: ILead[]) => {
+export const countLeadsByInterest = (leads: ICustomer[]) => {
   const filteredLeads = leads.filter(
     (lead) =>
       lead.location.interestLevel === 'Interested' ||

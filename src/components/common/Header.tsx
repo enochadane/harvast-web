@@ -8,6 +8,7 @@ import { signOut } from 'next-auth/react';
 import Searchbar from '@components/common/Searchbar';
 import { useProfileContext } from '@/context/ProfileContext';
 import PrimaryButton from './PrimaryButton';
+import { useLeadsContext } from '@/context/LeadsContext';
 
 type HeaderProps = {
   onOpen: () => void;
@@ -16,6 +17,7 @@ type HeaderProps = {
 const Header = ({ onOpen }: HeaderProps) => {
   const [openDropdown, setOpenDropdown] = useState(false);
   const { firstName, lastName, imageURL } = useProfileContext();
+  const { filters, setFilters } = useLeadsContext();
 
   return (
     <header className="flex justify-between items-center min-w-[400px] border-b border-gray-light px-5 md:px-10 xl:px-16 space-x-4 lg:space-x-0 h-20">
@@ -25,7 +27,7 @@ const Header = ({ onOpen }: HeaderProps) => {
 
       <div className="flex">
         <div className="flex items-center space-x-4 w-full">
-          <Searchbar />
+          <Searchbar filters={filters} setFilters={setFilters} />
         </div>
       </div>
 

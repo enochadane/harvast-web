@@ -1,45 +1,47 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { SlOptionsVertical } from 'react-icons/sl';
 
 import styles from './Scrollbar.module.css';
-import { LeadOrClientContact } from '@/types/leads';
-import { useClientsContext } from '@/context/ClientsContext';
+import { ICustomer } from '@/types/leads';
+import { IFilter } from '@/types/filter';
 
 const tableHeaders = [
-  { name: 'Name', sortBy: 'client_firstName' },
-  { name: 'Email', sortBy: 'client_email' },
-  { name: 'Phone', sortBy: 'client_phone' },
-  { name: 'Temperature', sortBy: 'location_temperature' },
-  { name: 'Address', sortBy: 'location_address1' },
+  { name: 'Name', sortBy: 'firstName' },
+  { name: 'Email', sortBy: 'email' },
+  { name: 'Phone', sortBy: 'phone' },
+  { name: 'Temperature', sortBy: '' },
+  { name: 'Address', sortBy: '' },
 ];
 
 type TableProps = {
-  leads: LeadOrClientContact[];
+  customers: ICustomer[];
+  filters: IFilter;
+  setFilters: Dispatch<SetStateAction<any>>;
 };
 
-const Table = ({ leads }: TableProps) => {
+const Table = ({ customers, filters, setFilters }: TableProps) => {
   const [sortBy, setSortBy] = useState<string>('');
-  const [sortOrder, setSortOrder] = useState<'ASC' | 'DESC'>('ASC');
-  const { setFilters } = useClientsContext();
+  const [sort, setSort] = useState<'ASC' | 'DESC'>('ASC');
 
   useEffect(() => {
-    setFilters({ page: 0, sortBy, sortOrder });
-  }, [setFilters, sortBy, sortOrder]);
+    setFilters({ ...filters, page: 0, sortBy, sort });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [setFilters, sortBy, sort]);
 
-  const toggleSortOrder = () => {
-    setSortOrder(sortOrder === 'ASC' ? 'DESC' : 'ASC');
+  const toggleSort = () => {
+    setSort(sort === 'ASC' ? 'DESC' : 'ASC');
   };
 
   const sortLeads = (column: string) => {
     if (sortBy === column) {
-      toggleSortOrder();
+      toggleSort();
     } else {
       setSortBy(column);
-      setSortOrder('ASC');
+      setSort('ASC');
     }
   };
 
@@ -75,7 +77,7 @@ const Table = ({ leads }: TableProps) => {
           </tr>
         </thead>
         <tbody>
-          {leads?.map((lead, index) => (
+          {customers?.map((customer, index) => (
             <tr key={index}>
               <td className="flex items-center min-w-[280px] space-x-5 py-3 px-4">
                 <input type="checkbox" className="form-checkbox h-4 w-4" />
@@ -86,26 +88,26 @@ const Table = ({ leads }: TableProps) => {
                   height={24}
                   className="rounded-full"
                 />
-                <span className="text-sm">{`${lead.client.firstName} ${lead.client.lastName}`}</span>
+                <span className="text-sm">{`${customer.client.firstName} ${customer.client.lastName}`}</span>
               </td>
               <td className="py-3 px-4 text-sm font-medium underline">
-                {lead.client.email}
+                {customer.client.email}
               </td>
               <td className="py-3 px-4 text-sm text-gray-dark">
-                {lead.client.phone}
+                {customer.client.phone}
               </td>
               <td className="py-3 px-4">
                 <span
                   className={`text-xs font-medium py-1 px-2 capitalize
-                    ${lead.location?.leadTemperature === 'hot' ? 'bg-lavender-light text-purple-dark' : ''} 
-                    ${lead.location?.leadTemperature === 'cold' ? 'bg-blue-lightest text-blue-medium' : ''}
-                    ${lead.location?.leadTemperature === 'warm' ? 'bg-orange-lightest text-yellow-medium' : ''}`}
+                    ${customer.location?.leadTemperature === 'hot' ? 'bg-lavender-light text-purple-dark' : ''} 
+                    ${customer.location?.leadTemperature === 'cold' ? 'bg-blue-lightest text-blue-medium' : ''}
+                    ${customer.location?.leadTemperature === 'warm' ? 'bg-orange-lightest text-yellow-medium' : ''}`}
                 >
-                  {lead.location?.leadTemperature}
+                  {customer.location?.leadTemperature}
                 </span>
               </td>
               <td className="py-3 px-4 text-sm text-gray-dark">
-                {lead.location?.address1}
+                {customer.location?.address1}
               </td>
               <td className="py-3 px-4 flex justify-center">
                 <SlOptionsVertical fill="black" />

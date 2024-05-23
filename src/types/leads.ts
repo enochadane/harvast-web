@@ -1,7 +1,8 @@
 import { Dispatch, SetStateAction } from 'react';
 import { IClient } from '@/types/clients';
+import { IPaginationData } from '@/types/filter';
 
-export interface ILead {
+export interface ICustomer {
   location: ILocation;
   client: IClient;
   agent: IAgent;
@@ -40,23 +41,11 @@ export interface ILocation {
   leadTemperature: string;
 }
 
-export interface IPaginationData {
-  page: number;
-}
-
-export type LeadOrClientContact =
-  | ILead
-  | { client: IClient; location?: ILocation; agent?: IAgent };
-
 export interface ILeadsContextProps {
-  leads: ILead[];
-  setLeads: Dispatch<SetStateAction<ILead[]>>;
+  leads: ICustomer[];
+  setLeads: Dispatch<SetStateAction<ICustomer[]>>;
   leadsCount: number;
   setLeadsCount: Dispatch<SetStateAction<number>>;
-  clientsCount: number;
-  setClientsCount: Dispatch<SetStateAction<number>>;
-  conversationsCount: number;
-  setConversationsCount: Dispatch<SetStateAction<number>>;
   loading: boolean;
   setLoading: Dispatch<SetStateAction<boolean>>;
   paginationData: IPaginationData;
