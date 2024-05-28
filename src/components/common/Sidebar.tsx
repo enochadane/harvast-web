@@ -1,8 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { useEffect, useState } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 
 type Item = {
@@ -19,7 +19,14 @@ type SidebarProps = {
 
 const Sidebar = ({ onClose, navItems, databaseItems }: SidebarProps) => {
   const router = useRouter();
+  const pathname = usePathname();
   const [activeIndex, setActiveIndex] = useState<number>(0);
+
+  useEffect(() => {
+    if (pathname === '/book-of-business') {
+      setActiveIndex(1);
+    }
+  }, [pathname]);
 
   const handleItemClick = (index: number) => {
     setActiveIndex(index);
@@ -49,7 +56,7 @@ const Sidebar = ({ onClose, navItems, databaseItems }: SidebarProps) => {
             key={index}
             onClick={() => {
               handleItemClick(index);
-              if (index === 0 && item.route) {
+              if (item.route) {
                 router.push(item.route);
               }
             }}

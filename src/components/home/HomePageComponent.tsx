@@ -5,23 +5,13 @@ import React, { useState } from 'react';
 
 import Header from '@/components/common/Header';
 import Sidebar from '@/components/common/Sidebar';
-import Leads from '@/components/home/Leads';
 import Stats from '@/components/home/Stats';
 import Titlebar from '@/components/home/Titlebar';
 import LeadGenerationStats from '@/components/home/LeadGenerationStats';
+import { databaseItems, navItems } from '@/utils/menu';
 
 const HomePageComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
-  const navItems = [{ title: 'Home', icon: '/images/icons/chart-pie.png' }];
-
-  const databaseItems = [
-    { title: 'Statistics', icon: '/images/icons/chart-line-up.png' },
-    {
-      title: 'Book of Business',
-      icon: '/images/icons/address-book.png',
-      route: '/book-of-business',
-    },
-  ];
 
   const handleOpenSidebar = () => {
     setOpenSidebar(true);
@@ -56,7 +46,6 @@ const HomePageComponent = () => {
         <div className="pb-10">
           <Titlebar />
           <Stats />
-          <Leads />
           <LeadGenerationStats />
         </div>
       </div>
