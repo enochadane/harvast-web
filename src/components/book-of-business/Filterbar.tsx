@@ -1,69 +1,40 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Dispatch, SetStateAction, useEffect, useState } from 'react';
 
 import { BsDownload } from 'react-icons/bs';
 import Papa from 'papaparse';
 
 import Searchbar from '@components/common/Searchbar';
+import PrimaryButton from '@components/common/PrimaryButton';
 import { useFilterContext } from '@/context/FilterContext';
-import { useClientsContext } from '@/context/ClientsContext';
-import { useContactsContext } from '@/context/ContactsContext';
-import { useLeadsContext } from '@/context/LeadsContext';
-import { useProspectsContext } from '@/context/ProspectsContext';
 import { ICustomer } from '@/types/leads';
+import { sortOptions } from '@/utils/sortOptions';
+import { Option } from '@/types/clients';
+import { IFilter } from '@/types/filter';
 
-const Filterbar = () => {
+type FilterbarProps = {
+  customers: ICustomer[];
+  filters: IFilter;
+  setFilters: Dispatch<SetStateAction<any>>;
+};
+
+const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
+  const [toggleSortBy, setToggleSortBy] = useState<boolean>(false);
   const [csvData, setCsvData] = useState('');
-  const [customers, setCustomers] = useState<ICustomer[]>([]);
   const { activeFilter, setActiveFilter } = useFilterContext();
 
-  const {
-    customers: contacts,
-    filters: contactsFilters,
-    setFilters: setContactsFilters,
-  } = useContactsContext();
+  const handleSortByClick = () => {
+    setToggleSortBy(!toggleSortBy);
+  };
 
-  const {
-    customers: clients,
-    filters: clientsFilters,
-    setFilters: setClientsFilters,
-  } = useClientsContext();
+  const handleOptionClick = (option: Option) => {
+    setFilters({ ...filters, page: 0, sortBy: option.value, sort: 'ASC' });
+    setToggleSortBy(false);
+  };
 
-  const {
-    customers: leads,
-    filters: leadsFilters,
-    setFilters: setLeadsFilters,
-  } = useLeadsContext();
-
-  const {
-    customers: prospects,
-    filters: prospectsFilters,
-    setFilters: setProspectsFilters,
-  } = useProspectsContext();
-
-  const searchFilterRef = useRef(contactsFilters);
-  const setSearchFilters = useRef(setContactsFilters);
-
-  const handleItemClick = (filter_id: string) => {
+  const handleTabClick = (filter_id: string) => {
     setActiveFilter(filter_id);
-    if (filter_id === navItems[0].id) {
-      setCustomers(contacts);
-      searchFilterRef.current = contactsFilters;
-      setSearchFilters.current = setContactsFilters;
-    } else if (filter_id === navItems[1].id) {
-      setCustomers(leads);
-      searchFilterRef.current = leadsFilters;
-      setSearchFilters.current = setLeadsFilters;
-    } else if (filter_id === navItems[2].id) {
-      setCustomers(prospects);
-      searchFilterRef.current = prospectsFilters;
-      setSearchFilters.current = setProspectsFilters;
-    } else if (filter_id === navItems[3].id) {
-      setCustomers(clients);
-      searchFilterRef.current = clientsFilters;
-      setSearchFilters.current = setClientsFilters;
-    }
   };
 
   const navItems = [
@@ -108,7 +79,7 @@ const Filterbar = () => {
         {navItems.map((item, index) => (
           <button
             key={index}
-            onClick={() => handleItemClick(item.id)}
+            onClick={() => handleTabClick(item.id)}
             className={`flex items-center py-2 px-4 text-xs lg:text-sm font-medium rounded-full ${activeFilter === item.id ? 'bg-gray-lighter text-black' : 'text-gray-dark'}`}
           >
             {item.title}
@@ -118,10 +89,43 @@ const Filterbar = () => {
 
       <div className="flex space-x-5">
         <div>
-          <Searchbar
-            filters={searchFilterRef.current}
-            setFilters={setSearchFilters.current}
-          />
+          <Searchbar filters={filters} setFilters={setFilters} />
+        </div>
+
+        <div className="flex space-x-5">
+          <div>
+            <PrimaryButton
+              label="Sort By"
+              imageSrc="/images/icons/funnel-simple.png"
+              className="bg-white border border-black rounded-md py-2 text-sm font-medium"
+              onClick={handleSortByClick}
+            />
+            {toggleSortBy && (
+              <div className="absolute z-10 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg">
+                <div className="py-1">
+                  {sortOptions.map((option, index) => (
+                    <button
+                      key={index}
+                      className="flex justify-start w-[80%] mx-2 px-4 py-2 text-sm hover:bg-gray-lighter"
+                      onClick={() => {
+                        handleOptionClick(option);
+                      }}
+                    >
+                      {option.text}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+          <div>
+            <PrimaryButton
+              label="Filter"
+              imageSrc="/images/icons/funnel.png"
+              className="bg-white border border-black rounded-md py-2 text-sm font-medium"
+              onClick={() => {}}
+            />
+          </div>
         </div>
 
         <button className="flex items-center" onClick={downloadCSV}>

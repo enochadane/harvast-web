@@ -15,8 +15,8 @@ const Stats = () => {
       value: leadsCount,
     },
     {
-      name: 'Meetings',
-      value: 'TBD',
+      name: 'Doors Knocked',
+      value: 0,
     },
     {
       name: 'Conversations',

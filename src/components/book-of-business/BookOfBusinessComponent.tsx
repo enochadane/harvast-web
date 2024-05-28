@@ -16,6 +16,7 @@ import { ICustomer } from '@/types/leads';
 import { useContactsContext } from '@/context/ContactsContext';
 import { useLeadsContext } from '@/context/LeadsContext';
 import { useProspectsContext } from '@/context/ProspectsContext';
+import { databaseItems, navItems } from '@/utils/menu';
 
 const BookOfBusinessComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
@@ -98,31 +99,6 @@ const BookOfBusinessComponent = () => {
     setProspectsFilters,
   ]);
 
-  const navItems = [
-    { title: 'Home', icon: '/images/icons/chart-pie.png', route: '/' },
-    {
-      title: 'Notifications',
-      icon: '/images/icons/bell.png',
-    },
-    { title: 'Notes', icon: '/images/icons/note-blank.png' },
-    {
-      title: 'Tasks',
-      icon: '/images/icons/clipboard-text.png',
-    },
-    {
-      title: 'Calendars',
-      icon: '/images/icons/calendar.png',
-    },
-  ];
-
-  const databaseItems = [
-    { title: 'Analytics', icon: '/images/icons/chart-line-up.png' },
-    {
-      title: 'Contacts',
-      icon: '/images/icons/address-book.png',
-    },
-  ];
-
   const handleOpenSidebar = () => {
     setOpenSidebar(true);
   };
@@ -157,12 +133,12 @@ const BookOfBusinessComponent = () => {
       <div className="w-full overflow-x-hidden">
         <Header onOpen={handleOpenSidebar} />
         <div>
-          <Titlebar
-            onContactsPopup={handleContactsPopup}
+          <Titlebar onContactsPopup={handleContactsPopup} />
+          <Filterbar
+            customers={customers}
             filters={customersFiltersRef.current}
             setFilters={setCustomersFiltersRef.current}
           />
-          <Filterbar />
           <div className="px-8">
             <Table
               customers={customers}
