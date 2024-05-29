@@ -9,9 +9,9 @@ import Searchbar from '@components/common/Searchbar';
 import PrimaryButton from '@components/common/PrimaryButton';
 import { useFilterContext } from '@/context/FilterContext';
 import { ICustomer } from '@/types/leads';
-import { sortOptions } from '@/utils/sortOptions';
+import { filterOptions, sortOptions } from '@/utils/sortOptions';
 import { Option } from '@/types/clients';
-import { IFilter } from '@/types/filter';
+import { FilterByOption, IFilter } from '@/types/filter';
 
 type FilterbarProps = {
   customers: ICustomer[];
@@ -21,6 +21,7 @@ type FilterbarProps = {
 
 const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
   const [toggleSortBy, setToggleSortBy] = useState<boolean>(false);
+  const [toggleFilterBy, setToggleFilterBy] = useState<boolean>(false);
   const [csvData, setCsvData] = useState('');
   const { activeFilter, setActiveFilter } = useFilterContext();
 
@@ -28,9 +29,29 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
     setToggleSortBy(!toggleSortBy);
   };
 
-  const handleOptionClick = (option: Option) => {
+  const handleFilterByClick = () => {
+    setToggleFilterBy(!toggleFilterBy);
+  };
+
+  const handleSortByOptionClick = (option: Option) => {
     setFilters({ ...filters, page: 0, sortBy: option.value, sort: 'ASC' });
     setToggleSortBy(false);
+  };
+
+  const handleFilterByOptionClick = (option: FilterByOption) => {
+    const newFilters = { ...filters, page: 0, ...option.value };
+
+    // Ensure mutually exclusive filters
+    if ('leadTemperature' in option.value) {
+      delete newFilters.interestLevel;
+    }
+
+    if ('interestLevel' in option.value) {
+      delete newFilters.leadTemperature;
+    }
+
+    setFilters(newFilters);
+    setToggleFilterBy(false);
   };
 
   const handleTabClick = (filter_id: string) => {
@@ -108,7 +129,7 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
                       key={index}
                       className="flex justify-start w-[80%] mx-2 px-4 py-2 text-sm hover:bg-gray-lighter"
                       onClick={() => {
-                        handleOptionClick(option);
+                        handleSortByOptionClick(option);
                       }}
                     >
                       {option.text}
@@ -123,8 +144,25 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
               label="Filter"
               imageSrc="/images/icons/funnel.png"
               className="bg-white border border-black rounded-md py-2 text-sm font-medium"
-              onClick={() => {}}
+              onClick={handleFilterByClick}
             />
+            {toggleFilterBy && (
+              <div className="absolute z-10 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg">
+                <div className="py-1">
+                  {filterOptions(activeFilter).map((option, index) => (
+                    <button
+                      key={index}
+                      className="flex justify-start w-[80%] mx-2 px-4 py-2 text-sm hover:bg-gray-lighter"
+                      onClick={() => {
+                        handleFilterByOptionClick(option);
+                      }}
+                    >
+                      {option.text}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
