@@ -32,14 +32,14 @@ const Pagination = ({ filters, setFilters, totalCount }: PaginationProps) => {
   return (
     <div className="flex justify-around items-center py-10">
       <button
-        className={`rounded-full p-1 cursor-pointer ${filters?.page === 0 ? 'bg-gray-400' : 'bg-black'}`}
+        className={`rounded-full p-1 cursor-pointer ${filters?.page === 0 ? 'hidden' : 'bg-black'}`}
         onClick={handlePrevPage}
         disabled={filters?.page === 0}
       >
         <MdOutlineNavigateBefore color="white" size={24} />
       </button>
       <button
-        className={`rounded-full p-1 cursor-pointer ${remainingCustomers <= filters.pageSize ? 'bg-gray-400' : 'bg-black'}`}
+        className={`rounded-full p-1 cursor-pointer ${remainingCustomers <= filters.pageSize ? 'hidden' : 'bg-black'}`}
         onClick={handleNextPage}
         disabled={remainingCustomers <= 0}
       >

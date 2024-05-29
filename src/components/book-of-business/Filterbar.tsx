@@ -95,24 +95,28 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row justify-between space-y-5 lg:space-y-0 pl-8 pr-8 lg:pr-16 py-7">
-      <nav className="flex">
-        {navItems.map((item, index) => (
-          <button
-            key={index}
-            onClick={() => handleTabClick(item.id)}
-            className={`flex items-center py-2 px-4 text-xs lg:text-sm font-medium rounded-full ${activeFilter === item.id ? 'bg-gray-lighter text-black' : 'text-gray-dark'}`}
-          >
-            {item.title}
-          </button>
-        ))}
-      </nav>
+    <div className="flex flex-col lg:flex-row justify-between space-y-5 lg:space-y-0 px-8 lg:pr-16 py-7">
+      <div className="flex flex-col space-y-5 xl-2xl:space-y-0 xl-2xl:flex-row">
+        <nav className="flex">
+          {navItems.map((item, index) => (
+            <button
+              key={index}
+              onClick={() => handleTabClick(item.id)}
+              className={`flex items-center py-2 px-4 text-xs lg:text-sm font-medium rounded-full ${activeFilter === item.id ? 'bg-gray-lighter text-black' : 'text-gray-dark'}`}
+            >
+              {item.title}
+            </button>
+          ))}
+        </nav>
+
+        <div className="flex">
+          <div>
+            <Searchbar filters={filters} setFilters={setFilters} />
+          </div>
+        </div>
+      </div>
 
       <div className="flex space-x-5">
-        <div>
-          <Searchbar filters={filters} setFilters={setFilters} />
-        </div>
-
         <div className="flex space-x-5">
           <div>
             <PrimaryButton

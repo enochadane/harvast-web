@@ -68,7 +68,7 @@ const Sidebar = ({ onClose, navItems, databaseItems }: SidebarProps) => {
         ))}
       </nav>
 
-      <div className="space-y-2 px-3 py-5 border-t border-gray-light text-gray-dark">
+      {/* <div className="space-y-2 px-3 py-5 border-t border-gray-light text-gray-dark">
         <h3 className="text-xs font-medium px-4">DATABASE</h3>
         <nav className="flex flex-col flex-grow">
           {databaseItems.map((item, index) => (
@@ -100,7 +100,7 @@ const Sidebar = ({ onClose, navItems, databaseItems }: SidebarProps) => {
             </button>
           ))}
         </nav>
-      </div>
+      </div> */}
     </div>
   );
 };
