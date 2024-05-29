@@ -80,6 +80,7 @@ export const LeadsContextWrapper = (props: any) => {
             sortBy: filters.sortBy,
             sort: filters.sort,
             search: filters.search,
+            leadTemperature: filters.leadTemperature || '',
           });
 
           const response = await fetch(
@@ -107,15 +108,7 @@ export const LeadsContextWrapper = (props: any) => {
     };
 
     fetchData();
-  }, [
-    filters.page,
-    filters.pageSize,
-    filters.search,
-    filters.sort,
-    filters.sortBy,
-    session?.id_token,
-    session?.uuid,
-  ]);
+  }, [filters, session?.id_token, session?.uuid]);
 
   return (
     <LeadsContext.Provider value={sharedState}>

@@ -12,7 +12,7 @@ import { useSession } from 'next-auth/react';
 import { v4 as uuidv4 } from 'uuid';
 
 import { ICustomersContextProps } from '@/types/clients';
-import { IPaginationData } from '@/types/filter';
+import { IFilter, IPaginationData } from '@/types/filter';
 import { ICustomer } from '@/types/leads';
 
 export const ClientsContext = createContext<ICustomersContextProps>({
@@ -51,7 +51,7 @@ export const ClientsContext = createContext<ICustomersContextProps>({
 export const ClientsContextWrapper = (props: any) => {
   const [customers, setCustomers] = useState<ICustomer[]>([]);
   const [customersCount, setCustomersCount] = useState<number>(0);
-  const [filters, setFilters] = useState({
+  const [filters, setFilters] = useState<IFilter>({
     page: 0,
     pageSize: 10,
     sortBy: '',
@@ -127,6 +127,8 @@ export const ClientsContextWrapper = (props: any) => {
             sort: filters.sort,
             search: filters.search,
             signed: '1',
+            leadTemperature: filters.leadTemperature || '',
+            interestLevel: filters.interestLevel || '',
           });
 
           const response = await fetch(
@@ -154,15 +156,7 @@ export const ClientsContextWrapper = (props: any) => {
     };
 
     fetchData();
-  }, [
-    filters.page,
-    filters.pageSize,
-    filters.search,
-    filters.sort,
-    filters.sortBy,
-    session?.id_token,
-    session?.uuid,
-  ]);
+  }, [filters, session?.id_token, session?.uuid]);
 
   return (
     <ClientsContext.Provider value={sharedState}>

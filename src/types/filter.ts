@@ -6,7 +6,17 @@ export interface IFilter {
   sortBy: string;
   sort: string;
   search: string;
+  leadTemperature?: string;
+  interestLevel?: string;
 }
+
+export type FilterByOption = {
+  text: string;
+  value: {
+    leadTemperature?: string;
+    interestLevel?: string;
+  };
+};
 
 export interface IPaginationData {
   currentPage: number;

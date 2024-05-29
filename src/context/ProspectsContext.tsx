@@ -80,6 +80,7 @@ export const ProspectsContextWrapper = (props: any) => {
             sortBy: filters.sortBy,
             sort: filters.sort,
             search: filters.search,
+            interestLevel: filters.interestLevel || '',
           });
 
           const response = await fetch(
@@ -107,15 +108,7 @@ export const ProspectsContextWrapper = (props: any) => {
     };
 
     fetchData();
-  }, [
-    filters.page,
-    filters.pageSize,
-    filters.search,
-    filters.sort,
-    filters.sortBy,
-    session?.id_token,
-    session?.uuid,
-  ]);
+  }, [filters, session?.id_token, session?.uuid]);
 
   return (
     <ProspectsContext.Provider value={sharedState}>
