@@ -1,8 +1,31 @@
 /* eslint-disable @next/next/no-img-element */
-import React from 'react';
+import React, { useState } from 'react';
 import { Chart } from '@components/home/Chart';
+import { Option } from '@/types/clients';
+import CustomDropdown from '@components/home/CustomDropdown';
+import DateRangeSelector from '@components/home/DateRangeSelector';
 
 const LeadGenerationStats = () => {
+  const [selectedType, setSelectedType] = useState('YTD');
+  const [startDate, setStartDate] = useState<Date>(new Date());
+  const [endDate, setEndDate] = useState<Date>(new Date());
+
+  const handleSelect = (option: Option) => {
+    setSelectedType(option.value);
+  };
+
+  const handleDateRangeChange = (start: Date, end: Date) => {
+    setStartDate(start);
+    setEndDate(end);
+  };
+
+  const dropdownOptions = [
+    { text: 'YTD', value: 'YTD' },
+    { text: 'MTD', value: 'MTD' },
+    { text: 'WTD', value: 'WTD' },
+    { text: 'Select date range', value: 'dateRange' },
+  ];
+
   return (
     <div
       className="border rounded-lg m-8 overflow-x-auto"
@@ -31,52 +54,27 @@ const LeadGenerationStats = () => {
               </div>
             </div>
             <div className="flex flex-col items-center space-x-0 space-y-5 lg:flex-row lg:space-y-0 lg:space-x-5">
-              <div className="flex items-center space-x-5">
-                <button className="flex items-center px-2 py-2 space-x-2 border border-custom-gray-lighter-alt rounded-[4px]">
-                  <span className="text-sm font-medium">WTD</span>
-                  <span>
-                    <img
-                      src="/images/icons/caret-down.png"
-                      alt="dropdown icon"
-                    />
-                  </span>
-                </button>
-
-                <button className="flex items-center px-2 py-2 space-x-2 border border-custom-gray-lighter-alt rounded-[4px]">
-                  <span className="text-sm font-medium">MTD</span>
-                  <span>
-                    <img
-                      src="/images/icons/caret-down.png"
-                      alt="dropdown icon"
-                    />
-                  </span>
-                </button>
-
-                <button className="flex items-center px-2 py-2 space-x-2 border border-custom-gray-lighter-alt rounded-[4px]">
-                  <span className="text-sm font-medium">YTD</span>
-                  <span>
-                    <img
-                      src="/images/icons/caret-down.png"
-                      alt="dropdown icon"
-                    />
-                  </span>
-                </button>
-              </div>
-
-              <button className="flex items-center px-2 py-2 space-x-2 border border-custom-gray-lighter-alt rounded-[4px]">
-                <span className="text-sm font-medium">
-                  January, 2023 - December, 2023
-                </span>
-                <span>
-                  <img src="/images/icons/caret-down.png" alt="dropdown icon" />
-                </span>
-              </button>
+              {selectedType === 'dateRange' ? (
+                <DateRangeSelector
+                  onChange={handleDateRangeChange}
+                  onClearDateFilter={handleSelect}
+                />
+              ) : (
+                <CustomDropdown
+                  options={dropdownOptions}
+                  onSelect={handleSelect}
+                />
+              )}
             </div>
           </div>
         </div>
       </div>
       <div className="h-[400px] min-w-[850px]">
-        <Chart />
+        <Chart
+          selectedType={selectedType}
+          startDate={startDate}
+          endDate={endDate}
+        />
       </div>
     </div>
   );
