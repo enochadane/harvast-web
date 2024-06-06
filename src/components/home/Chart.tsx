@@ -27,25 +27,13 @@ const getCustomDateRangeData = (startDate: Date, endDate: Date) => {
   const diffDays = end.diff(start, 'days');
   const diffMonths = end.diff(start, 'months');
 
-  if (diffDays > 365 || diffMonths > 12) {
+  if (diffMonths > 2) {
     // Show months on x-axis
     const data = [];
     let currentDate = start.clone();
     while (currentDate.isSameOrBefore(end)) {
       data.push({
-        name: currentDate.format('MMMM'),
-        'Lead Gen': Math.floor(Math.random() * 100),
-      });
-      currentDate = currentDate.clone().add(1, 'month');
-    }
-    return data;
-  } else if (diffMonths > 2) {
-    // Show months on x-axis
-    const data = [];
-    let currentDate = start.clone();
-    while (currentDate.isSameOrBefore(end)) {
-      data.push({
-        name: currentDate.format('MMMM'),
+        name: currentDate.format('MMM'),
         'Lead Gen': Math.floor(Math.random() * 100),
       });
       currentDate = currentDate.clone().add(1, 'month');

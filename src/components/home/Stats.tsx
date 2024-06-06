@@ -7,7 +7,8 @@ import { useContactsContext } from '@/context/ContactsContext';
 const Stats = () => {
   const { customersCount: leadsCount } = useLeadsContext();
   const { customersCount: clientsCount } = useClientsContext();
-  const { customersCount: contactsCount } = useContactsContext();
+  const { customersCount: contactsCount, doorKnockCount } =
+    useContactsContext();
 
   const stats = [
     {
@@ -16,7 +17,7 @@ const Stats = () => {
     },
     {
       name: 'Doors Knocked',
-      value: 0,
+      value: doorKnockCount || 0,
     },
     {
       name: 'Conversations',

@@ -19,6 +19,8 @@ export const ContactsContext = createContext<ICustomersContextProps>({
   setCustomers: () => {},
   customersCount: 0,
   setCustomersCount: () => {},
+  doorKnockCount: 0,
+  setDoorKnockCount: () => {},
   loading: true,
   setLoading: () => {},
   filters: {
@@ -40,6 +42,7 @@ export const ContactsContext = createContext<ICustomersContextProps>({
 export const ContactsContextWrapper = (props: any) => {
   const [customers, setCustomers] = useState<ICustomer[]>([]);
   const [customersCount, setCustomersCount] = useState<number>(0);
+  const [doorKnockCount, setDoorKnockCount] = useState<number>(0);
   const [filters, setFilters] = useState<IFilter>({
     page: 0,
     pageSize: 10,
@@ -59,16 +62,25 @@ export const ContactsContextWrapper = (props: any) => {
     () => ({
       customers,
       customersCount,
+      doorKnockCount,
       loading,
       filters,
       paginationData,
       setCustomers,
       setCustomersCount,
+      setDoorKnockCount,
       setLoading,
       setFilters,
       setPaginationData,
     }),
-    [customers, customersCount, filters, loading, paginationData]
+    [
+      customers,
+      customersCount,
+      doorKnockCount,
+      filters,
+      loading,
+      paginationData,
+    ]
   );
 
   useEffect(() => {
@@ -98,9 +110,10 @@ export const ContactsContextWrapper = (props: any) => {
 
           const data = await response.json();
 
-          const { totalCount, contacts } = data;
+          const { doorKnockCount, totalCount, contacts } = data;
           setCustomers(contacts);
           setCustomersCount(totalCount);
+          setDoorKnockCount(doorKnockCount);
 
           setLoading(false);
         }
