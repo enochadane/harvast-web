@@ -29,6 +29,8 @@ export interface ICustomersContextProps {
   setCustomers: Dispatch<SetStateAction<ICustomer[]>>;
   customersCount: number;
   setCustomersCount: Dispatch<SetStateAction<number>>;
+  doorKnockCount?: number;
+  setDoorKnockCount?: Dispatch<SetStateAction<number>>;
   loading: boolean;
   setLoading: Dispatch<SetStateAction<boolean>>;
   filters: IFilter;
