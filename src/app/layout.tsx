@@ -8,6 +8,7 @@ import { ProfileContextWrapper } from '@/context/ProfileContext';
 import { LeadsContextWrapper } from '@/context/LeadsContext';
 import { ClientsContextWrapper } from '@/context/ClientsContext';
 import { ContactsContextWrapper } from '@/context/ContactsContext';
+import { ChartContextWrapper } from '@/context/ChartContext';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -28,9 +29,11 @@ export default function RootLayout({
           <LeadsContextWrapper>
             <ContactsContextWrapper>
               <ClientsContextWrapper>
-                <body className={`h-[100vh] ${inter.className}`}>
-                  {children}
-                </body>
+                <ChartContextWrapper>
+                  <body className={`h-[100vh] ${inter.className}`}>
+                    {children}
+                  </body>
+                </ChartContextWrapper>
               </ClientsContextWrapper>
             </ContactsContextWrapper>
           </LeadsContextWrapper>
