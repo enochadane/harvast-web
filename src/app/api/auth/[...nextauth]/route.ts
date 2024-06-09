@@ -1,53 +1,51 @@
 import NextAuth from 'next-auth';
 import CognitoProvider from 'next-auth/providers/cognito';
+import CredentialsProvider from 'next-auth/providers/credentials';
 
-async function refreshAccessToken(token: any) {
-  try {
-    const refreshedTokensResponse = await fetch(
-      'https://cognito-idp.us-west-2.amazonaws.com',
-      {
-        headers: {
-          'X-Amz-Target': 'AWSCognitoIdentityProviderService.InitiateAuth',
-          'Content-Type': 'application/x-amz-json-1.1',
-        },
-        method: 'POST',
-        body: JSON.stringify({
-          AuthFlow: 'REFRESH_TOKEN_AUTH',
-          ClientId: process.env.COGNITO_CLIENT_ID,
-          UserPoolId: process.env.COGNITO_USER_POOL_ID,
-          AuthParameters: {
-            REFRESH_TOKEN: token.refreshToken,
-            SECRET_HASH: process.env.COGNITO_CLIENT_SECRET,
-          },
-        }),
-      }
-    );
+import { Amplify } from 'aws-amplify';
+import { signIn, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
 
-    const refreshedTokens = await refreshedTokensResponse.json();
+import outputs from '../../../../../amplify_outputs.json';
 
-    if (!refreshedTokensResponse.ok) {
-      throw refreshedTokens;
-    }
-
-    return {
-      ...token,
-      accessToken: refreshedTokens.AuthenticationResult.AccessToken,
-      id_token: refreshedTokens.AuthenticationResult.IdToken,
-      accessTokenExpires:
-        Date.now() + refreshedTokens.AuthenticationResult.ExpiresIn * 1000,
-      refreshToken:
-        refreshedTokens.AuthenticationResult.RefreshToken ?? token.refreshToken, // Fall back to old refresh token
-    };
-  } catch (error) {
-    return {
-      ...token,
-      error: 'RefreshAccessTokenError',
-    };
-  }
-}
+Amplify.configure(outputs);
 
 const handler = NextAuth({
   providers: [
+    CredentialsProvider({
+      name: 'Credentials',
+      credentials: {
+        phone: { label: 'Email', type: 'text' },
+        password: { label: 'Password', type: 'password' },
+      },
+      async authorize(credentials) {
+        try {
+          const { isSignedIn, nextStep } = await signIn({
+            username: credentials?.phone!,
+            password: credentials?.password,
+          });
+
+          console.log(isSignedIn, nextStep, 'isSignedIn and nextStep');
+
+          if (isSignedIn && nextStep.signInStep === 'DONE') {
+            const { userId, username } = await getCurrentUser();
+            const session = await fetchAuthSession();
+            console.log('session from next-auth route: ', session);
+            return {
+              userId,
+              username,
+              email: credentials?.phone,
+              name: username,
+              id_token: session.tokens?.idToken?.toString(),
+            } as any;
+          }
+
+          return null;
+        } catch (error) {
+          console.error('Error fetching user data:', error);
+          return null;
+        }
+      },
+    }),
     CognitoProvider({
       clientId: process.env.COGNITO_CLIENT_ID!,
       clientSecret: '',
@@ -88,44 +86,28 @@ const handler = NextAuth({
         return false;
       }
     },
-    async redirect({ url, baseUrl }) {
-      console.log(url, baseUrl, 'redirect callback called');
+    async redirect({ url }) {
       return url;
     },
     async jwt({ token, account, user }) {
-      if (account) {
+      console.log(token, account, user, 'jwt callback called');
+      if (user) {
         token = Object.assign({}, token, {
-          id_token: account.id_token,
+          id_token: user.id_token,
         });
       }
-      // return token;
-      if (account && user) {
-        if (account['provider'] === 'cognito') {
-          token.accessToken = account?.access_token;
-          const tokenParsed = JSON.parse(
-            Buffer.from(account?.id_token.split('.')[1], 'base64').toString()
-          );
-          token.username = tokenParsed['cognito:username'];
-          token.refreshToken = account?.refresh_token;
-          token.accessTokenExpires = account.expires_at * 1000;
-        }
-      }
-      // Return previous token if the access token has not expired yet
-      if (Date.now() < ((token.accessTokenExpires as number) ?? 0)) {
-        return token;
-      }
 
-      // Access token has expired, try to update it
-      return refreshAccessToken(token);
+      return token;
     },
     async session({ session, token }) {
       if (session) {
         session = Object.assign({}, session, {
           id_token: token.id_token,
-          uuid: token.sub,
+          uuid: session.user?.name,
         });
         console.log(session, token, 'session callback');
       }
+      console.log(session, token, 'session callback called');
       return session;
     },
   },

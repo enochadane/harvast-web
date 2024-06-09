@@ -3,7 +3,8 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { signOut } from 'next-auth/react';
+import { signOut as NextAuthSignOut } from 'next-auth/react';
+import { signOut } from 'aws-amplify/auth';
 
 import { useProfileContext } from '@/context/ProfileContext';
 import PrimaryButton from './PrimaryButton';
@@ -59,6 +60,7 @@ const Header = ({ onOpen }: HeaderProps) => {
                   label="Sign out"
                   onClick={() => {
                     signOut();
+                    NextAuthSignOut();
                   }}
                   className="text-white py-2 px-3"
                 />
