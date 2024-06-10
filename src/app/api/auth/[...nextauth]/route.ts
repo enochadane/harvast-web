@@ -48,7 +48,7 @@ const handler = NextAuth({
 
           if (isSignedIn && nextStep.signInStep === 'DONE') {
             const { userId, username } = await getCurrentUser();
-            const session = await fetchAuthSession({ forceRefresh: true });
+            const session = await fetchAuthSession();
             return {
               userId,
               username,
