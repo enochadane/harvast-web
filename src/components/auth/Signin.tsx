@@ -3,19 +3,25 @@
 
 import React, { useState } from 'react';
 import { signIn } from 'next-auth/react';
-
+import PhoneInput from 'react-phone-input-2';
+import 'react-phone-input-2/lib/style.css';
 import PrimaryButton from '@components/common/PrimaryButton';
 
 const Signin = () => {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
-  const handlePhoneNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPhoneNumber(e.target.value);
+  const handlePhoneNumberChange = (phone: string) => {
+    setPhoneNumber(`+${phone}`);
   };
 
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setPassword(e.target.value);
+  };
+
+  const handleShowPassword = () => {
+    setShowPassword(!showPassword);
   };
 
   const handleSignIn = async () => {
@@ -46,11 +52,25 @@ const Signin = () => {
             <label className="text-custom-gray-700 font-medium text-sm">
               Phone number
             </label>
-            <input
-              type="text"
-              className="px-2 py-1 border rounded-md w-full text-custom-gray-500 outline-none"
-              placeholder="Enter phone number"
+            <PhoneInput
+              country={'us'}
+              value={phoneNumber}
               onChange={handlePhoneNumberChange}
+              inputStyle={{
+                width: '100%',
+                padding: '8px 40px',
+                borderRadius: '4px',
+                border: '1px solid #ccc',
+                outline: 'none',
+                color: '#555',
+              }}
+              containerStyle={{ width: '100%' }}
+              dropdownStyle={{ color: '#555' }}
+              inputProps={{
+                name: 'phone',
+                required: true,
+                autoFocus: true,
+              }}
             />
           </div>
 
@@ -60,12 +80,12 @@ const Signin = () => {
             </label>
             <div className="flex items-center rounded-md border w-full text-custom-gray-500 px-2 py-1 outline-none">
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 className="bg-transparent focus:outline-none w-full"
                 placeholder="Enter password"
                 onChange={handlePasswordChange}
               />
-              <div className="w-4">
+              <button className="w-4" onClick={handleShowPassword}>
                 <img
                   src="/images/icons/eye.png"
                   alt="eye"
@@ -73,7 +93,7 @@ const Signin = () => {
                   height={0}
                   className="w-full h-auto"
                 />
-              </div>
+              </button>
             </div>
           </div>
 

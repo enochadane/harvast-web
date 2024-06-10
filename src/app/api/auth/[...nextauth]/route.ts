@@ -1,5 +1,4 @@
 import NextAuth from 'next-auth';
-// import CognitoProvider from 'next-auth/providers/cognito';
 import CredentialsProvider from 'next-auth/providers/credentials';
 
 import { Amplify } from 'aws-amplify';
@@ -47,12 +46,9 @@ const handler = NextAuth({
             password: credentials?.password,
           });
 
-          console.log(isSignedIn, nextStep, 'isSignedIn and nextStep');
-
           if (isSignedIn && nextStep.signInStep === 'DONE') {
             const { userId, username } = await getCurrentUser();
             const session = await fetchAuthSession();
-            console.log('session from next-auth route: ', session);
             return {
               userId,
               username,
@@ -69,36 +65,10 @@ const handler = NextAuth({
         }
       },
     }),
-    // CognitoProvider({
-    //   clientId: process.env.COGNITO_CLIENT_ID!,
-    //   clientSecret: '',
-    //   issuer: process.env.COGNITO_ISSUER,
-    //   httpOptions: {
-    //     timeout: 400000,
-    //   },
-    //   client: {
-    //     token_endpoint_auth_method: 'none',
-    //   },
-    // }),
   ],
   callbacks: {
-    async signIn({
-      user,
-      account,
-      profile,
-      email,
-      credentials,
-    }): Promise<boolean> {
+    async signIn({ user }): Promise<boolean> {
       try {
-        console.log(
-          user,
-          account,
-          profile,
-          email,
-          credentials,
-          'signin callback called'
-        );
-
         if (!user) {
           return false;
         }
@@ -112,8 +82,7 @@ const handler = NextAuth({
     async redirect({ url }) {
       return url;
     },
-    async jwt({ token, account, user }) {
-      console.log(token, account, user, 'jwt callback called');
+    async jwt({ token, user }) {
       if (user) {
         token = Object.assign({}, token, {
           id_token: user.id_token,
@@ -128,9 +97,7 @@ const handler = NextAuth({
           id_token: token.id_token,
           uuid: session.user?.name,
         });
-        console.log(session, token, 'session callback');
       }
-      console.log(session, token, 'session callback called');
       return session;
     },
   },

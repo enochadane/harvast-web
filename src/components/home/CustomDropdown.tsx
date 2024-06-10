@@ -30,7 +30,7 @@ const CustomDropdown = ({ options, onSelect }: CustomDropdownProps) => {
         </span>
       </button>
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-10">
+        <div className="absolute left-0 xl:-left-28 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-10">
           {options.map((option, index) => (
             <button
               key={index}
