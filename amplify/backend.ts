@@ -12,7 +12,7 @@ const backend = defineBackend({
 
 backend.addOutput({
   auth: {
-    aws_region: process.env.COGNITO_REGION,
+    // aws_region: process.env.COGNITO_REGION,
     user_pool_id: process.env.COGNITO_USER_POOL_ID,
     user_pool_client_id: process.env.COGNITO_USER_POOL_CLIENT_ID,
     username_attributes: ['phone_number'],
