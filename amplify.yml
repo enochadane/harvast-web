@@ -3,22 +3,21 @@ backend:
   phases:
     build:
       commands:
-        - '# Execute Amplify CLI with the helper script'
-        - envCache --set stackInfo ""
         - amplifyPush --simple
 frontend:
   phases:
     preBuild:
       commands:
-        - npm ci
+        - npm ci --cache .npm --prefer-offline
     build:
       commands:
         - env | grep -e NEXTAUTH_SECRET -e NEXTAUTH_URL >> .env.production
         - npm run build
   artifacts:
-    baseDirectory: dist/Terrenta
+    baseDirectory: .next
     files:
       - '**/*'
   cache:
     paths:
-      - node_modules/**/*
+      - .next/cache/**/*
+      - .npm/**/*
