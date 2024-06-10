@@ -5,9 +5,32 @@ import CredentialsProvider from 'next-auth/providers/credentials';
 import { Amplify } from 'aws-amplify';
 import { signIn, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
 
-import outputs from '../../../../../amplify_outputs.json';
-
-Amplify.configure(outputs);
+Amplify.configure({
+  Auth: {
+    Cognito: {
+      userPoolId: process.env.COGNITO_USER_POOL_ID!,
+      userPoolClientId: process.env.COGNITO_USER_POOL_CLIENT_ID!,
+      identityPoolId: '',
+      loginWith: {
+        phone: true,
+      },
+      signUpVerificationMethod: 'code',
+      userAttributes: {
+        phone_number: {
+          required: true,
+        },
+      },
+      allowGuestAccess: true,
+      passwordFormat: {
+        minLength: 8,
+        requireLowercase: true,
+        requireUppercase: true,
+        requireNumbers: true,
+        requireSpecialCharacters: true,
+      },
+    },
+  },
+});
 
 const handler = NextAuth({
   providers: [
