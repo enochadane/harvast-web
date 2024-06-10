@@ -15,9 +15,10 @@ backend.addOutput({
     aws_region: process.env.AWS_REGION,
     user_pool_id: process.env.COGNITO_USER_POOL_ID,
     user_pool_client_id: process.env.COGNITO_USER_POOL_CLIENT_ID,
-    username_attributes: ['email'],
-    standard_required_attributes: ['email'],
-    user_verification_types: ['email'],
+    username_attributes: ['phone_number'],
+    standard_required_attributes: ['phone_number'],
+    user_verification_types: ['phone_number'],
+    mfa_configuration: 'NONE',
     unauthenticated_identities_enabled: true,
     password_policy: {
       min_length: 8,
