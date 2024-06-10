@@ -23,7 +23,7 @@ const Signin = () => {
       phone: phoneNumber,
       password,
       callbackUrl: process.env.NEXTAUTH_URL,
-      redirect: true,
+      redirect: false,
     });
   };
 
