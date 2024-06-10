@@ -7,7 +7,7 @@ import { signIn, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
 
 import outputs from '../../../../../amplify_outputs.json';
 
-Amplify.configure(outputs);
+Amplify.configure(outputs, { ssr: true });
 
 const handler = NextAuth({
   providers: [
