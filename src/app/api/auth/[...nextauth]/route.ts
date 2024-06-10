@@ -1,5 +1,5 @@
 import NextAuth from 'next-auth';
-import CognitoProvider from 'next-auth/providers/cognito';
+// import CognitoProvider from 'next-auth/providers/cognito';
 import CredentialsProvider from 'next-auth/providers/credentials';
 
 import { Amplify } from 'aws-amplify';
@@ -7,7 +7,7 @@ import { signIn, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
 
 import outputs from '../../../../../amplify_outputs.json';
 
-Amplify.configure(outputs, { ssr: true });
+Amplify.configure(outputs);
 
 const handler = NextAuth({
   providers: [
@@ -46,17 +46,17 @@ const handler = NextAuth({
         }
       },
     }),
-    CognitoProvider({
-      clientId: process.env.COGNITO_CLIENT_ID!,
-      clientSecret: '',
-      issuer: process.env.COGNITO_ISSUER,
-      httpOptions: {
-        timeout: 400000,
-      },
-      client: {
-        token_endpoint_auth_method: 'none',
-      },
-    }),
+    // CognitoProvider({
+    //   clientId: process.env.COGNITO_CLIENT_ID!,
+    //   clientSecret: '',
+    //   issuer: process.env.COGNITO_ISSUER,
+    //   httpOptions: {
+    //     timeout: 400000,
+    //   },
+    //   client: {
+    //     token_endpoint_auth_method: 'none',
+    //   },
+    // }),
   ],
   callbacks: {
     async signIn({
