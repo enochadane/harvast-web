@@ -4,10 +4,20 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { signOut as NextAuthSignOut } from 'next-auth/react';
+import { Amplify } from 'aws-amplify';
 import { signOut } from 'aws-amplify/auth';
 
 import { useProfileContext } from '@/context/ProfileContext';
 import PrimaryButton from './PrimaryButton';
+
+Amplify.configure({
+  Auth: {
+    Cognito: {
+      userPoolId: process.env.NEXT_PUBLIC_COGNITO_USER_POOL_ID!,
+      userPoolClientId: process.env.NEXT_PUBLIC_COGNITO_USER_POOL_CLIENT_ID!,
+    },
+  },
+});
 
 type HeaderProps = {
   onOpen: () => void;
@@ -16,6 +26,11 @@ type HeaderProps = {
 const Header = ({ onOpen }: HeaderProps) => {
   const [openDropdown, setOpenDropdown] = useState(false);
   const { firstName, lastName, imageURL } = useProfileContext();
+
+  const handleSignOut = async () => {
+    await signOut();
+    NextAuthSignOut();
+  };
 
   return (
     <header className="flex justify-between items-center min-w-[400px] border-b border-gray-light px-5 md:px-10 xl:px-16 space-x-4 lg:space-x-0 h-20">
@@ -58,10 +73,7 @@ const Header = ({ onOpen }: HeaderProps) => {
               <div>
                 <PrimaryButton
                   label="Sign out"
-                  onClick={() => {
-                    signOut();
-                    NextAuthSignOut();
-                  }}
+                  onClick={handleSignOut}
                   className="text-white py-2 px-3"
                 />
               </div>
