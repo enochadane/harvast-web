@@ -25,10 +25,9 @@ const Signin = () => {
   };
 
   const handleSignIn = async () => {
-    signIn('credentials', {
+    await signIn('credentials', {
       phone: phoneNumber,
       password,
-      callbackUrl: process.env.NEXTAUTH_URL,
       redirect: false,
     });
   };
