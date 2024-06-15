@@ -3,6 +3,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { PiChartPie } from 'react-icons/pi';
+import { TiContacts } from 'react-icons/ti';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 
@@ -14,11 +16,9 @@ type Item = {
 
 type SidebarProps = {
   onClose?: () => void;
-  navItems: Item[];
-  databaseItems: Item[];
 };
 
-const Sidebar = ({ onClose, navItems, databaseItems }: SidebarProps) => {
+const Sidebar = ({ onClose }: SidebarProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -36,11 +36,12 @@ const Sidebar = ({ onClose, navItems, databaseItems }: SidebarProps) => {
     }
   };
 
-  const settingItems = [
-    { title: 'Integrations', icon: '/images/icons/squares-four.png' },
+  const navItems = [
+    { title: 'Home', icon: <PiChartPie size={20} />, route: '/' },
     {
-      title: 'Settings',
-      icon: '/images/icons/gear.png',
+      title: 'Book of Business',
+      icon: <TiContacts size={20} />,
+      route: '/book-of-business',
     },
   ];
 
@@ -61,10 +62,10 @@ const Sidebar = ({ onClose, navItems, databaseItems }: SidebarProps) => {
                 router.push(item.route);
               }
             }}
-            className={`flex items-center py-2 px-4 text-base font-medium rounded-lg ${activeIndex === index ? 'bg-gray-lighter text-black' : 'text-gray-dark'}`}
+            className={`flex items-center py-2 px-4 space-x-2 text-base font-medium rounded-lg ${activeIndex === index ? 'bg-gray-lighter text-black' : 'text-gray-dark'}`}
           >
-            <img src={item.icon} alt={item.title} className="h-5 mr-2" />
-            {item.title}
+            <div>{item.icon}</div>
+            <div>{item.title}</div>
           </button>
         ))}
       </nav>
