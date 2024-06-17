@@ -93,6 +93,7 @@ export const ChartContextWrapper = (props: any) => {
           );
 
           const data = await response.json();
+          console.log(data, 'data');
           const { ytd, mtd, wtd, custom } = data;
           setYtdData(ytd);
           setMtdData(mtd);

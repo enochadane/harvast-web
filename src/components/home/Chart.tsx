@@ -63,7 +63,7 @@ export const Chart = ({
   }
 
   const yAxisTickFormatter = (value: number) => {
-    return `${value}%`;
+    return value.toString();
   };
 
   return (
@@ -86,10 +86,15 @@ export const Chart = ({
           axisLine={false}
           tickLine={false}
           tickFormatter={yAxisTickFormatter}
-          domain={[0, 100]}
+          domain={[0, 'dataMax + 5']}
+          label={{
+            value: 'Number of Leads',
+            angle: -90,
+            position: 'insideLeft',
+          }}
         />
         <Tooltip cursor={false} />
-        <Bar dataKey="leadGen" fill="#D8D8D8" />
+        <Bar dataKey="totalLeads" fill="#D8D8D8" name="Total Leads" />
       </BarChart>
     </ResponsiveContainer>
   );
