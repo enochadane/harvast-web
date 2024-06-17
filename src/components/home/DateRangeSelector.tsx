@@ -20,17 +20,6 @@ const DateRangeSelector = ({
   const [endDate, setEndDate] = useState<Date | null>(null);
 
   const maxDate = moment().toDate();
-  const minDate = moment().subtract(8, 'year').toDate();
-
-  const oneYearLess = endDate
-    ? moment(endDate).subtract(1, 'year').toDate()
-    : minDate;
-
-  const afterYear = startDate ? moment(startDate).add(1, 'year') : moment();
-
-  const oneYearMore = afterYear.isAfter(moment(maxDate))
-    ? maxDate
-    : afterYear.toDate();
 
   const handleStartDateChange = (startDate: Date) => {
     if (!endDate || moment(startDate).isBefore(endDate)) {
@@ -51,7 +40,7 @@ const DateRangeSelector = ({
   };
 
   const handleClearDateFilter = () => {
-    onClearDateFilter({ text: 'YTD', value: 'YTD' });
+    onClearDateFilter({ text: 'YTD', value: 'ytd' });
   };
 
   return (
@@ -65,9 +54,10 @@ const DateRangeSelector = ({
         placeholderText="Start Date"
         className="border border-gray-300 px-3 py-2 rounded-md"
         maxDate={
-          endDate ? moment(endDate).subtract(1, 'day').toDate() : maxDate
+          endDate
+            ? moment(endDate).subtract(1, 'day').toDate()
+            : moment().subtract(1, 'day').toDate()
         }
-        minDate={oneYearLess}
       />
       <DatePicker
         selected={endDate}
@@ -77,8 +67,8 @@ const DateRangeSelector = ({
         endDate={endDate}
         placeholderText="End Date"
         className="border border-gray-300 px-3 py-2 rounded-md"
-        maxDate={oneYearMore}
-        minDate={startDate ? moment(startDate).add(1, 'day').toDate() : minDate}
+        maxDate={maxDate}
+        minDate={moment(startDate).add(1, 'day').toDate()}
       />
       <button className="" onClick={handleClearDateFilter}>
         <img src="/images/icons/close.png" alt="menu icon" height={24} />
