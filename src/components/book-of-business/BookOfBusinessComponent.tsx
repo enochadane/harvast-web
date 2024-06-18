@@ -16,7 +16,6 @@ import { ICustomer } from '@/types/leads';
 import { useContactsContext } from '@/context/ContactsContext';
 import { useLeadsContext } from '@/context/LeadsContext';
 import { useProspectsContext } from '@/context/ProspectsContext';
-import { databaseItems, navItems } from '@/utils/menu';
 
 const BookOfBusinessComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
@@ -118,7 +117,7 @@ const BookOfBusinessComponent = () => {
       )}
       {openSidebar && (
         <div className="absolute inset-0 z-20 bg-gray-light bg-opacity-70 lg:static">
-          <Sidebar navItems={navItems} databaseItems={databaseItems} />
+          <Sidebar />
           <button
             className="absolute top-0 right-0 m-8"
             onClick={handleCloseSidebar}
@@ -128,7 +127,7 @@ const BookOfBusinessComponent = () => {
         </div>
       )}
       <div className="hidden lg:flex">
-        <Sidebar navItems={navItems} databaseItems={databaseItems} />
+        <Sidebar />
       </div>
       <div className="w-full overflow-x-hidden">
         <Header onOpen={handleOpenSidebar} />

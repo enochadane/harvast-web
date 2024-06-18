@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Option } from '@/types/clients';
 
 type CustomDropdownProps = {
@@ -12,14 +12,32 @@ const CustomDropdown = ({ options, onSelect }: CustomDropdownProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(options[0]);
 
+  const dateFilterRef = useRef<HTMLDivElement>(null);
+
   const handleSelect = (option: Option) => {
     setSelectedOption(option);
     onSelect(option);
     setIsOpen(false);
   };
 
+  const handleClickOutside = (event: MouseEvent) => {
+    if (
+      dateFilterRef.current &&
+      !dateFilterRef.current.contains(event.target as Node)
+    ) {
+      setIsOpen(false);
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   return (
-    <div className="relative">
+    <div className="relative" ref={dateFilterRef}>
       <button
         className="flex items-center px-2 py-2 space-x-2 border border-custom-gray-lighter-alt rounded-[4px]"
         onClick={() => setIsOpen(!isOpen)}

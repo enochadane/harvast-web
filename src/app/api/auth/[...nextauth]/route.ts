@@ -83,10 +83,9 @@ const handler = NextAuth({
       return url;
     },
     async jwt({ token, user }) {
-      const session = await fetchAuthSession({ forceRefresh: true });
       if (user) {
         token = Object.assign({}, token, {
-          id_token: session.tokens?.idToken?.toString(),
+          id_token: user.id_token,
         });
       }
 

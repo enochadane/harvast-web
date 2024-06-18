@@ -8,7 +8,6 @@ import Sidebar from '@/components/common/Sidebar';
 import Stats from '@/components/home/Stats';
 import Titlebar from '@/components/home/Titlebar';
 import LeadGenerationStats from '@/components/home/LeadGenerationStats';
-import { databaseItems, navItems } from '@/utils/menu';
 
 const HomePageComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
@@ -25,7 +24,7 @@ const HomePageComponent = () => {
     <main className="flex min-h-screen relative">
       {openSidebar && (
         <div className="absolute inset-0 z-20 bg-gray-light bg-opacity-70 lg:static">
-          <Sidebar navItems={navItems} databaseItems={databaseItems} />
+          <Sidebar />
           <button
             className="absolute top-0 right-0 m-8"
             onClick={handleCloseSidebar}
@@ -35,11 +34,7 @@ const HomePageComponent = () => {
         </div>
       )}
       <div className="hidden lg:flex">
-        <Sidebar
-          onClose={handleCloseSidebar}
-          navItems={navItems}
-          databaseItems={databaseItems}
-        />
+        <Sidebar onClose={handleCloseSidebar} />
       </div>
       <div className="w-full overflow-x-hidden">
         <Header onOpen={handleOpenSidebar} />

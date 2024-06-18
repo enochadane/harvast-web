@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { signOut as NextAuthSignOut } from 'next-auth/react';
 import { Amplify } from 'aws-amplify';
@@ -27,10 +27,28 @@ const Header = ({ onOpen }: HeaderProps) => {
   const [openDropdown, setOpenDropdown] = useState(false);
   const { firstName, lastName, imageURL } = useProfileContext();
 
+  const profileRef = useRef<HTMLDivElement>(null);
+
   const handleSignOut = async () => {
     await signOut();
     NextAuthSignOut();
   };
+
+  const handleClickOutside = (event: MouseEvent) => {
+    if (
+      profileRef.current &&
+      !profileRef.current.contains(event.target as Node)
+    ) {
+      setOpenDropdown(false);
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   return (
     <header className="flex justify-between items-center min-w-[400px] border-b border-gray-light px-5 md:px-10 xl:px-16 space-x-4 lg:space-x-0 h-20">
@@ -50,6 +68,7 @@ const Header = ({ onOpen }: HeaderProps) => {
           onClick={() => {
             setOpenDropdown(!openDropdown);
           }}
+          ref={profileRef}
         >
           <Image
             src={imageURL ? imageURL : ''}

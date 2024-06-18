@@ -1,6 +1,12 @@
 'use client';
 
-import React, { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import React, {
+  Dispatch,
+  SetStateAction,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { BsDownload } from 'react-icons/bs';
 import Papa from 'papaparse';
@@ -25,12 +31,17 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
   const [csvData, setCsvData] = useState('');
   const { activeFilter, setActiveFilter } = useFilterContext();
 
+  const sortRef = useRef<HTMLDivElement>(null);
+  const filterRef = useRef<HTMLDivElement>(null);
+
   const handleSortByClick = () => {
     setToggleSortBy(!toggleSortBy);
+    setToggleFilterBy(false);
   };
 
   const handleFilterByClick = () => {
     setToggleFilterBy(!toggleFilterBy);
+    setToggleSortBy(false);
   };
 
   const handleSortByOptionClick = (option: Option) => {
@@ -64,6 +75,25 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
     { id: 'prospects', title: 'Prospects' },
     { id: 'clients', title: 'Clients' },
   ];
+
+  const handleClickOutside = (event: MouseEvent) => {
+    if (
+      sortRef.current &&
+      !sortRef.current.contains(event.target as Node) &&
+      filterRef.current &&
+      !filterRef.current.contains(event.target as Node)
+    ) {
+      setToggleSortBy(false);
+      setToggleFilterBy(false);
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   useEffect(() => {
     const generateCSV = () => {
@@ -118,7 +148,7 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
 
       <div className="flex space-x-5">
         <div className="flex space-x-5">
-          <div>
+          <div ref={sortRef}>
             <PrimaryButton
               label="Sort By"
               imageSrc="/images/icons/funnel-simple.png"
@@ -143,7 +173,7 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
               </div>
             )}
           </div>
-          <div>
+          <div ref={filterRef}>
             <PrimaryButton
               label="Filter"
               imageSrc="/images/icons/funnel.png"
