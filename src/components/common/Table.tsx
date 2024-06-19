@@ -11,8 +11,8 @@ import { IFilter } from '@/types/filter';
 
 const tableHeaders = [
   { name: 'Name', sortBy: 'firstName', className: 'w-48' },
-  { name: 'Email', sortBy: 'email', className: 'w-64' },
-  { name: 'Phone', sortBy: 'phone', className: 'w-32' },
+  { name: 'Email', sortBy: '', className: 'w-64' },
+  { name: 'Phone', sortBy: '', className: 'w-32' },
   { name: 'Temperature', sortBy: '', className: 'w-32' },
   { name: 'Address', sortBy: '', className: 'w-64' },
 ];

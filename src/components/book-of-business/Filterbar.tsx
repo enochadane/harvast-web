@@ -125,7 +125,7 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row justify-between space-x-5 space-y-5 lg:space-y-0 px-8 lg:pr-16 py-7">
+    <div className="flex flex-col lg:flex-row justify-between sm:space-x-5 space-y-5 lg:space-y-0 px-8 lg:pr-16 py-7">
       <div className="flex flex-col justify-between space-y-5 xl-2xl:space-y-0 xl-2xl:flex-row flex-1">
         <nav className="flex">
           {navItems.map((item, index) => (
@@ -200,7 +200,7 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
           </div>
         </div>
 
-        <button className="flex items-center" onClick={downloadCSV}>
+        <button className="flex items-start p-2" onClick={downloadCSV}>
           <BsDownload size={20} />
         </button>
       </div>
