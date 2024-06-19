@@ -30,8 +30,12 @@ const Header = ({ onOpen }: HeaderProps) => {
   const profileRef = useRef<HTMLDivElement>(null);
 
   const handleSignOut = async () => {
-    await signOut();
-    NextAuthSignOut();
+    try {
+      await signOut();
+      await NextAuthSignOut();
+    } catch (error) {
+      console.log('Error on user signout: ', error);
+    }
   };
 
   const handleClickOutside = (event: MouseEvent) => {

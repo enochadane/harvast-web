@@ -2,7 +2,12 @@ import NextAuth from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 
 import { Amplify } from 'aws-amplify';
-import { signIn, getCurrentUser, fetchAuthSession } from 'aws-amplify/auth';
+import {
+  signIn,
+  getCurrentUser,
+  fetchAuthSession,
+  signOut,
+} from 'aws-amplify/auth';
 
 Amplify.configure({
   Auth: {
@@ -41,6 +46,11 @@ const handler = NextAuth({
       },
       async authorize(credentials) {
         try {
+          const session = await fetchAuthSession();
+          if (session.tokens && session.userSub) {
+            await signOut();
+          }
+
           const { isSignedIn, nextStep } = await signIn({
             username: credentials?.phone!,
             password: credentials?.password,
@@ -60,7 +70,7 @@ const handler = NextAuth({
 
           return null;
         } catch (error) {
-          console.error('Error fetching user data:', error);
+          console.error('Error on user signin:', error);
           return null;
         }
       },
@@ -83,6 +93,10 @@ const handler = NextAuth({
       return url;
     },
     async jwt({ token, user }) {
+      // const { userId, username, signInDetails } = await getCurrentUser();
+      // const session = await fetchAuthSession();
+      // console.log(userId, username, signInDetails, 'current user');
+      // console.log(session, 'session');
       if (user) {
         token = Object.assign({}, token, {
           id_token: user.id_token,
