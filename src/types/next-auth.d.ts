@@ -13,6 +13,7 @@ declare module 'next-auth' {
   interface User {
     id_token: string;
     phone_number: string;
+    error: string;
   }
 
   interface Profile {

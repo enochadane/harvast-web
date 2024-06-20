@@ -36,6 +36,17 @@ const config: Config = {
       screens: {
         'xl-2xl': '1350px',
       },
+      keyframes: {
+        vibrate: {
+          '0%, 100%': { transform: 'translateX(0)' },
+          '25%': { transform: 'translateX(-4px)' },
+          '50%': { transform: 'translateX(4px)' },
+          '75%': { transform: 'translateX(-4px)' },
+        },
+      },
+      animation: {
+        vibrate: 'vibrate 0.3s linear',
+      },
     },
   },
   plugins: [],
