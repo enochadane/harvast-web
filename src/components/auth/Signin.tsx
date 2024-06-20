@@ -6,18 +6,22 @@ import { signIn } from 'next-auth/react';
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
 import PrimaryButton from '@components/common/PrimaryButton';
+import ErrorMessage from '../common/ErrorMessage';
 
 const Signin = () => {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<null | string>(null);
 
   const handlePhoneNumberChange = (phone: string) => {
     setPhoneNumber(`+${phone}`);
+    setErrorMessage(null);
   };
 
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setPassword(e.target.value);
+    setErrorMessage(null);
   };
 
   const handleShowPassword = () => {
@@ -25,11 +29,15 @@ const Signin = () => {
   };
 
   const handleSignIn = async () => {
-    await signIn('credentials', {
+    const res = await signIn('credentials', {
       phone: phoneNumber,
       password,
       redirect: false,
     });
+
+    if (res?.error) {
+      setErrorMessage(res?.error);
+    }
   };
 
   return (
@@ -47,6 +55,8 @@ const Signin = () => {
         </button>
 
         <div className="space-y-2 w-full">
+          <div>{errorMessage && <ErrorMessage message={errorMessage} />}</div>
+
           <div>
             <label className="text-custom-gray-700 font-medium text-sm">
               Phone number

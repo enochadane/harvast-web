@@ -7,6 +7,7 @@ import {
   getCurrentUser,
   fetchAuthSession,
   signOut,
+  AuthError,
 } from 'aws-amplify/auth';
 
 Amplify.configure({
@@ -70,33 +71,26 @@ const handler = NextAuth({
 
           return null;
         } catch (error) {
-          console.error('Error on user signin:', error);
-          return null;
+          console.log(error instanceof AuthError, (error as AuthError).message);
+          // console.error('Error on user signin:', error);
+          return { error: (error as AuthError).message };
+          // return null;
         }
       },
     }),
   ],
   callbacks: {
     async signIn({ user }): Promise<boolean> {
-      try {
-        if (!user) {
-          return false;
-        }
-
-        return true;
-      } catch (error) {
-        console.log('Error in cognito signin', error);
-        return false;
+      if (!user || user.error) {
+        throw new Error(user.error);
       }
+
+      return true;
     },
     async redirect({ url }) {
       return url;
     },
     async jwt({ token, user }) {
-      // const { userId, username, signInDetails } = await getCurrentUser();
-      // const session = await fetchAuthSession();
-      // console.log(userId, username, signInDetails, 'current user');
-      // console.log(session, 'session');
       if (user) {
         token = Object.assign({}, token, {
           id_token: user.id_token,
