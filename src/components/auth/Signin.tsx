@@ -3,8 +3,10 @@
 
 import React, { useState } from 'react';
 import { signIn } from 'next-auth/react';
+import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa6';
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
+
 import PrimaryButton from '@components/common/PrimaryButton';
 import ErrorMessage from '../common/ErrorMessage';
 
@@ -95,13 +97,7 @@ const Signin = () => {
                 onChange={handlePasswordChange}
               />
               <button className="w-4" onClick={handleShowPassword}>
-                <img
-                  src="/images/icons/eye.png"
-                  alt="eye"
-                  width={0}
-                  height={0}
-                  className="w-full h-auto"
-                />
+                {showPassword ? <FaRegEye /> : <FaRegEyeSlash />}
               </button>
             </div>
           </div>

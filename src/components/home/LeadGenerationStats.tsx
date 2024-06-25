@@ -1,18 +1,29 @@
 /* eslint-disable @next/next/no-img-element */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Chart } from '@components/home/Chart';
 import { Option } from '@/types/clients';
 import CustomDropdown from '@components/home/CustomDropdown';
 import DateRangeSelector from '@components/home/DateRangeSelector';
-import { calculateAverageLeadGen } from '@/utils/calculateAverageLeadGen';
+import { useChartContext } from '@/context/ChartContext';
+import { dropdownOptions } from '@/utils/dropdownOptions';
 
 const LeadGenerationStats = () => {
-  const [selectedType, setSelectedType] = useState('ytd');
+  const [selectedType, setSelectedType] = useState('all-time');
   const [startDate, setStartDate] = useState<Date>(new Date());
   const [endDate, setEndDate] = useState<Date>(new Date());
-  const [averageLeadGen, setAverageLeadGen] = useState(
-    calculateAverageLeadGen([])
-  );
+  const [averageLeadGen, setAverageLeadGen] = useState(0);
+  const [data, setData] = useState<any[]>([]);
+
+  const {
+    allTimeData,
+    ytdData,
+    mtdData,
+    wtdData,
+    customData,
+    setTimeFrame,
+    setStartDate: setContextStartDate,
+    setEndDate: setContextEndDate,
+  } = useChartContext();
 
   const handleSelect = (option: Option) => {
     setSelectedType(option.value);
@@ -23,17 +34,72 @@ const LeadGenerationStats = () => {
     setEndDate(end);
   };
 
-  const handleCalculateAverageLeadGen = (data: any[]) => {
-    const averageLeadGen = calculateAverageLeadGen(data);
-    setAverageLeadGen(averageLeadGen);
+  const filterAllTimeData = (allTimeData: any) => {
+    const startIndex = allTimeData?.findIndex((yearData: any) =>
+      yearData.months.some(
+        (monthData: any) =>
+          monthData.totalLeads ||
+          monthData.totalConversations ||
+          monthData.averageLeadGen
+      )
+    );
+
+    if (startIndex === -1) {
+      const currentYear = new Date().getFullYear();
+      const lastYearData = allTimeData.find(
+        (yearData: any) => yearData.year === currentYear
+      );
+      return lastYearData ? [lastYearData] : [];
+    }
+
+    return allTimeData?.slice(startIndex);
   };
 
-  const dropdownOptions = [
-    { text: 'YTD', value: 'ytd' },
-    { text: 'MTD', value: 'mtd' },
-    { text: 'WTD', value: 'wtd' },
-    { text: 'Select date range', value: 'custom' },
-  ];
+  useEffect(() => {
+    let filteredAllTimeData;
+    switch (selectedType) {
+      case 'all-time':
+        filteredAllTimeData = filterAllTimeData(allTimeData?.data);
+        setData(filteredAllTimeData);
+        setAverageLeadGen(allTimeData?.averageLeadGen);
+        break;
+      case 'ytd':
+        setData(ytdData?.data);
+        setAverageLeadGen(ytdData?.averageLeadGen);
+        break;
+      case 'mtd':
+        setData(mtdData?.data);
+        setAverageLeadGen(mtdData?.averageLeadGen);
+        break;
+      case 'wtd':
+        setData(wtdData.data);
+        setAverageLeadGen(wtdData?.averageLeadGen);
+        break;
+      case 'custom':
+        setTimeFrame('custom');
+        setContextStartDate(startDate);
+        setContextEndDate(endDate);
+        setData(customData?.data);
+        setAverageLeadGen(customData?.averageLeadGen);
+        break;
+      default:
+        setData(allTimeData?.data);
+        setAverageLeadGen(allTimeData?.averageLeadGen);
+        break;
+    }
+  }, [
+    selectedType,
+    startDate,
+    endDate,
+    allTimeData,
+    ytdData,
+    mtdData,
+    wtdData,
+    customData,
+    setTimeFrame,
+    setContextStartDate,
+    setContextEndDate,
+  ]);
 
   return (
     <div
@@ -81,12 +147,7 @@ const LeadGenerationStats = () => {
         </div>
       </div>
       <div className="h-[400px] min-w-[850px]">
-        <Chart
-          selectedType={selectedType}
-          startDate={startDate}
-          endDate={endDate}
-          onCalculateAverageLeadGen={handleCalculateAverageLeadGen}
-        />
+        <Chart data={data} />
       </div>
     </div>
   );
