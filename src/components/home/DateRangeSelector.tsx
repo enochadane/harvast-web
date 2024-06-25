@@ -5,6 +5,8 @@ import React, { useState } from 'react';
 import moment from 'moment';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+
+import { dropdownOptions } from '@/utils/dropdownOptions';
 import { Option } from '@/types/clients';
 
 type DateRangeSelectorProps = {
@@ -40,7 +42,7 @@ const DateRangeSelector = ({
   };
 
   const handleClearDateFilter = () => {
-    onClearDateFilter({ text: 'YTD', value: 'ytd' });
+    onClearDateFilter(dropdownOptions[0]);
   };
 
   return (

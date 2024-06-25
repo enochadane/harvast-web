@@ -1,14 +1,23 @@
 import { Dispatch, SetStateAction } from 'react';
 
+export type statsData = {
+  totalLeads: number;
+  totalConversations: number;
+  averageLeadGen: number;
+  data: [];
+};
+
 export interface IChartContextProps {
-  ytdData: any[];
-  setYtdData: Dispatch<SetStateAction<any[]>>;
-  mtdData: any[];
-  setMtdData: Dispatch<SetStateAction<any[]>>;
-  wtdData: any[];
-  setWtdData: Dispatch<SetStateAction<any[]>>;
-  customData: any[];
-  setCustomData: Dispatch<SetStateAction<any[]>>;
+  allTimeData: statsData;
+  setAllTimeData: Dispatch<SetStateAction<statsData>>;
+  ytdData: statsData;
+  setYtdData: Dispatch<SetStateAction<statsData>>;
+  mtdData: statsData;
+  setMtdData: Dispatch<SetStateAction<statsData>>;
+  wtdData: statsData;
+  setWtdData: Dispatch<SetStateAction<statsData>>;
+  customData: statsData;
+  setCustomData: Dispatch<SetStateAction<statsData>>;
   timeFrame: string;
   setTimeFrame: Dispatch<SetStateAction<string>>;
   startDate: Date;

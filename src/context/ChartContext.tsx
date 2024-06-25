@@ -7,17 +7,44 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import { IChartContextProps } from '@/types/chart';
+import { IChartContextProps, statsData } from '@/types/chart';
 import { useSession } from 'next-auth/react';
 
 export const ChartContext = createContext<IChartContextProps>({
-  ytdData: [],
+  allTimeData: {
+    totalLeads: 0,
+    totalConversations: 0,
+    averageLeadGen: 0,
+    data: [],
+  },
+  setAllTimeData: () => {},
+  ytdData: {
+    totalLeads: 0,
+    totalConversations: 0,
+    averageLeadGen: 0,
+    data: [],
+  },
   setYtdData: () => {},
-  mtdData: [],
+  mtdData: {
+    totalLeads: 0,
+    totalConversations: 0,
+    averageLeadGen: 0,
+    data: [],
+  },
   setMtdData: () => {},
-  wtdData: [],
+  wtdData: {
+    totalLeads: 0,
+    totalConversations: 0,
+    averageLeadGen: 0,
+    data: [],
+  },
   setWtdData: () => {},
-  customData: [],
+  customData: {
+    totalLeads: 0,
+    totalConversations: 0,
+    averageLeadGen: 0,
+    data: [],
+  },
   setCustomData: () => {},
   timeFrame: '',
   setTimeFrame: () => {},
@@ -30,10 +57,36 @@ export const ChartContext = createContext<IChartContextProps>({
 });
 
 export const ChartContextWrapper = (props: any) => {
-  const [ytdData, setYtdData] = useState<any[]>([]);
-  const [mtdData, setMtdData] = useState<any[]>([]);
-  const [wtdData, setWtdData] = useState<any[]>([]);
-  const [customData, setCustomData] = useState<any[]>([]);
+  const [allTimeData, setAllTimeData] = useState<statsData>({
+    totalLeads: 0,
+    totalConversations: 0,
+    averageLeadGen: 0,
+    data: [],
+  });
+  const [ytdData, setYtdData] = useState<statsData>({
+    totalLeads: 0,
+    totalConversations: 0,
+    averageLeadGen: 0,
+    data: [],
+  });
+  const [mtdData, setMtdData] = useState<statsData>({
+    totalLeads: 0,
+    totalConversations: 0,
+    averageLeadGen: 0,
+    data: [],
+  });
+  const [wtdData, setWtdData] = useState<statsData>({
+    totalLeads: 0,
+    totalConversations: 0,
+    averageLeadGen: 0,
+    data: [],
+  });
+  const [customData, setCustomData] = useState<statsData>({
+    totalLeads: 0,
+    totalConversations: 0,
+    averageLeadGen: 0,
+    data: [],
+  });
   const [timeFrame, setTimeFrame] = useState('');
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
@@ -42,6 +95,7 @@ export const ChartContextWrapper = (props: any) => {
 
   const sharedState: IChartContextProps = useMemo(
     () => ({
+      allTimeData,
       ytdData,
       mtdData,
       wtdData,
@@ -50,6 +104,7 @@ export const ChartContextWrapper = (props: any) => {
       startDate,
       endDate,
       loading,
+      setAllTimeData,
       setYtdData,
       setMtdData,
       setWtdData,
@@ -60,6 +115,7 @@ export const ChartContextWrapper = (props: any) => {
       setLoading,
     }),
     [
+      allTimeData,
       customData,
       endDate,
       loading,
@@ -93,7 +149,8 @@ export const ChartContextWrapper = (props: any) => {
           );
 
           const data = await response.json();
-          const { ytd, mtd, wtd, custom } = data;
+          const { allTime, ytd, mtd, wtd, custom } = data;
+          setAllTimeData(allTime);
           setYtdData(ytd);
           setMtdData(mtd);
           setWtdData(wtd);
