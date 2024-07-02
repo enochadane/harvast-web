@@ -22,7 +22,7 @@ export const LeadsContext = createContext<ICustomersContextProps>({
   setLoading: () => {},
   filters: {
     page: 0,
-    pageSize: 10,
+    pageSize: 50,
     sortBy: '',
     sort: 'ASC',
     search: '',
@@ -30,7 +30,7 @@ export const LeadsContext = createContext<ICustomersContextProps>({
   setFilters: () => {},
   paginationData: {
     currentPage: 0,
-    itemsPerPage: 10,
+    itemsPerPage: 50,
     totalItems: 0,
   },
   setPaginationData: () => {},
@@ -41,14 +41,14 @@ export const LeadsContextWrapper = (props: any) => {
   const [customersCount, setCustomersCount] = useState<number>(0);
   const [filters, setFilters] = useState<IFilter>({
     page: 0,
-    pageSize: 10,
+    pageSize: 50,
     sortBy: '',
     sort: 'ASC',
     search: '',
   });
   const [paginationData, setPaginationData] = useState<IPaginationData>({
     currentPage: 1,
-    itemsPerPage: 0,
+    itemsPerPage: 50,
     totalItems: 0,
   });
   const [loading, setLoading] = useState(false);
