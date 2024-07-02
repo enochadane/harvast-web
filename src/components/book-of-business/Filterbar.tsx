@@ -10,6 +10,7 @@ import React, {
 
 import { BsDownload } from 'react-icons/bs';
 import Papa from 'papaparse';
+import moment from 'moment';
 
 import Searchbar from '@components/common/Searchbar';
 import PrimaryButton from '@components/common/PrimaryButton';
@@ -103,7 +104,20 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
 
       const filteredCustomers = customers.map((customer) => {
         const { firstName, lastName, email, phone } = customer.client;
-        return { firstName, lastName, email, phone };
+        const {
+          address1 = '',
+          address2 = '',
+          leadTemperature = '',
+        } = customer.location;
+
+        return {
+          firstName,
+          lastName,
+          email,
+          phone,
+          leadTemperature,
+          address: address1 || address2,
+        };
       });
 
       const csv = Papa.unparse(filteredCustomers);
@@ -118,7 +132,10 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
-    link.setAttribute('download', 'contacts.csv');
+    link.setAttribute(
+      'download',
+      `Harvast_Contacts_${moment(new Date()).format('DD-MM-YYYY')}`
+    );
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
