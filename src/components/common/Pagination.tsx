@@ -9,9 +9,15 @@ type PaginationProps = {
   filters: IFilter;
   setFilters: Dispatch<SetStateAction<any>>;
   totalCount: number;
+  topRef: React.RefObject<HTMLDivElement>;
 };
 
-const Pagination = ({ filters, setFilters, totalCount }: PaginationProps) => {
+const Pagination = ({
+  filters,
+  setFilters,
+  totalCount,
+  topRef,
+}: PaginationProps) => {
   let remainingCustomers = 0;
   if (filters) {
     remainingCustomers = totalCount - filters.page * filters.pageSize;
@@ -20,12 +26,14 @@ const Pagination = ({ filters, setFilters, totalCount }: PaginationProps) => {
   const handleNextPage = async () => {
     if (remainingCustomers > 0) {
       setFilters({ ...filters, page: filters.page + 1 });
+      topRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   const handlePrevPage = async () => {
     if (filters.page > 0) {
       setFilters({ ...filters, page: filters.page - 1 });
+      topRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
