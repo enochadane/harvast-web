@@ -22,6 +22,8 @@ const BookOfBusinessComponent = () => {
   const [openContactsPopup, setOpenContactsPopup] = useState(false);
   const [customers, setCustomers] = useState<ICustomer[]>([]);
 
+  const topRef = useRef(null);
+
   const {
     customers: clients,
     filters: clientsFilters,
@@ -131,7 +133,7 @@ const BookOfBusinessComponent = () => {
       </div>
       <div className="w-full overflow-x-hidden">
         <Header onOpen={handleOpenSidebar} />
-        <div>
+        <div ref={topRef}>
           <Titlebar onContactsPopup={handleContactsPopup} />
           <Filterbar
             customers={customers}
@@ -149,6 +151,7 @@ const BookOfBusinessComponent = () => {
             filters={customersFiltersRef.current}
             setFilters={setCustomersFiltersRef.current}
             totalCount={customersCountRef.current}
+            topRef={topRef}
           />
         </div>
       </div>
