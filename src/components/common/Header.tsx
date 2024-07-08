@@ -75,7 +75,7 @@ const Header = ({ onOpen }: HeaderProps) => {
           ref={profileRef}
         >
           <Image
-            src={imageURL ? imageURL : ''}
+            src={imageURL ? imageURL : 'https://placehold.co/800@2x.png'}
             alt="User Profile"
             width={35}
             height={35}
