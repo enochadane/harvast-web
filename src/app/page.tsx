@@ -3,11 +3,13 @@
 
 import React, { useEffect } from 'react';
 import { signOut, useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 
 import HomePageComponent from '@/components/home/HomePageComponent';
 import Signin from '@/components/auth/Signin';
 
 export default function Home() {
+  const router = useRouter();
   const { data } = useSession();
 
   useEffect(() => {
@@ -16,6 +18,7 @@ export default function Home() {
     if (data) {
       timer = setTimeout(() => {
         signOut();
+        router.push('/auth');
       }, 3600 * 1000);
     }
 
