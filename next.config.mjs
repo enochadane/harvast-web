@@ -7,10 +7,19 @@ const nextConfig = {
       process.env.COGNITO_USER_POOL_CLIENT_ID,
   },
   images: {
-    domains: [
-      'www.gravatar.com',
-      'qanvass-bucket-public-dev.s3.us-west-2.amazonaws.com',
-      'placehold.co',
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'www.gravatar.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+      },
+      {
+        protocol: 'https',
+        hostname: 'qanvass-bucket-public-dev.s3.us-west-2.amazonaws.com',
+      },
     ],
   },
 };
