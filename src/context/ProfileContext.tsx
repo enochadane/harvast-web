@@ -18,61 +18,120 @@ export const ProfileContext = createContext<IProfileContextProps>({
   setImageURL: () => {},
   loading: true,
   setLoading: () => {},
+  subscriptionError: null,
+  setSubscriptionError: () => {},
 });
 
 export const ProfileContextWrapper = (props: any) => {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [imageURL, setImageURL] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [subscriptionError, setSubscriptionError] = useState<string | null>(
+    null
+  );
   const { data: session } = useSession();
   const router = useRouter();
+
+  const fetchUserData = async (session: any) => {
+    const response = await fetch(
+      `${process.env.BACKEND_URL}/agent/${session?.uuid}`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: session?.id_token as string,
+        },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch user data');
+    }
+
+    return response.json();
+  };
+
+  const fetchSubscriptionData = async (phoneNumber: string, session: any) => {
+    const params = new URLSearchParams({
+      phone: phoneNumber,
+    });
+    const response = await fetch(
+      `${process.env.BACKEND_URL}/subscriptions?${params.toString()}`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: session.id_token as string,
+        },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch subscription data');
+    }
+
+    return response.json();
+  };
+
+  const handleSignOut = (router: any, delay: number = 0) => {
+    setTimeout(() => {
+      signOut();
+      NextAuthSignOut();
+      router.push('/auth');
+    }, delay);
+  };
 
   const sharedState: IProfileContextProps = {
     firstName,
     lastName,
     imageURL,
     loading,
+    subscriptionError,
     setFirstName,
     setLastName,
     setImageURL,
     setLoading,
+    setSubscriptionError,
   };
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         if (session?.id_token && session.uuid) {
-          const response = await fetch(
-            `${process.env.BACKEND_URL}/agent/${session?.uuid}`,
-            {
-              method: 'GET',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: session?.id_token as string,
-              },
-            }
+          const userData = await fetchUserData(session);
+          const agent = userData.agent;
+
+          console.log(agent, 'agent');
+
+          setFirstName(agent.firstName);
+          setLastName(agent.lastName);
+          setImageURL(agent.avatarUrl);
+
+          const subscriptionData = await fetchSubscriptionData(
+            agent.phone,
+            session
           );
-
-          if (response.ok) {
-            const data = await response.json();
-
-            const agent = data.agent;
-            setFirstName(agent.firstName);
-            setLastName(agent.lastName);
-            setImageURL(agent.avatarUrl);
-          } else {
-            signOut();
-            NextAuthSignOut();
-            router.push('/auth');
+          console.log(
+            subscriptionData,
+            subscriptionData.subscription.paymentStatus,
+            'subscription data'
+          );
+          if (subscriptionData.subscription.paymentStatus !== 'paid') {
+            setSubscriptionError(
+              'Please subscribe to continue using the service.'
+            );
+            throw new Error('Subscription not paid');
           }
-          setLoading(false);
         }
+        setLoading(false);
       } catch (error) {
         console.error('Failed to fetch data:', error);
-        signOut();
-        NextAuthSignOut();
-        router.push('/auth');
+        if (((error as Error)?.message as string) === 'Subscription not paid') {
+          handleSignOut(router, 5000);
+        } else {
+          handleSignOut(router);
+        }
       }
     };
 
