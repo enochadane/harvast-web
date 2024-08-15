@@ -68,6 +68,4 @@ export interface IProfileContextProps {
   setImageURL: Dispatch<SetStateAction<string>>;
   loading: boolean;
   setLoading: Dispatch<SetStateAction<any>>;
-  subscriptionError: string | null;
-  setSubscriptionError: Dispatch<SetStateAction<string | null>>;
 }

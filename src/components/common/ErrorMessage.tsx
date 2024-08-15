@@ -21,7 +21,7 @@ const ErrorMessage = ({ message }: ErrorMessageProps) => {
 
   return (
     <div
-      className={`flex justify-center bg-red-100 text-red-700 py-1 rounded relative ${vibrate ? 'animate-vibrate' : ''}`}
+      className={`flex justify-center bg-red-100 text-red-700 py-1 px-2 rounded relative ${vibrate ? 'animate-vibrate' : ''}`}
       role="alert"
     >
       <span className="block sm:inline text-sm">

@@ -18,8 +18,6 @@ export const ProfileContext = createContext<IProfileContextProps>({
   setImageURL: () => {},
   loading: true,
   setLoading: () => {},
-  subscriptionError: null,
-  setSubscriptionError: () => {},
 });
 
 export const ProfileContextWrapper = (props: any) => {
@@ -27,9 +25,6 @@ export const ProfileContextWrapper = (props: any) => {
   const [lastName, setLastName] = useState('');
   const [imageURL, setImageURL] = useState('');
   const [loading, setLoading] = useState(true);
-  const [subscriptionError, setSubscriptionError] = useState<string | null>(
-    null
-  );
   const { data: session } = useSession();
   const router = useRouter();
 
@@ -52,28 +47,6 @@ export const ProfileContextWrapper = (props: any) => {
     return response.json();
   };
 
-  const fetchSubscriptionData = async (phoneNumber: string, session: any) => {
-    const params = new URLSearchParams({
-      phone: phoneNumber,
-    });
-    const response = await fetch(
-      `${process.env.BACKEND_URL}/subscriptions?${params.toString()}`,
-      {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: session.id_token as string,
-        },
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch subscription data');
-    }
-
-    return response.json();
-  };
-
   const handleSignOut = (router: any, delay: number = 0) => {
     setTimeout(() => {
       signOut();
@@ -87,12 +60,10 @@ export const ProfileContextWrapper = (props: any) => {
     lastName,
     imageURL,
     loading,
-    subscriptionError,
     setFirstName,
     setLastName,
     setImageURL,
     setLoading,
-    setSubscriptionError,
   };
 
   useEffect(() => {
@@ -107,31 +78,11 @@ export const ProfileContextWrapper = (props: any) => {
           setFirstName(agent.firstName);
           setLastName(agent.lastName);
           setImageURL(agent.avatarUrl);
-
-          const subscriptionData = await fetchSubscriptionData(
-            agent.phone,
-            session
-          );
-          console.log(
-            subscriptionData,
-            subscriptionData.subscription.paymentStatus,
-            'subscription data'
-          );
-          if (subscriptionData.subscription.paymentStatus !== 'paid') {
-            setSubscriptionError(
-              'Please subscribe to continue using the service.'
-            );
-            throw new Error('Subscription not paid');
-          }
         }
         setLoading(false);
       } catch (error) {
         console.error('Failed to fetch data:', error);
-        if (((error as Error)?.message as string) === 'Subscription not paid') {
-          handleSignOut(router, 5000);
-        } else {
-          handleSignOut(router);
-        }
+        handleSignOut(router);
       }
     };
 
