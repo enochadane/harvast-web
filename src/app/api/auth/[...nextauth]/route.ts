@@ -37,6 +37,35 @@ Amplify.configure({
   },
 });
 
+const checkSubscriptionStatus = async (
+  phoneNumber: string,
+  idToken: string
+) => {
+  const params = new URLSearchParams({
+    phone: phoneNumber,
+  });
+  const response = await fetch(
+    `${process.env.BACKEND_URL}/subscriptions?${params.toString()}`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: idToken,
+      },
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error('Failed to verify subscription.');
+  }
+
+  const subscriptionData = await response.json();
+
+  if (subscriptionData.subscription.paymentStatus !== 'paid') {
+    throw new Error('Subscription not active. Please subscribe to continue.');
+  }
+};
+
 const handler = NextAuth({
   providers: [
     CredentialsProvider({
@@ -60,6 +89,12 @@ const handler = NextAuth({
           if (isSignedIn && nextStep.signInStep === 'DONE') {
             const { userId, username } = await getCurrentUser();
             const session = await fetchAuthSession();
+
+            await checkSubscriptionStatus(
+              credentials?.phone as string,
+              session.tokens?.idToken?.toString() as string
+            );
+
             return {
               userId,
               username,
@@ -72,9 +107,7 @@ const handler = NextAuth({
           return null;
         } catch (error) {
           console.log(error instanceof AuthError, (error as AuthError).message);
-          // console.error('Error on user signin:', error);
-          return { error: (error as AuthError).message };
-          // return null;
+          return { error: (error as AuthError).message || 'Sign in failed' };
         }
       },
     }),
