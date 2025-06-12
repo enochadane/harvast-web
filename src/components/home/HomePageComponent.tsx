@@ -8,9 +8,13 @@ import Sidebar from '@/components/common/Sidebar';
 import Stats from '@/components/home/Stats';
 import Titlebar from '@/components/home/Titlebar';
 import LeadGenerationStats from '@/components/home/LeadGenerationStats';
+import HomeValueCalculator from '@/components/homeValuation/HomeValueCalculator';
+import Modal from '@components/common/modal';
+import FloatingButton from '@components/common/FloatingButton';
 
 const HomePageComponent = () => {
   const [openSidebar, setOpenSidebar] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleOpenSidebar = () => {
     setOpenSidebar(true);
@@ -18,6 +22,14 @@ const HomePageComponent = () => {
 
   const handleCloseSidebar = () => {
     setOpenSidebar(false);
+  };
+
+  const handleOpenModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
   };
 
   return (
@@ -42,8 +54,12 @@ const HomePageComponent = () => {
           <Titlebar />
           <Stats />
           <LeadGenerationStats />
+          <Modal isOpen={isModalOpen} onClose={handleCloseModal}>
+            <HomeValueCalculator />
+          </Modal>
         </div>
       </div>
+      <FloatingButton onClick={handleOpenModal} />
     </main>
   );
 };
