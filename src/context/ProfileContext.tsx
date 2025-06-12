@@ -73,8 +73,6 @@ export const ProfileContextWrapper = (props: any) => {
           const userData = await fetchUserData(session);
           const agent = userData.agent;
 
-          console.log(agent, 'agent');
-
           setFirstName(agent.firstName);
           setLastName(agent.lastName);
           setImageURL(agent.avatarUrl);
