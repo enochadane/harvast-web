@@ -53,7 +53,6 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
   const handleFilterByOptionClick = (option: FilterByOption) => {
     const newFilters = { ...filters, page: 0, ...option.value };
 
-    // Ensure mutually exclusive filters
     if ('leadTemperature' in option.value) {
       delete newFilters.interestLevel;
     }
@@ -102,22 +101,40 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
         return;
       }
 
-      const filteredCustomers = customers.map((customer) => {
+      const filteredCustomers = customers.flatMap((customer) => {
         const { firstName, lastName, email, phone } = customer.client;
-        const {
-          address1 = '',
-          address2 = '',
-          leadTemperature = '',
-        } = customer.location;
 
-        return {
-          firstName,
-          lastName,
-          email,
-          phone,
-          leadTemperature,
-          address: address1 || address2,
-        };
+        const locations = customer.locations.map((location) => {
+          const {
+            address1 = '',
+            address2 = '',
+            leadTemperature = '',
+          } = location;
+
+          return {
+            firstName,
+            lastName,
+            email,
+            phone,
+            leadTemperature,
+            address: address1 || address2,
+          };
+        });
+
+        if (locations.length === 0) {
+          return [
+            {
+              firstName,
+              lastName,
+              email,
+              phone,
+              leadTemperature: '',
+              address: '',
+            },
+          ];
+        }
+
+        return locations;
       });
 
       const csv = Papa.unparse(filteredCustomers);

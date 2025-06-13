@@ -99,19 +99,24 @@ const Table = ({ customers, filters, setFilters }: TableProps) => {
                 {customer.client.phone}
               </td>
               <td className="py-3 px-4 w-32">
-                <span
-                  className={`text-xs font-medium py-1 px-2 capitalize
-                    ${customer.location?.leadTemperature === 'hot' ? 'bg-lavender-light text-purple-dark' : ''} 
-                    ${customer.location?.leadTemperature === 'cold' ? 'bg-blue-lightest text-blue-medium' : ''}
-                    ${customer.location?.leadTemperature === 'warm' ? 'bg-orange-lightest text-yellow-medium' : ''}`}
-                >
-                  {customer.location?.leadTemperature}
-                </span>
+                {customer.locations?.map((location, locIndex) => (
+                  <span
+                    key={locIndex}
+                    className={`text-xs font-medium py-1 px-2 capitalize
+                      ${location.leadTemperature === 'hot' ? 'bg-lavender-light text-purple-dark' : ''} 
+                      ${location.leadTemperature === 'cold' ? 'bg-blue-lightest text-blue-medium' : ''}
+                      ${location.leadTemperature === 'warm' ? 'bg-orange-lightest text-yellow-medium' : ''}`}
+                  >
+                    {location.leadTemperature}
+                  </span>
+                ))}
               </td>
               <td className="py-3 px-4 text-sm text-gray-dark w-64">
-                {customer.location?.address1
-                  ? customer.location?.address1
-                  : customer.location?.address2}
+                {customer.locations?.map((location, locIndex) => (
+                  <div key={locIndex}>
+                    {location.address1 || location.address2}
+                  </div>
+                ))}
               </td>
               <td className="py-3 px-4 w-24">
                 <div className="flex justify-center">
