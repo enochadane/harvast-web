@@ -68,20 +68,27 @@ export const ClientsContextWrapper = (props: any) => {
 
   const createClient = async (clientData: any) => {
     const clientUuid = uuidv4();
-    const response = await fetch(`${process.env.BACKEND_URL}/client`, {
-      method: 'PUT',
-      body: JSON.stringify({
-        uuid: clientUuid,
-        ...clientData,
-        agentUuid: session?.uuid,
-      }),
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: session?.id_token as string,
-      },
-    });
+    try {
+      const response = await fetch(`${process.env.BACKEND_URL}/client`, {
+        method: 'PUT',
+        body: JSON.stringify({
+          uuid: clientUuid,
+          ...clientData,
+          agentUuid: session?.uuid,
+          clientType: 'Imported',
+          leadSource: 'Web Import',
+        }),
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: session?.id_token as string,
+        },
+      });
 
-    return { uuid: clientUuid };
+      return { uuid: clientUuid };
+    } catch (error) {
+      console.error('Error creating client:', error);
+      return { uuid: '' };
+    }
   };
 
   const createLocation = async (locationData: any) => {
