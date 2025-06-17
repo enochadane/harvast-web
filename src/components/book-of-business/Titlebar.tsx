@@ -18,7 +18,7 @@ const Titlebar = ({ onContactsPopup }: TitlebarProps) => {
 
       <div>
         <PrimaryButton
-          label="Add Contact"
+          label="Import Contacts"
           imageSrc="/images/icons/plus.png"
           className="rounded-md py-2 text-sm text-white font-medium"
           onClick={() => onContactsPopup(true)}

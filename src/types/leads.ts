@@ -3,7 +3,7 @@ import { IClient } from '@/types/clients';
 import { IPaginationData } from '@/types/filter';
 
 export interface ICustomer {
-  location: ILocation;
+  locations: ILocation[];
   client: IClient;
   agent: IAgent;
 }

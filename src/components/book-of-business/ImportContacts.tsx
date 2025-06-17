@@ -22,6 +22,7 @@ const ImportContacts = ({ onContactsPopup }: ImportContactsProps) => {
   const [columnMapping, setColumnMapping] = useState<{
     firstName: string;
     lastName: string;
+    fullName: string;
     phone: string;
     email: string;
     address1: string;
@@ -30,17 +31,28 @@ const ImportContacts = ({ onContactsPopup }: ImportContactsProps) => {
     city: string;
     province: string;
     country: string;
+    notes: string;
+    linkedin: string;
+    instagram: string;
+    x: string;
+    facebook: string;
   }>({
     firstName: 'First Name',
     lastName: 'Last Name',
+    fullName: 'Full Name',
     phone: 'Phone',
     email: 'Email',
     address1: 'Address 1',
     address2: 'Address 2',
-    postal: '',
-    city: '',
-    province: '',
-    country: '',
+    postal: 'Postal',
+    city: 'City',
+    province: 'Province',
+    country: 'Country',
+    notes: 'Notes',
+    linkedin: 'LinkedIn',
+    instagram: 'Instagram',
+    x: 'x',
+    facebook: 'Facebook',
   });
   const [csvColumns, setCsvColumns] = useState<string[]>([]);
   const [file, setFile] = useState<File | null>(null);
@@ -88,28 +100,67 @@ const ImportContacts = ({ onContactsPopup }: ImportContactsProps) => {
   const handleSubmit = async () => {
     setLoading(true);
 
-    const transformedData = parsedCSV?.data.map((row: any) => ({
-      firstName: row[columnMapping.firstName],
-      lastName: row[columnMapping.lastName],
-      phone: row[columnMapping.phone],
-      email: row[columnMapping.email],
-      address1: row[columnMapping.address1],
-      address2: row[columnMapping.address2],
-      postal: row[columnMapping.postal],
-      city: row[columnMapping.city],
-      province: row[columnMapping.province],
-      country: row[columnMapping.country],
-    }));
+    const transformedData = parsedCSV?.data.map((row: any) => {
+      // Helper function to get value only if it exists
+      const getValue = (field: string) => {
+        const val = row[columnMapping[field as keyof typeof columnMapping]];
+        return val ? val.trim() : undefined;
+      };
+
+      return {
+        ...(getValue('firstName') && { firstName: getValue('firstName') }),
+        ...(getValue('lastName') && { lastName: getValue('lastName') }),
+        ...(getValue('fullName') && { fullName: getValue('fullName') }),
+        ...(getValue('phone') && { phone: getValue('phone') }),
+        ...(getValue('email') && { email: getValue('email') }),
+        ...(getValue('address1') && { address1: getValue('address1') }),
+        ...(getValue('address2') && { address2: getValue('address2') }),
+        ...(getValue('postal') && { postal: getValue('postal') }),
+        ...(getValue('city') && { city: getValue('city') }),
+        ...(getValue('province') && { province: getValue('province') }),
+        ...(getValue('country') && { country: getValue('country') }),
+        ...(getValue('notes') && { notes: getValue('notes') }),
+        ...(getValue('linkedin') && { linkedin: getValue('linkedin') }),
+        ...(getValue('instagram') && { instagram: getValue('instagram') }),
+        ...(getValue('x') && { x: getValue('x') }),
+        ...(getValue('facebook') && { facebook: getValue('facebook') }),
+      };
+    });
 
     try {
       if (createClient && createLocation) {
         for (const clientData of transformedData) {
-          const clientResponse = await createClient({
-            firstName: clientData.firstName,
-            lastName: clientData.lastName,
-            phone: clientData.phone,
-            email: clientData.email,
-          });
+          const clientPayload: Record<string, any> = {};
+
+          if (clientData.firstName)
+            clientPayload.firstName = clientData.firstName;
+          if (clientData.lastName) clientPayload.lastName = clientData.lastName;
+          if (clientData.fullName) clientPayload.fullName = clientData.fullName;
+          if (clientData.phone) clientPayload.phone = clientData.phone;
+          if (clientData.email) clientPayload.email = clientData.email;
+
+          const socials = [];
+          if (clientData.linkedin) {
+            socials.push({ platform: 'LinkedIn', handle: clientData.linkedin });
+          }
+          if (clientData.instagram) {
+            socials.push({
+              platform: 'Instagram',
+              handle: clientData.instagram,
+            });
+          }
+          if (clientData.x) {
+            socials.push({ platform: 'X', handle: clientData.x });
+          }
+          if (clientData.facebook) {
+            socials.push({ platform: 'Facebook', handle: clientData.facebook });
+          }
+
+          if (socials.length > 0) {
+            clientPayload.socials = socials;
+          }
+
+          const clientResponse = await createClient(clientPayload);
 
           const clientUuid = clientResponse.uuid;
 
@@ -121,6 +172,7 @@ const ImportContacts = ({ onContactsPopup }: ImportContactsProps) => {
             city: clientData.city,
             province: clientData.province,
             country: clientData.country,
+            notes: clientData.notes,
           });
 
           if (success) {
@@ -145,7 +197,7 @@ const ImportContacts = ({ onContactsPopup }: ImportContactsProps) => {
           <>
             <CsvUploader onUpload={handleCSVUpload} />
             {file && (
-              <div className="flex flex-col items-center">
+              <div className="flex flex-col items-center overflow-y-auto max-h-[calc(100vh-250px)]">
                 <div className="mt-4 space-y-4">
                   <label className="text-xl">Column Mapping</label>
                   <div className="flex flex-col space-y-4">
@@ -162,6 +214,7 @@ const ImportContacts = ({ onContactsPopup }: ImportContactsProps) => {
                           }}
                           className="outline-none w-48 md:w-60 py-1"
                         >
+                          <option value="">None</option>
                           {csvColumns.map((column) => (
                             <option key={column} value={column} className="">
                               {column}
