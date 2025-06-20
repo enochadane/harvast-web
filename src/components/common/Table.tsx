@@ -111,11 +111,14 @@ const Table = ({ customers, filters, setFilters }: TableProps) => {
                   </span>
                 ))}
               </td>
+              <td className="py-3 px-4 w-64">
+                {customer.client.address
+                  ? JSON.parse(customer.client.address)[0]?.address || ''
+                  : ''}
+              </td>
               <td className="py-3 px-4 text-sm text-gray-dark w-64">
                 {customer.locations?.map((location, locIndex) => (
-                  <div key={locIndex}>
-                    {location.address1 || location.address2}
-                  </div>
+                  <div key={locIndex}>{location.address}</div>
                 ))}
               </td>
               <td className="py-3 px-4 w-24">

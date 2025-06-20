@@ -8,8 +8,7 @@ export interface IProfile {
   phone: string;
   email: string;
   businessName: string;
-  address1: string;
-  address2: string;
+  address: string;
   city: string;
   province: string;
   postal: string;
@@ -38,8 +37,7 @@ export interface ITeam {
   description: string;
   phone: string;
   email: string;
-  address1: string;
-  address2: string;
+  address: string;
   city: string;
   province: string;
   ownerAgentUuid: string;

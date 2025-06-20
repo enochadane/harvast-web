@@ -19,8 +19,7 @@ export interface ILocation {
   uuid: string;
   signed: boolean;
   sold: boolean;
-  address1: string;
-  address2: string;
+  address: string;
   neighborhood: string;
   city: string;
   province: string;

@@ -9,10 +9,21 @@ export interface IClient {
   lastName: string;
   phone: string;
   email: string;
+  address: string;
   createdAt: Date;
   updatedAt: Date;
   buying: boolean;
   selling: boolean;
+}
+
+interface AddressObject {
+  isImported: boolean;
+  street: string;
+  city: string;
+  state: string;
+  zip: string;
+  address: string;
+  unit: string;
 }
 
 export interface CreateClientResponse {

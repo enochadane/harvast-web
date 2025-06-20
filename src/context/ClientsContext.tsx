@@ -76,7 +76,7 @@ export const ClientsContextWrapper = (props: any) => {
           ...clientData,
           agentUuid: session?.uuid,
           clientType: 'Imported',
-          leadSource: 'Web',
+          leadSource: 'Web Import',
         }),
         headers: {
           'Content-Type': 'application/json',
