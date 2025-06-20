@@ -25,8 +25,7 @@ const ImportContacts = ({ onContactsPopup }: ImportContactsProps) => {
     fullName: string;
     phone: string;
     email: string;
-    address1: string;
-    address2: string;
+    address: string;
     postal: string;
     city: string;
     province: string;
@@ -42,8 +41,7 @@ const ImportContacts = ({ onContactsPopup }: ImportContactsProps) => {
     fullName: 'Full Name',
     phone: 'Phone',
     email: 'Email',
-    address1: 'Address 1',
-    address2: 'Address 2',
+    address: 'Address 1',
     postal: 'Postal',
     city: 'City',
     province: 'Province',
@@ -100,32 +98,44 @@ const ImportContacts = ({ onContactsPopup }: ImportContactsProps) => {
   const handleSubmit = async () => {
     setLoading(true);
 
-    const transformedData = parsedCSV?.data.map((row: any) => {
-      // Helper function to get value only if it exists
-      const getValue = (field: string) => {
-        const val = row[columnMapping[field as keyof typeof columnMapping]];
-        return val ? val.trim() : undefined;
-      };
+    const transformedData = parsedCSV?.data
+      .map((row: any) => {
+        const getValue = (field: string) => {
+          const val = row[columnMapping[field as keyof typeof columnMapping]];
+          return val ? val.trim() : undefined;
+        };
 
-      return {
-        ...(getValue('firstName') && { firstName: getValue('firstName') }),
-        ...(getValue('lastName') && { lastName: getValue('lastName') }),
-        ...(getValue('fullName') && { fullName: getValue('fullName') }),
-        ...(getValue('phone') && { phone: getValue('phone') }),
-        ...(getValue('email') && { email: getValue('email') }),
-        ...(getValue('address1') && { address1: getValue('address1') }),
-        ...(getValue('address2') && { address2: getValue('address2') }),
-        ...(getValue('postal') && { postal: getValue('postal') }),
-        ...(getValue('city') && { city: getValue('city') }),
-        ...(getValue('province') && { province: getValue('province') }),
-        ...(getValue('country') && { country: getValue('country') }),
-        ...(getValue('notes') && { notes: getValue('notes') }),
-        ...(getValue('linkedin') && { linkedin: getValue('linkedin') }),
-        ...(getValue('instagram') && { instagram: getValue('instagram') }),
-        ...(getValue('x') && { x: getValue('x') }),
-        ...(getValue('facebook') && { facebook: getValue('facebook') }),
-      };
-    });
+        // Only include fields that have values
+        const data = {
+          ...(getValue('firstName') && { firstName: getValue('firstName') }),
+          ...(getValue('lastName') && { lastName: getValue('lastName') }),
+          ...(getValue('fullName') && { fullName: getValue('fullName') }),
+          ...(getValue('phone') && { phone: getValue('phone') }),
+          ...(getValue('email') && { email: getValue('email') }),
+          ...(getValue('address') && { address: getValue('address') }),
+          ...(getValue('postal') && { postal: getValue('postal') }),
+          ...(getValue('city') && { city: getValue('city') }),
+          ...(getValue('province') && { province: getValue('province') }),
+          ...(getValue('country') && { country: getValue('country') }),
+          ...(getValue('notes') && { notes: getValue('notes') }),
+          ...(getValue('linkedin') && { linkedin: getValue('linkedin') }),
+          ...(getValue('instagram') && { instagram: getValue('instagram') }),
+          ...(getValue('x') && { x: getValue('x') }),
+          ...(getValue('facebook') && { facebook: getValue('facebook') }),
+        };
+
+        return data;
+      })
+      // Filter out completely empty rows
+      .filter(
+        (row: any) =>
+          Object.keys(row).length > 0 &&
+          (row.firstName ||
+            row.lastName ||
+            row.fullName ||
+            row.email ||
+            row.phone)
+      );
 
     try {
       if (createClient && createLocation) {
@@ -138,6 +148,13 @@ const ImportContacts = ({ onContactsPopup }: ImportContactsProps) => {
           if (clientData.fullName) clientPayload.fullName = clientData.fullName;
           if (clientData.phone) clientPayload.phone = clientData.phone;
           if (clientData.email) clientPayload.email = clientData.email;
+          if (clientData.address)
+            clientPayload.address = JSON.stringify([
+              {
+                isImported: true,
+                address: clientData.address,
+              },
+            ]);
 
           const socials = [];
           if (clientData.linkedin) {
@@ -163,19 +180,28 @@ const ImportContacts = ({ onContactsPopup }: ImportContactsProps) => {
           const clientResponse = await createClient(clientPayload);
 
           const clientUuid = clientResponse.uuid;
+          let locationCreated;
 
-          const { success } = await createLocation({
-            clientUuid,
-            address1: clientData.address1,
-            address2: clientData.address2,
-            postal: clientData.postal,
-            city: clientData.city,
-            province: clientData.province,
-            country: clientData.country,
-            notes: clientData.notes,
-          });
+          const hasLocationData =
+            clientData.postal ||
+            clientData.city ||
+            clientData.province ||
+            clientData.country ||
+            clientData.notes;
 
-          if (success) {
+          if (hasLocationData) {
+            const { success } = await createLocation({
+              clientUuid,
+              postal: clientData.postal,
+              city: clientData.city,
+              province: clientData.province,
+              country: clientData.country,
+              notes: clientData.notes,
+            });
+            locationCreated = success;
+          }
+
+          if (locationCreated || clientUuid) {
             onContactsPopup(false);
           }
         }

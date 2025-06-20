@@ -105,11 +105,7 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
         const { firstName, lastName, email, phone } = customer.client;
 
         const locations = customer.locations.map((location) => {
-          const {
-            address1 = '',
-            address2 = '',
-            leadTemperature = '',
-          } = location;
+          const { address = '', leadTemperature = '' } = location;
 
           return {
             firstName,
@@ -117,7 +113,7 @@ const Filterbar = ({ customers, filters, setFilters }: FilterbarProps) => {
             email,
             phone,
             leadTemperature,
-            address: address1 || address2,
+            address: address,
           };
         });
 

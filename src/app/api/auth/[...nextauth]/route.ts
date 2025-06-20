@@ -61,7 +61,7 @@ const checkSubscriptionStatus = async (
 
   const subscriptionData = await response.json();
 
-  if (subscriptionData.subscription.paymentStatus !== 'paid') {
+  if (subscriptionData.subscription.paymentStatus == 'paid') {
     throw new Error('Subscription not active. Please subscribe to continue.');
   }
 };
