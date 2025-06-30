@@ -78,25 +78,41 @@ const Table = ({ customers, filters, setFilters }: TableProps) => {
         </thead>
         <tbody>
           {customers?.map((customer, index) => (
-            <tr key={index} className="w-full">
-              <td className="py-3 px-4 w-48">
-                <div className="flex items-center space-x-5">
-                  <input type="checkbox" className="form-checkbox h-4 w-4" />
-                  <Image
-                    src="https://placehold.co/800@2x.png"
-                    alt="User Profile"
-                    width={24}
-                    height={24}
-                    className="rounded-full"
+            <tr key={index} className="w-full border-b border-gray-100">
+              <td className="py-3 px-4 w-[250px]">
+                <div className="flex items-start gap-2">
+                  <input
+                    type="checkbox"
+                    className="form-checkbox h-4 w-4 mt-1 flex-shrink-0"
                   />
-                  <span className="text-sm">{`${customer.client.firstName} ${customer.client.lastName}`}</span>
+                  <div className="flex-shrink-0 w-6">
+                    <Image
+                      src="https://placehold.co/800@2x.png"
+                      alt="User Profile"
+                      width={24}
+                      height={24}
+                      className="rounded-full"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div
+                      className="text-sm text-ellipsis overflow-hidden line-clamp-2 cursor-help"
+                      title={`${customer.client.firstName} ${customer.client.lastName}`}
+                    >
+                      {`${customer.client.firstName} ${customer.client.lastName}`}
+                    </div>
+                  </div>
                 </div>
               </td>
-              <td className="py-3 px-4 text-sm font-medium underline w-64">
-                {customer.client.email}
+              <td className="py-3 px-4 w-[250px]">
+                <div className="text-sm font-medium underline text-ellipsis overflow-hidden whitespace-nowrap">
+                  {customer.client.email}
+                </div>
               </td>
-              <td className="py-3 px-4 text-sm text-gray-dark w-32">
-                {customer.client.phone}
+              <td className="py-3 px-4 w-[150px]">
+                <div className="text-sm text-gray-dark text-ellipsis overflow-hidden whitespace-nowrap">
+                  {customer.client.phone}
+                </div>
               </td>
               <td className="py-3 px-4 w-32">
                 {customer.locations?.map((location, locIndex) => (
@@ -112,9 +128,18 @@ const Table = ({ customers, filters, setFilters }: TableProps) => {
                 ))}
               </td>
               <td className="py-3 px-4 w-64">
-                {customer.client.address
-                  ? JSON.parse(customer.client.address)[0]?.address || ''
-                  : ''}
+                {(() => {
+                  try {
+                    if (!customer.client.address) return '';
+                    const parsed = JSON.parse(customer.client.address);
+                    return Array.isArray(parsed) && parsed.length > 0
+                      ? parsed[0]?.address || ''
+                      : '';
+                  } catch (e) {
+                    console.error('Error parsing address:', e);
+                    return '';
+                  }
+                })()}
               </td>
               <td className="py-3 px-4 text-sm text-gray-dark w-64">
                 {customer.locations?.map((location, locIndex) => (
